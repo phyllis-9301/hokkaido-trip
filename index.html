@@ -338,6 +338,8 @@
             color: 'text-blue-500',
             bg: 'bg-blue-50 border-blue-200',
             transport: 'KKday 專車：札幌 → 旭山動物園，約 2 小時 30 分鐘',
+            menuLink: 'https://phyllis-9301.github.io/hokkaido-trip/zoo.html',
+            linkLabel: '看動物園路線指引（含吃什麼）',
             details: [
               '🐧 冬季重頭戲：近距離觀賞萌度爆表的「國王企鵝雪地散步」！',
               '走訪北極熊館水下隧道與海豹館圓柱水槽，園內備有熱食販賣部可簡餐補給。'
@@ -730,7 +732,7 @@
                 {event.menuLink && (
                   <div className="pt-1">
                     <a href={event.menuLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full py-2 px-3 text-xs font-bold text-amber-700 bg-amber-50 active:bg-amber-100 rounded-lg border border-amber-200">
-                      <span>看繁中菜單（先選湯底辣度）</span>
+                      <span>{event.linkLabel || '看繁中菜單（先選湯底辣度）'}</span>
                       <ExternalLinkIcon className="w-3 h-3 text-amber-400" />
                     </a>
                   </div>
