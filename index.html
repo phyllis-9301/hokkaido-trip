@@ -452,8 +452,9 @@
             bg: 'bg-blue-50 border-blue-200',
             transport: '步行：北海道神宮 → 円山ピカンティ，約 15 分鐘（圓山公園站 3 號出口旁）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE&destination=%E5%86%86%E5%B1%B1%E3%83%94%E3%82%AB%E3%83%B3%E3%83%86%E3%82%A3&travelmode=walking',
+            menuLink: 'https://phyllis-9301.github.io/hokkaido-trip/menu.html',
             details: ['札幌湯咖喱名店ピカンティ分店，招牌雞腿湯咖喱。',
-              '⏰ 現做可能要 30–45 分鐘，先看菜單決定湯底、辣度和主菜，入座直接點：https://www.picante-curry.com/menu',
+              '⏰ 現做可能要 30–45 分鐘，先看菜單決定湯底、辣度和主菜，入座直接點，點下方按鈕看繁中菜單。',
               '湯底 5 種：38億年の風、曼陀羅、藥膳、番茄曼陀羅、蝦曼陀羅。']
           },
           {
@@ -722,6 +723,14 @@
                       <MapPinIcon className="w-3.5 h-3.5 text-blue-500" />
                       <span>開啟 Google 地圖路線導航</span>
                       <ExternalLinkIcon className="w-3 h-3 text-blue-400" />
+                    </a>
+                  </div>
+                )}
+                {event.menuLink && (
+                  <div className="pt-1">
+                    <a href={event.menuLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full py-2 px-3 text-xs font-bold text-amber-700 bg-amber-50 active:bg-amber-100 rounded-lg border border-amber-200">
+                      <span>看繁中菜單（先選湯底辣度）</span>
+                      <ExternalLinkIcon className="w-3 h-3 text-amber-400" />
                     </a>
                   </div>
                 )}
