@@ -866,7 +866,7 @@
             if (!best) return;
             const d = best.data;
             const summary = (d.next_1_hours && d.next_1_hours.summary) || (d.next_6_hours && d.next_6_hours.summary) || (d.next_12_hours && d.next_12_hours.summary);
-            if (!summary) return;
+            if (!summary) { setInfo({ symbol: null, temp: null, hour: String(hour).padStart(2,'0') }); return; }
             const precip = d.next_1_hours && d.next_1_hours.details ? d.next_1_hours.details.precipitation_amount : null;
             setInfo({ symbol: summary.symbol_code, temp: d.instant.details.air_temperature, precip, hour: String(hour).padStart(2,'0') });
           })
@@ -874,6 +874,7 @@
         return () => { alive = false; };
       }, [placeKey, day, time]);
       if (!info) return null;
+      if (!info.symbol) return <span title={cfg.city + '預報尚未涵蓋，接近日期自動顯示'} className="mr-1">🌡️</span>;
       const [icon, text] = metIconText(info.symbol);
       let tip = cfg.city + ' ' + info.hour + ':00 ' + text;
       if (info.temp !== null && info.temp !== undefined) tip += ' ' + Math.round(info.temp) + '°C';
