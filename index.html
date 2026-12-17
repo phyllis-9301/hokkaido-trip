@@ -825,24 +825,24 @@
     const fetchHourly = (placeKey) => {
       if (!hourlyCache[placeKey]) {
         const c = weatherPlaces[placeKey];
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
-          '&hourly=weather_code,temperature_2m,precipitation_probability&timezone=Asia%2FTokyo&start_date=2026-12-23&end_date=2026-12-27';
+        const url = 'https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=' + c.lat + '&lon=' + c.lon;
         hourlyCache[placeKey] = fetch(url).then(r => r.json());
       }
       return hourlyCache[placeKey];
     };
-    const wmoIconText = (code) => {
-      if (code === 0) return ['☀️','晴'];
-      if (code === 1) return ['🌤️','大致晴'];
-      if (code === 2) return ['⛅','多雲'];
-      if (code === 3) return ['☁️','陰'];
-      if (code === 45 || code === 48) return ['🌫️','霧'];
-      if ([51,53,55].includes(code)) return ['🌦️','毛毛雨'];
-      if ([56,57,66,67].includes(code)) return ['🌧️','凍雨'];
-      if ([61,63,65,80,81,82].includes(code)) return ['🌧️','雨'];
-      if ([71,73,75,77].includes(code)) return ['❄️','雪'];
-      if ([85,86].includes(code)) return ['🌨️','陣雪'];
-      if ([95,96,99].includes(code)) return ['⛈️','雷雨'];
+    const metIconText = (symbol) => {
+      const base = (symbol || '').replace(/_(day|night|polartwilight)$/, '');
+      if (base === 'clearsky') return ['☀️','晴'];
+      if (base === 'fair') return ['🌤️','大致晴'];
+      if (base === 'partlycloudy') return ['⛅','多雲'];
+      if (base === 'cloudy') return ['☁️','陰'];
+      if (base === 'fog') return ['🌫️','霧'];
+      if (base.includes('thunder')) return ['⛈️','雷雨'];
+      if (base.includes('snowshowers')) return ['🌨️','陣雪'];
+      if (base.includes('snow')) return ['❄️','雪'];
+      if (base.includes('sleet')) return ['🌨️','雨雪'];
+      if (base.includes('rainshowers')) return ['🌦️','陣雨'];
+      if (base.includes('rain')) return ['🌧️','雨'];
       return ['🌡️','天氣'];
     };
     function WeatherIcon({ day, eventId, time }) {
@@ -853,21 +853,31 @@
         let alive = true;
         fetchHourly(placeKey)
           .then(data => {
-            if (!alive || !data.hourly) return;
-            const hour = (time || '12:00').slice(0,2);
-            const target = weatherDates[day] + 'T' + hour + ':00';
-            const i = data.hourly.time.indexOf(target);
-            if (i < 0) return;
-            setInfo({ code: data.hourly.weather_code[i], temp: data.hourly.temperature_2m[i], pop: data.hourly.precipitation_probability[i], hour });
+            if (!alive || !data.properties) return;
+            const hour = parseInt((time || '12:00').slice(0,2), 10);
+            const target = Date.parse(weatherDates[day] + 'T' + String(hour).padStart(2,'0') + ':00:00+09:00');
+            const series = data.properties.timeseries;
+            let best = null;
+            for (const entry of series) {
+              const t = Date.parse(entry.time);
+              if (t <= target) best = entry;
+              else break;
+            }
+            if (!best) return;
+            const d = best.data;
+            const summary = (d.next_1_hours && d.next_1_hours.summary) || (d.next_6_hours && d.next_6_hours.summary) || (d.next_12_hours && d.next_12_hours.summary);
+            if (!summary) return;
+            const precip = d.next_1_hours && d.next_1_hours.details ? d.next_1_hours.details.precipitation_amount : null;
+            setInfo({ symbol: summary.symbol_code, temp: d.instant.details.air_temperature, precip, hour: String(hour).padStart(2,'0') });
           })
           .catch(() => {});
         return () => { alive = false; };
       }, [placeKey, day, time]);
-      if (!info || info.code === null || info.code === undefined) return null;
-      const [icon, text] = wmoIconText(info.code);
+      if (!info) return null;
+      const [icon, text] = metIconText(info.symbol);
       let tip = cfg.city + ' ' + info.hour + ':00 ' + text;
       if (info.temp !== null && info.temp !== undefined) tip += ' ' + Math.round(info.temp) + '°C';
-      if (info.pop !== null && info.pop !== undefined) tip += ' 降水' + info.pop + '%';
+      tip += '（MET Norway）';
       return <span title={tip} className="mr-1">{icon}</span>;
     }
     function WeatherBarItem({ placeKey, day }) {
@@ -945,7 +955,7 @@
 
               <div className="mt-6 mb-2 p-3 bg-blue-50/70 border border-blue-100 rounded-xl text-center text-xs text-slate-500 leading-relaxed">
                 ❄️ 戶外嚴寒積雪，請隨身攜帶手套防滑帽。<br/>
-                📱 點擊左側圈圈可打卡，記錄會自動儲存於手機！
+                📱 點擊左側圈圈可打卡，記錄會自動儲存於手機！<br/>🌦️ 天氣列：日本氣象廳；景點 icon：MET Norway 逐小時預報
               </div>
             </main>
 
