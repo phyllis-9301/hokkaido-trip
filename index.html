@@ -745,6 +745,78 @@
     };
 
     // --- 主應用程式 ---
+
+    // --- 即時天氣 (日本氣象廳官方預報，開啟頁面時自動抓最新版) ---
+    const weatherDayConfig = {
+      1: { date: '2026-12-23', office: '016000', sub: '016030', city: '小樽' },
+      2: { date: '2026-12-24', office: '016000', sub: '016010', city: '札幌' },
+      3: { date: '2026-12-25', office: '012000', sub: '012010', city: '旭川' },
+      4: { date: '2026-12-26', office: '016000', sub: '016010', city: '札幌' },
+      5: { date: '2026-12-27', office: '016000', sub: '016010', city: '札幌' }
+    };
+    const jmaCodeText = (code) => {
+      const map = {'100':'晴','101':'晴時多雲','102':'晴偶雨','103':'晴時雨','104':'晴偶雪','105':'晴時雪','110':'晴後多雲','111':'晴後雨','112':'晴後雪','115':'晴後雨或雪','200':'多雲','201':'多雲時晴','202':'多雲偶雨','203':'多雲時雨','204':'多雲偶雪','205':'多雲時雪','206':'多雲偶雨或雪','207':'多雲時雨或雪','210':'多雲後晴','211':'多雲後雨','212':'多雲後雪','215':'多雲後雨或雪','300':'雨','301':'雨時晴','302':'雨時停','303':'雨時雪','304':'雨或雪','306':'大雨','308':'雨伴暴風','311':'雨後晴','313':'雨後多雲','314':'雨後雪','340':'雪或雨','400':'雪','401':'雪時晴','402':'雪時停','403':'雪時雨','405':'大雪','406':'雪伴暴風','407':'暴風雪','409':'雪偶雨','411':'雪後晴','413':'雪後多雲','414':'雪後雨'};
+      return map[code] || ('天氣代碼 ' + code);
+    };
+    function WeatherBar({ day }) {
+      const cfg = weatherDayConfig[day];
+      const [info, setInfo] = useState(null);
+      const [failed, setFailed] = useState(false);
+      useEffect(() => {
+        let alive = true;
+        fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/' + cfg.office + '.json')
+          .then(r => r.json())
+          .then(data => {
+            if (!alive) return;
+            const weekly = data[1];
+            const wDates = weekly.timeSeries[0].timeDefines.map(t => t.slice(0,10));
+            const wi = wDates.indexOf(cfg.date);
+            const short = data[0];
+            const sDates = short.timeSeries[0].timeDefines.map(t => t.slice(0,10));
+            const si = sDates.indexOf(cfg.date);
+            let code = null, pop = null, tmax = null, tmin = null;
+            if (si >= 0) {
+              const area = short.timeSeries[0].areas.find(a => a.area.code === cfg.sub);
+              if (area) code = area.weatherCodes[si];
+              const popArea = short.timeSeries[1].areas.find(a => a.area.code === cfg.sub);
+              if (popArea) {
+                const vals = short.timeSeries[1].timeDefines
+                  .map((t,i) => t.slice(0,10) === cfg.date ? parseInt(popArea.pops[i],10) : null)
+                  .filter(v => v !== null && !isNaN(v));
+                if (vals.length) pop = Math.max(...vals);
+              }
+            }
+            if (wi >= 0) {
+              const wArea = weekly.timeSeries[0].areas[0];
+              if (!code) code = wArea.weatherCodes[wi];
+              if (pop === null && wArea.pops[wi] !== '') pop = parseInt(wArea.pops[wi],10);
+              const tArea = weekly.timeSeries[1].areas[0];
+              tmax = tArea.tempsMax[wi]; tmin = tArea.tempsMin[wi];
+            }
+            const report = (weekly.reportDatetime || '').slice(5,16).replace('T',' ').replace('-','/');
+            setInfo({ code, pop, tmax, tmin, report });
+          })
+          .catch(() => { if (alive) setFailed(true); });
+        return () => { alive = false; };
+      }, [day]);
+      let text;
+      if (failed) text = '天氣載入失敗，請稍後重新整理';
+      else if (!info) text = '天氣載入中…';
+      else if (!info.code) text = '氣象廳預報尚未涵蓋這天，接近日期會自動顯示';
+      else {
+        text = jmaCodeText(info.code);
+        if (info.tmax) text += '　' + info.tmax + '／' + info.tmin + '°C';
+        if (info.pop !== null) text += '　降水 ' + info.pop + '%';
+        text += '（氣象廳 ' + info.report + ' 更新）';
+      }
+      return (
+        <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 bg-sky-50 text-sky-800 rounded-full text-[11px] font-semibold border border-sky-100">
+          <SnowflakeIcon className="w-3.5 h-3.5 text-sky-500" />
+          <span>{cfg.city}天氣：{text}</span>
+        </div>
+      );
+    }
+
     function App() {
       const [activeDay, setActiveDay] = useState(1);
       const currentDayData = itineraryData.find(d => d.day === activeDay) || itineraryData[0];
@@ -782,6 +854,7 @@
                 <h2 className="text-base font-extrabold text-slate-800 leading-snug">
                   {currentDayData.title}
                 </h2>
+                <div><WeatherBar day={activeDay} /></div>
               </div>
 
               <div className="relative">
