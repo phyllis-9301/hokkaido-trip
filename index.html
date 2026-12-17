@@ -670,7 +670,7 @@
                       )}
                     </div>
                     <h3 className={`text-sm font-bold leading-snug mt-0.5 truncate ${isDone ? 'line-through text-slate-400' : 'text-slate-800'}`}>
-                      <WeatherIcon day={day} eventId={event.id} />{event.title}
+                      <WeatherIcon day={day} eventId={event.id} time={event.time} />{event.title}
                     </h3>
                   </div>
                 </div>
@@ -748,11 +748,11 @@
 
     // --- 即時天氣 (日本氣象廳官方預報，開啟頁面時自動抓最新版) ---
     const weatherPlaces = {
-      otaru:    { office: '016000', sub: '016030', city: '小樽' },
-      sapporo:  { office: '016000', sub: '016010', city: '札幌' },
-      chitose:  { office: '016000', sub: '016010', city: '千歲' },
-      asahikawa:{ office: '012000', sub: '012010', city: '旭川' },
-      biei:     { office: '012000', sub: '012010', city: '美瑛・富良野' }
+      otaru:    { lat: 43.1907, lon: 141.0029, office: '016000', sub: '016030', city: '小樽' },
+      sapporo:  { lat: 43.0621, lon: 141.3544, office: '016000', sub: '016010', city: '札幌' },
+      chitose:  { lat: 42.8190, lon: 141.6520, office: '016000', sub: '016010', city: '千歲' },
+      asahikawa:{ lat: 43.7700, lon: 142.3650, office: '012000', sub: '012010', city: '旭川' },
+      biei:     { lat: 43.5000, lon: 142.4200, office: '012000', sub: '012010', city: '美瑛・富良野' }
     };
     const weatherDates = { 1:'2026-12-23', 2:'2026-12-24', 3:'2026-12-25', 4:'2026-12-26', 5:'2026-12-27' };
     const weatherBarPlaces = { 1:['otaru'], 2:['otaru','sapporo'], 3:['asahikawa'], 4:['sapporo'], 5:['sapporo'] };
@@ -821,13 +821,54 @@
       }, [placeKey, day]);
       return { cfg, info, failed };
     };
-    function WeatherIcon({ day, eventId }) {
-      const { cfg, info, failed } = useWeather(eventPlace(day, eventId), day);
-      if (failed || !info || !info.code) return null;
-      let tip = cfg.city + '：' + jmaCodeText(info.code);
-      if (info.tmax) tip += ' ' + info.tmax + '／' + info.tmin + '°C';
-      if (info.pop !== null) tip += ' 降水' + info.pop + '%';
-      return <span title={tip} className="mr-1">{jmaCodeIcon(info.code)}</span>;
+    const hourlyCache = {};
+    const fetchHourly = (placeKey) => {
+      if (!hourlyCache[placeKey]) {
+        const c = weatherPlaces[placeKey];
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon +
+          '&hourly=weather_code,temperature_2m,precipitation_probability&timezone=Asia%2FTokyo&start_date=2026-12-23&end_date=2026-12-27';
+        hourlyCache[placeKey] = fetch(url).then(r => r.json());
+      }
+      return hourlyCache[placeKey];
+    };
+    const wmoIconText = (code) => {
+      if (code === 0) return ['☀️','晴'];
+      if (code === 1) return ['🌤️','大致晴'];
+      if (code === 2) return ['⛅','多雲'];
+      if (code === 3) return ['☁️','陰'];
+      if (code === 45 || code === 48) return ['🌫️','霧'];
+      if ([51,53,55].includes(code)) return ['🌦️','毛毛雨'];
+      if ([56,57,66,67].includes(code)) return ['🌧️','凍雨'];
+      if ([61,63,65,80,81,82].includes(code)) return ['🌧️','雨'];
+      if ([71,73,75,77].includes(code)) return ['❄️','雪'];
+      if ([85,86].includes(code)) return ['🌨️','陣雪'];
+      if ([95,96,99].includes(code)) return ['⛈️','雷雨'];
+      return ['🌡️','天氣'];
+    };
+    function WeatherIcon({ day, eventId, time }) {
+      const placeKey = eventPlace(day, eventId);
+      const cfg = weatherPlaces[placeKey];
+      const [info, setInfo] = useState(null);
+      useEffect(() => {
+        let alive = true;
+        fetchHourly(placeKey)
+          .then(data => {
+            if (!alive || !data.hourly) return;
+            const hour = (time || '12:00').slice(0,2);
+            const target = weatherDates[day] + 'T' + hour + ':00';
+            const i = data.hourly.time.indexOf(target);
+            if (i < 0) return;
+            setInfo({ code: data.hourly.weather_code[i], temp: data.hourly.temperature_2m[i], pop: data.hourly.precipitation_probability[i], hour });
+          })
+          .catch(() => {});
+        return () => { alive = false; };
+      }, [placeKey, day, time]);
+      if (!info || info.code === null || info.code === undefined) return null;
+      const [icon, text] = wmoIconText(info.code);
+      let tip = cfg.city + ' ' + info.hour + ':00 ' + text;
+      if (info.temp !== null && info.temp !== undefined) tip += ' ' + Math.round(info.temp) + '°C';
+      if (info.pop !== null && info.pop !== undefined) tip += ' 降水' + info.pop + '%';
+      return <span title={tip} className="mr-1">{icon}</span>;
     }
     function WeatherBarItem({ placeKey, day }) {
       const { cfg, info, failed } = useWeather(placeKey, day);
