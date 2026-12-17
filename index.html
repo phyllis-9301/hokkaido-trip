@@ -91,6 +91,7 @@
     const itineraryData = [
       {
         day: 1,
+        departure: '06:20 桃園起飛',
         date: '12/23 (三)',
         shortDate: '12/23 三',
         title: '降落・包車直達與小樽堺町',
@@ -175,6 +176,7 @@
       },
       {
         day: 2,
+        departure: '09:05 從古川旅館出發（09:13 巴士）',
         date: '12/24 (四)',
         shortDate: '12/24 四',
         title: '天狗山・三角市場・前往札幌',
@@ -310,6 +312,7 @@
       },
       {
         day: 3,
+        departure: '07:30 從飯店出發（07:40 大通集合）',
         date: '12/25 (五)',
         shortDate: '12/25 五',
         title: '旭山動物園・青池・精靈露台一日遊',
@@ -415,6 +418,7 @@
       },
       {
         day: 4,
+        departure: '09:00 從飯店出發',
         date: '12/26 (六)',
         shortDate: '12/26 六',
         title: '諏訪神社・神宮與全蟹宴',
@@ -512,6 +516,7 @@
       },
       {
         day: 5,
+        departure: '08:00 從飯店出發',
         date: '12/27 (日)',
         shortDate: '12/27 日',
         title: 'JR 機場快線返程與最終補給',
@@ -945,6 +950,7 @@
                 <h2 className="text-base font-extrabold text-slate-800 leading-snug">
                   {currentDayData.title}
                 </h2>
+                <div className="mt-1 text-sm font-extrabold text-rose-600">🚪 {currentDayData.departure}</div>
                 <div><WeatherBar day={activeDay} /></div>
               </div>
 
