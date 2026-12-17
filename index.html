@@ -613,7 +613,7 @@
     };
 
     // --- 單一事件卡片元件 (支援觸控展開與打卡狀態保存) ---
-    const MobileEventCard = ({ event }) => {
+    const MobileEventCard = ({ event, day }) => {
       const [isExpanded, setIsExpanded] = useState(false);
       const [isDone, setIsDone] = useState(() => {
         return localStorage.getItem(`done_${event.id}`) === 'true';
@@ -670,7 +670,7 @@
                       )}
                     </div>
                     <h3 className={`text-sm font-bold leading-snug mt-0.5 truncate ${isDone ? 'line-through text-slate-400' : 'text-slate-800'}`}>
-                      {event.title}
+                      <WeatherIcon day={day} eventId={event.id} />{event.title}
                     </h3>
                   </div>
                 </div>
@@ -747,72 +747,110 @@
     // --- 主應用程式 ---
 
     // --- 即時天氣 (日本氣象廳官方預報，開啟頁面時自動抓最新版) ---
-    const weatherDayConfig = {
-      1: { date: '2026-12-23', office: '016000', sub: '016030', city: '小樽' },
-      2: { date: '2026-12-24', office: '016000', sub: '016010', city: '札幌' },
-      3: { date: '2026-12-25', office: '012000', sub: '012010', city: '旭川' },
-      4: { date: '2026-12-26', office: '016000', sub: '016010', city: '札幌' },
-      5: { date: '2026-12-27', office: '016000', sub: '016010', city: '札幌' }
+    const weatherPlaces = {
+      otaru:    { office: '016000', sub: '016030', city: '小樽' },
+      sapporo:  { office: '016000', sub: '016010', city: '札幌' },
+      chitose:  { office: '016000', sub: '016010', city: '千歲' },
+      asahikawa:{ office: '012000', sub: '012010', city: '旭川' },
+      biei:     { office: '012000', sub: '012010', city: '美瑛・富良野' }
+    };
+    const weatherDates = { 1:'2026-12-23', 2:'2026-12-24', 3:'2026-12-25', 4:'2026-12-26', 5:'2026-12-27' };
+    const weatherBarPlaces = { 1:['otaru'], 2:['otaru','sapporo'], 3:['asahikawa'], 4:['sapporo'], 5:['sapporo'] };
+    const eventPlace = (day, eventId) => {
+      const n = parseInt(eventId.split('-')[1], 10);
+      if (day === 1) return n <= 2 ? 'chitose' : 'otaru';
+      if (day === 2) return n <= 4 ? 'otaru' : 'sapporo';
+      if (day === 3) return n === 1 ? 'sapporo' : (n === 2 ? 'asahikawa' : (n <= 6 ? 'biei' : 'sapporo'));
+      if (day === 5) return n <= 2 ? 'sapporo' : 'chitose';
+      return 'sapporo';
     };
     const jmaCodeText = (code) => {
       const map = {'100':'晴','101':'晴時多雲','102':'晴偶雨','103':'晴時雨','104':'晴偶雪','105':'晴時雪','110':'晴後多雲','111':'晴後雨','112':'晴後雪','115':'晴後雨或雪','200':'多雲','201':'多雲時晴','202':'多雲偶雨','203':'多雲時雨','204':'多雲偶雪','205':'多雲時雪','206':'多雲偶雨或雪','207':'多雲時雨或雪','210':'多雲後晴','211':'多雲後雨','212':'多雲後雪','215':'多雲後雨或雪','300':'雨','301':'雨時晴','302':'雨時停','303':'雨時雪','304':'雨或雪','306':'大雨','308':'雨伴暴風','311':'雨後晴','313':'雨後多雲','314':'雨後雪','340':'雪或雨','400':'雪','401':'雪時晴','402':'雪時停','403':'雪時雨','405':'大雪','406':'雪伴暴風','407':'暴風雪','409':'雪偶雨','411':'雪後晴','413':'雪後多雲','414':'雪後雨'};
       return map[code] || ('天氣代碼 ' + code);
     };
-    function WeatherBar({ day }) {
-      const cfg = weatherDayConfig[day];
+    const jmaCodeIcon = (code) => {
+      if (!code) return '🌡️';
+      if (code[0] === '4') return '❄️';
+      if (code[0] === '3') return code === '340' ? '🌨️' : '🌧️';
+      if (code[0] === '2') return ['204','205','212','215'].includes(code) ? '🌨️' : '☁️';
+      return ['104','105','112','115'].includes(code) ? '🌨️' : (code === '100' ? '☀️' : '🌤️');
+    };
+    const jmaCache = {};
+    const fetchJma = (office) => {
+      if (!jmaCache[office]) {
+        jmaCache[office] = fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/' + office + '.json').then(r => r.json());
+      }
+      return jmaCache[office];
+    };
+    const parseJma = (data, cfg, date) => {
+      const weekly = data[1], short = data[0];
+      const wi = weekly.timeSeries[0].timeDefines.map(t => t.slice(0,10)).indexOf(date);
+      const si = short.timeSeries[0].timeDefines.map(t => t.slice(0,10)).indexOf(date);
+      let code = null, pop = null, tmax = null, tmin = null;
+      if (si >= 0) {
+        const area = short.timeSeries[0].areas.find(a => a.area.code === cfg.sub);
+        if (area) code = area.weatherCodes[si];
+        const popArea = short.timeSeries[1].areas.find(a => a.area.code === cfg.sub);
+        if (popArea) {
+          const vals = short.timeSeries[1].timeDefines
+            .map((t,i) => t.slice(0,10) === date ? parseInt(popArea.pops[i],10) : null)
+            .filter(v => v !== null && !isNaN(v));
+          if (vals.length) pop = Math.max(...vals);
+        }
+      }
+      if (wi >= 0) {
+        const wArea = weekly.timeSeries[0].areas[0];
+        if (!code) code = wArea.weatherCodes[wi];
+        if (pop === null && wArea.pops[wi] !== '') pop = parseInt(wArea.pops[wi],10);
+        const tArea = weekly.timeSeries[1].areas[0];
+        tmax = tArea.tempsMax[wi]; tmin = tArea.tempsMin[wi];
+      }
+      const report = (weekly.reportDatetime || '').slice(5,16).replace('T',' ').replace('-','/');
+      return { code, pop, tmax, tmin, report };
+    };
+    const useWeather = (placeKey, day) => {
+      const cfg = weatherPlaces[placeKey];
       const [info, setInfo] = useState(null);
       const [failed, setFailed] = useState(false);
       useEffect(() => {
         let alive = true;
-        fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/' + cfg.office + '.json')
-          .then(r => r.json())
-          .then(data => {
-            if (!alive) return;
-            const weekly = data[1];
-            const wDates = weekly.timeSeries[0].timeDefines.map(t => t.slice(0,10));
-            const wi = wDates.indexOf(cfg.date);
-            const short = data[0];
-            const sDates = short.timeSeries[0].timeDefines.map(t => t.slice(0,10));
-            const si = sDates.indexOf(cfg.date);
-            let code = null, pop = null, tmax = null, tmin = null;
-            if (si >= 0) {
-              const area = short.timeSeries[0].areas.find(a => a.area.code === cfg.sub);
-              if (area) code = area.weatherCodes[si];
-              const popArea = short.timeSeries[1].areas.find(a => a.area.code === cfg.sub);
-              if (popArea) {
-                const vals = short.timeSeries[1].timeDefines
-                  .map((t,i) => t.slice(0,10) === cfg.date ? parseInt(popArea.pops[i],10) : null)
-                  .filter(v => v !== null && !isNaN(v));
-                if (vals.length) pop = Math.max(...vals);
-              }
-            }
-            if (wi >= 0) {
-              const wArea = weekly.timeSeries[0].areas[0];
-              if (!code) code = wArea.weatherCodes[wi];
-              if (pop === null && wArea.pops[wi] !== '') pop = parseInt(wArea.pops[wi],10);
-              const tArea = weekly.timeSeries[1].areas[0];
-              tmax = tArea.tempsMax[wi]; tmin = tArea.tempsMin[wi];
-            }
-            const report = (weekly.reportDatetime || '').slice(5,16).replace('T',' ').replace('-','/');
-            setInfo({ code, pop, tmax, tmin, report });
-          })
+        fetchJma(cfg.office)
+          .then(data => { if (alive) setInfo(parseJma(data, cfg, weatherDates[day])); })
           .catch(() => { if (alive) setFailed(true); });
         return () => { alive = false; };
-      }, [day]);
+      }, [placeKey, day]);
+      return { cfg, info, failed };
+    };
+    function WeatherIcon({ day, eventId }) {
+      const { cfg, info, failed } = useWeather(eventPlace(day, eventId), day);
+      if (failed || !info || !info.code) return null;
+      let tip = cfg.city + '：' + jmaCodeText(info.code);
+      if (info.tmax) tip += ' ' + info.tmax + '／' + info.tmin + '°C';
+      if (info.pop !== null) tip += ' 降水' + info.pop + '%';
+      return <span title={tip} className="mr-1">{jmaCodeIcon(info.code)}</span>;
+    }
+    function WeatherBarItem({ placeKey, day }) {
+      const { cfg, info, failed } = useWeather(placeKey, day);
       let text;
-      if (failed) text = '天氣載入失敗，請稍後重新整理';
+      if (failed) text = '天氣載入失敗';
       else if (!info) text = '天氣載入中…';
-      else if (!info.code) text = '氣象廳預報尚未涵蓋這天，接近日期會自動顯示';
+      else if (!info.code) text = '氣象廳預報尚未涵蓋，接近日期自動顯示';
       else {
-        text = jmaCodeText(info.code);
+        text = jmaCodeIcon(info.code) + ' ' + jmaCodeText(info.code);
         if (info.tmax) text += '　' + info.tmax + '／' + info.tmin + '°C';
         if (info.pop !== null) text += '　降水 ' + info.pop + '%';
         text += '（氣象廳 ' + info.report + ' 更新）';
       }
       return (
         <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 bg-sky-50 text-sky-800 rounded-full text-[11px] font-semibold border border-sky-100">
-          <SnowflakeIcon className="w-3.5 h-3.5 text-sky-500" />
           <span>{cfg.city}天氣：{text}</span>
+        </div>
+      );
+    }
+    function WeatherBar({ day }) {
+      return (
+        <div className="flex flex-wrap justify-center gap-x-2">
+          {weatherBarPlaces[day].map(p => <WeatherBarItem key={p} placeKey={p} day={day} />)}
         </div>
       );
     }
@@ -859,7 +897,7 @@
 
               <div className="relative">
                 {currentDayData.events.map((event) => (
-                  <MobileEventCard key={event.id} event={event} />
+                  <MobileEventCard key={event.id} event={event} day={activeDay} />
                 ))}
                 <div className="absolute left-2 -bottom-1 w-2 h-2 rounded-full bg-slate-300"></div>
               </div>
