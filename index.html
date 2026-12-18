@@ -1097,7 +1097,6 @@
         text = jmaCodeIcon(info.code) + ' ' + jmaCodeText(info.code);
         if (info.tmax) text += '　' + info.tmax + '／' + info.tmin + '°C';
         if (info.pop !== null) text += '　降水 ' + info.pop + '%';
-        text += '（氣象廳 ' + info.report + ' 更新）';
       }
       return (
         <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 bg-sky-50 text-sky-800 rounded-full text-[11px] font-semibold border border-sky-100">
