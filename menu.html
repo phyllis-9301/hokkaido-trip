@@ -14,6 +14,25 @@ ul,ol{padding-left:22px}
 .p,.t{color:var(--sky);font-weight:700;white-space:nowrap}
 .note{background:var(--sky-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid var(--sky-soft)}
+
+    /* 回饋動畫 */
+    @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes expandIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    @keyframes popIn{0%{transform:scale(.92)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+    a,button{transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+    a:active,button:active{transform:scale(.97)}
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      a:active,button:active{transform:none}
+    }
+
+    main{animation:riseIn .45s ease both}
+    main h2,main li,main p{animation:riseIn .4s ease both}
+    main li:nth-child(2){animation-delay:.03s}
+    main li:nth-child(3){animation-delay:.06s}
+    main li:nth-child(4){animation-delay:.09s}
+    main li:nth-child(5){animation-delay:.12s}
+    a:active{opacity:.65}
 </style></head><body><main>
 <h1>円山ピカンティ 湯咖喱菜單</h1>
 <p class="note">先決定好三件事，入座直接點：<b>湯底、辣度、主菜</b>。現做可能要 30–45 分鐘。</p>

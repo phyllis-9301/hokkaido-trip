@@ -58,6 +58,30 @@
     .pb-safe {
       padding-bottom: env(safe-area-inset-bottom, 16px);
     }
+    /* 回饋動畫 */
+    @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes expandIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    @keyframes popIn{0%{transform:scale(.92)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+    a,button{transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+    a:active,button:active{transform:scale(.97)}
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      a:active,button:active{transform:none}
+    }
+
+    #root{animation:riseIn .45s ease both}
+    main [class~="rounded-2xl"]{animation:riseIn .4s ease both}
+    main .pl-7{animation:riseIn .38s ease both}
+    main .pl-7:nth-child(2){animation-delay:.04s}
+    main .pl-7:nth-child(3){animation-delay:.08s}
+    main .pl-7:nth-child(4){animation-delay:.12s}
+    main .pl-7:nth-child(5){animation-delay:.16s}
+    main .pl-7:nth-child(6){animation-delay:.20s}
+    main .pl-7:nth-child(7){animation-delay:.24s}
+    main .pl-7:nth-child(8){animation-delay:.28s}
+    main [class~="space-y-2"][class~="border-t"]{animation:expandIn .28s ease both;transform-origin:top}
+    main svg{transition:transform .25s ease}
+    nav button:active{transform:scale(.94)}
   </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">

@@ -351,6 +351,32 @@
     body{background:#fff}
     .card,.case,.group,.carryon,.vjw{box-shadow:none}
   }
+
+    /* 回饋動畫 */
+    @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes expandIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    @keyframes popIn{0%{transform:scale(.92)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+    a,button{transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+    a:active,button:active{transform:scale(.97)}
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      a:active,button:active{transform:none}
+    }
+
+    header,.wrap>section,.wrap>.alert,.progress-bar,.group{animation:riseIn .42s ease both}
+    .wrap>section:nth-of-type(2){animation-delay:.05s}
+    .wrap>section:nth-of-type(3){animation-delay:.1s}
+    label.item{transition:background-color .2s ease,opacity .25s ease,transform .15s ease}
+    label.item:active{transform:scale(.99)}
+    label.item input[type="checkbox"]{transition:background-color .2s ease,border-color .2s ease,transform .15s ease}
+    label.item input[type="checkbox"]:checked{animation:popIn .3s ease}
+    .item-text .name,.item-text .detail{transition:color .25s ease,opacity .25s ease}
+    .item-text{transition:opacity .25s ease}
+    label.item:has(input:checked) .item-text{opacity:.72}
+    .track i{transition:width .45s cubic-bezier(.22,.8,.3,1)}
+    .copy-btn.copied{animation:popIn .32s ease}
+    .done-msg.show{animation:expandIn .3s ease both}
+    .vjw-link:active{transform:scale(.97)}
 </style>
 </head>
 <body>
