@@ -249,7 +249,6 @@
 .mascot-spark{position:absolute;left:0;top:0;color:#ffe9a8;text-shadow:0 0 4px #fff6d8,0 0 10px #ffd76a,0 0 20px rgba(255,190,60,.95),0 0 34px rgba(255,170,30,.7);filter:drop-shadow(0 0 6px rgba(255,205,80,.95));animation:mascotSpark 1.4s ease-out forwards}
 @keyframes mascotSpark{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.7);opacity:1}60%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mascot-btn,.mascot-btn.bounce{animation:none}.mascot-tip{transition:none}.mascot-spark{display:none}}
-.mascot-collection{position:absolute;right:78px;bottom:10px;padding:4px 9px;border:1px solid #c8a45d;border-radius:999px;background:rgba(7,24,43,.88);color:#f4e3bb;font-size:11px;font-weight:600;letter-spacing:.04em;white-space:nowrap;pointer-events:none}
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -1220,13 +1219,7 @@ var IMGS=['data:image/webp;base64,UklGRjxmAABXRUJQVlA4WAoAAAAQAAAA/AAAPwEAQUxQSB
 var nav=document.getElementById('mascotNav'),btn=document.getElementById('mascotBtn'),img=document.getElementById('mascotImg'),tip=document.getElementById('mascotTip'),sparks=document.getElementById('mascotSparks');
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cur=-1,duty=0,hidden=false,lastDay=null,tipIdx=0,tipTimer=null;
-var collection=[];try{collection=JSON.parse(localStorage.getItem('hokkaido-mascot-collection-v1')||'[]');}catch(e){collection=[];}
-var badge=document.createElement('div');badge.className='mascot-collection';badge.setAttribute('aria-label','小精靈圖鑑收集進度');nav.appendChild(badge);
-function updateBadge(){badge.textContent='圖鑑 '+collection.length+'/7';}
-function celebrate(){if(reduced)return;for(var i=0;i<70;i++){var sp=document.createElement('span');sp.className='mascot-spark';sp.textContent=i%3?'✦':'●';var a=Math.random()*Math.PI*2,d=80+Math.random()*130;sp.style.setProperty('--dx',Math.cos(a)*d+'px');sp.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');sp.style.setProperty('--rot',(Math.random()*320-160)+'deg');sp.style.fontSize=(i%3?18+Math.random()*14:9+Math.random()*8)+'px';sp.style.animationDelay=(Math.random()*.25)+'s';sparks.appendChild(sp);(function(el){setTimeout(function(){el.remove();},1800);})(sp);}}
-function collect(i){if(i==null||i<0||i>=IMGS.length)return;if(collection.indexOf(i)===-1){collection.push(i);try{localStorage.setItem('hokkaido-mascot-collection-v1',JSON.stringify(collection));}catch(e){}if(collection.length>=IMGS.length){tip.textContent='圖鑑集齊了！全員到齊 🎉';nav.classList.add('show-tip');clearTimeout(tipTimer);tipTimer=setTimeout(function(){nav.classList.remove('show-tip');},3500);celebrate();}}updateBadge();}
-updateBadge();
-function showMascot(i){if(i===cur||!IMGS[i])return;cur=i;collect(i);btn.setAttribute('aria-label','聖誕小精靈'+NAMES[i]+'，點我有小提醒');img.style.opacity='0';setTimeout(function(){img.src=IMGS[i];img.alt=ALTS[i];img.style.opacity='1';},reduced?0:160);}
+function showMascot(i){if(i===cur||!IMGS[i])return;cur=i;btn.setAttribute('aria-label','聖誕小精靈'+NAMES[i]+'，點我有小提醒');img.style.opacity='0';setTimeout(function(){img.src=IMGS[i];img.alt=ALTS[i];img.style.opacity='1';},reduced?0:160);}
 function setMascot(i){duty=i;if(!hidden)showMascot(i);}
 function byDate(){var n=new Date(),s=new Date(n.getFullYear(),0,0);setMascot(Math.floor((n-s)/864e5)%3);}
 function byDay(){var btns=document.querySelectorAll('nav button'),day=1;
@@ -1238,7 +1231,7 @@ if(MODE==='index'){byDay();
 }else byDate();
 btn.addEventListener('click',function(){
  if(hidden){hidden=false;showMascot(duty);}else if(Math.random()<0.25){hidden=true;showMascot(Math.random()<0.5?5:6);}
- var pool=hidden?(cur===6?TURTLE_TIPS:BAILONG_TIPS):(DAY_TIPS[duty]||DAY_TIPS[0]);tip.textContent=(NAMES[cur]||'得安')+'：'+pool[tipIdx++%pool.length]+'（圖鑑 '+collection.length+'/7）';nav.classList.add('show-tip');
+ var pool=hidden?(cur===6?TURTLE_TIPS:BAILONG_TIPS):(DAY_TIPS[duty]||DAY_TIPS[0]);tip.textContent=(NAMES[cur]||'得安')+'：'+pool[tipIdx++%pool.length];nav.classList.add('show-tip');
  clearTimeout(tipTimer);tipTimer=setTimeout(function(){nav.classList.remove('show-tip');},2500);
  if(reduced)return;
  btn.classList.remove('bounce');void btn.offsetWidth;btn.classList.add('bounce');
