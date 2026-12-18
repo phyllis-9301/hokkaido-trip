@@ -232,6 +232,9 @@
     nav button{font-size:12px!important;font-weight:500!important;letter-spacing:.02em!important;line-height:1.45!important}
     nav button span:first-child{font-size:12px!important;font-weight:600!important}
     nav button span:last-child{font-size:11px!important;font-weight:500!important}
+    /* 展開詳細內容：統一 14px，避免段落與條列字級不一致 */
+    main .event-detail,main .event-detail p,main .event-detail li,
+    main .event-detail a,main .event-detail span{font-size:14px!important;line-height:1.6!important}
 
 
 /* ===== 導航小精靈 ===== */
@@ -907,7 +910,7 @@
 
             {/* 展開抽屜區塊 */}
             {isExpanded && (
-              <div className="px-3 pb-3 pt-1 border-t border-slate-100 text-xs text-slate-600 space-y-2 bg-slate-50/50">
+              <div className="event-detail px-3 pb-3 pt-1 border-t border-slate-100 text-xs text-slate-600 space-y-2 bg-slate-50/50">
                 {event.transport && (
                   <div className="bg-indigo-50/80 p-2.5 rounded-lg border border-indigo-100/80">
                     <div className="flex items-center gap-1 font-bold text-indigo-800 mb-0.5">
