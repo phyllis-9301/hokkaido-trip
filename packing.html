@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>北海道行李分配和打包清單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#e9f1f5;
+    --surface:#ffffff;
+    --surface-2:#f2f7f9;
+    --ink:#12303f;
+    --ink-2:#4a6572;
+    --line:#d3e0e6;
+    --navy:#0f2f42;
+    --navy-2:#17455e;
+    --sky:#2b7ea6;
+    --sky-soft:#dceef5;
+    --accent:#e4572e;
+    --accent-soft:#fdeee7;
+    --good:#1e7d5a;
+    --good-soft:#e2f2ea;
+    --warn-bg:#fff3d9;
+    --warn-ink:#7a5200;
+    --warn-line:#ecd28a;
+    --shadow:0 10px 28px rgba(15,47,66,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1a23;
+      --surface:#142a37;
+      --surface-2:#19323f;
+      --ink:#e9f3f7;
+      --ink-2:#a9c0cb;
+      --line:#274656;
+      --navy:#0a2434;
+      --navy-2:#12384f;
+      --sky:#6cb6d6;
+      --sky-soft:#1b3d4f;
+      --accent:#ff8a5c;
+      --accent-soft:#3d2a20;
+      --good:#5fcea5;
+      --good-soft:#173a2e;
+      --warn-bg:#3a2f14;
+      --warn-ink:#f2d488;
+      --warn-line:#6b5a26;
+      --shadow:0 10px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---------- header ---------- */
+  header{
+    background:
+      radial-gradient(circle at 12% 20%, rgba(255,255,255,.20) 0 2px, transparent 3px),
+      radial-gradient(circle at 84% 14%, rgba(255,255,255,.16) 0 2px, transparent 3px),
+      radial-gradient(circle at 68% 62%, rgba(255,255,255,.14) 0 2px, transparent 3px),
+      radial-gradient(circle at 30% 78%, rgba(255,255,255,.12) 0 2px, transparent 3px),
+      radial-gradient(circle at 94% 72%, rgba(255,255,255,.18) 0 2px, transparent 3px),
+      linear-gradient(150deg, var(--navy) 0%, var(--navy-2) 78%);
+    color:#eef6fa;
+    border-radius:0 0 26px 26px;
+    padding:30px 0 26px;
+    margin-bottom:18px;
+  }
+  header .wrap{padding-bottom:0}
+  .kicker{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:#9fd0e6;margin:0 0 6px}
+  h1{
+    font-family:"Noto Serif TC", serif;
+    font-size:clamp(1.65rem, 6vw, 2.5rem);
+    line-height:1.22;margin:0 0 10px;font-weight:900;
+  }
+  .lede{margin:0 0 16px;color:#c8dde8;font-size:.98rem;max-width:34em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .chips li{
+    border:1px solid rgba(255,255,255,.32);border-radius:999px;
+    padding:4px 12px;font-size:.85rem;font-weight:700;color:#eef6fa;
+  }
+
+  .alert{
+    display:flex;gap:10px;align-items:flex-start;
+    background:var(--warn-bg);color:var(--warn-ink);
+    border:1px solid var(--warn-line);border-radius:14px;
+    padding:12px 14px;font-size:.94rem;margin-bottom:22px;
+  }
+  .alert b{white-space:nowrap}
+  .alert p{margin:0}
+
+  /* ---------- sections ---------- */
+  section{margin-bottom:30px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  h2{
+    font-family:"Noto Serif TC", serif;
+    font-size:1.35rem;margin:0;font-weight:900;
+  }
+  .sec-head .sub{color:var(--ink-2);font-size:.9rem;font-weight:500}
+  .total{
+    margin-left:auto;background:var(--sky-soft);color:var(--sky);
+    font-weight:900;border-radius:999px;padding:3px 12px;font-size:.88rem;white-space:nowrap;
+  }
+  @media (prefers-color-scheme: dark){ .total{color:var(--sky)} }
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* outbound suitcases */
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .case{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;position:relative;
+  }
+  .case::before{ /* suitcase handle */
+    content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);
+    width:52px;height:12px;border:3px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;
+    background:transparent;
+  }
+  .case-a{grid-column:1 / -1}
+  @media (min-width:640px){
+    .cases{grid-template-columns:1fr 1fr 1fr}
+    .case-a{grid-column:auto}
+    .bc-note{grid-column:2 / -1 !important}
+  }
+  .case-letter{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    font-weight:900;font-size:1.1rem;background:var(--accent);color:#fff;margin-bottom:10px;
+  }
+  .case-b .case-letter,.case-c .case-letter{background:var(--sky)}
+  .case h3{margin:0 0 2px;font-size:1rem}
+  .case .owner{color:var(--ink-2);font-size:.86rem;margin:0 0 10px}
+  .target{font-size:1.9rem;font-weight:900;line-height:1.1}
+  .target small{font-size:.95rem;font-weight:700;color:var(--ink-2)}
+  .target-label{font-size:.8rem;color:var(--ink-2);font-weight:700;letter-spacing:.06em}
+  .case .note{margin:10px 0 0;font-size:.9rem}
+  .bc-note{
+    grid-column:1 / -1;text-align:center;color:var(--sky);font-weight:700;font-size:.9rem;
+    border:1.5px dashed var(--sky);border-radius:12px;padding:8px 10px;background:var(--sky-soft);
+  }
+  .carryon{
+    margin-top:12px;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);
+  }
+  .carryon-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .carryon .big{font-size:1.45rem;font-weight:900;line-height:1.25}
+  .carryon .big small{font-size:.92rem;color:var(--ink-2);font-weight:700}
+  .carryon-tag{
+    margin-left:auto;background:var(--accent-soft);color:var(--accent);
+    font-weight:900;font-size:.82rem;border-radius:999px;padding:3px 11px;white-space:nowrap;
+  }
+  .carryon-pieces{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+  .carryon-piece{min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .carryon-piece .p-count{font-weight:900;color:var(--sky);font-size:.84rem;letter-spacing:.04em}
+  .carryon-piece .p-name{font-weight:900;font-size:1.02rem;margin:1px 0 5px}
+  .carryon-piece .p-size{margin:0 0 5px;color:var(--ink);font-weight:900;line-height:1.4}
+  .carryon-piece .p-desc{margin:0;font-size:.88rem;color:var(--ink-2)}
+  .carryon-piece .p-desc b{color:var(--ink)}
+  .carryon-plus{align-self:center;font-weight:900;font-size:1.2rem;color:var(--ink-2)}
+  .carryon-rules{list-style:none;margin:12px 0 0;padding:0}
+  .carryon-rules li{
+    position:relative;padding:7px 0 7px 18px;font-size:.92rem;color:var(--ink-2);
+    border-top:1px solid var(--line);
+  }
+  .carryon-rules li::before{
+    content:"";position:absolute;left:2px;top:16px;width:7px;height:7px;border-radius:50%;
+    background:var(--sky);
+  }
+  .carryon-rules b{color:var(--ink)}
+  .carryon-rules li.fee{color:var(--warn-ink)}
+  .carryon-rules li.fee::before{background:var(--accent)}
+  .carryon-rules li.fee b{color:var(--warn-ink)}
+  .carryon-note{margin:10px 0 0;font-size:.92rem;color:var(--ink-2)}
+  .carryon-note b{color:var(--ink)}
+  @media (max-width:520px){
+    .carryon-pieces{gap:7px}
+    .carryon-piece{padding:10px}
+    .carryon-piece .p-name{font-size:.96rem}
+    .carryon-piece .p-size{font-size:.9rem}
+    .carryon-piece .p-desc{font-size:.82rem;line-height:1.5}
+    .carryon-plus{font-size:1rem}
+    .carryon-tag{margin-left:0}
+  }
+
+  /* return bars */
+  .return-card{padding:18px 16px 8px}
+  .rrow{display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+  .rrow:last-of-type{border-bottom:none}
+  .rrow .who{font-weight:900}
+  .rrow .who small{display:block;font-weight:500;color:var(--ink-2);font-size:.78rem}
+  .bar{height:16px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--sky),var(--navy-2))}
+  .rrow:first-child .bar i{background:linear-gradient(90deg,var(--accent),#c23e18)}
+  .rrow .kg{font-weight:900;white-space:nowrap}
+  .rrow .kg small{color:var(--ink-2);font-weight:700}
+  .rrow .what{grid-column:2 / -1;color:var(--ink-2);font-size:.88rem;margin-top:-4px}
+  .bar.split{display:flex;gap:3px;background:transparent;overflow:visible}
+  .bar.split i{border-radius:999px}
+  .bar.split i:first-child{background:linear-gradient(90deg,var(--accent),#c23e18)}
+  .bar.split i:last-child{background:var(--sky)}
+  .split-cases{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .split-case{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .split-case .s-name{font-weight:900;color:var(--ink);font-size:.92rem}
+  .split-case .s-kg{font-weight:900;font-size:1.25rem;line-height:1.25;color:var(--accent)}
+  .split-case.small .s-kg{color:var(--sky)}
+  .split-case .s-kg small{font-size:.82rem;color:var(--ink-2);font-weight:700}
+  .split-case .s-note{font-size:.82rem;color:var(--ink-2)}
+  .split-note{margin:8px 0 2px;font-size:.86rem;color:var(--ink-2)}
+  .split-note b{color:var(--ink)}
+  @media (max-width:520px){ .split-cases{grid-template-columns:1fr 1fr} .split-case{padding:8px 10px} }
+  .return-note{color:var(--ink-2);font-size:.9rem;margin:6px 0 12px}
+
+  /* ---------- checklist ---------- */
+  .progress-bar{
+    position:sticky;top:0;z-index:5;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:12px 16px;margin-bottom:14px;
+  }
+  .progress-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .progress-top .count{font-weight:900;font-size:1.05rem}
+  .progress-top .hint{color:var(--ink-2);font-size:.8rem}
+  .progress-actions{margin-left:auto;display:flex;gap:8px}
+  button{
+    font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+    border-radius:999px;padding:8px 14px;min-height:38px;
+  }
+  button[aria-pressed="true"]{background:var(--navy);color:#eef6fa;border-color:var(--navy)}
+  button:focus-visible, input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:10px}
+  .track i{display:block;height:100%;width:0;background:var(--good);border-radius:999px;transition:width .3s ease}
+  .done-msg{display:none;margin:10px 0 0;color:var(--good);font-weight:900}
+  .done-msg.show{display:block}
+
+  .group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+  .group-head{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    padding:14px 16px 10px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  }
+  .group-head h3{margin:0;font-size:1.05rem;font-weight:900}
+  .group-head .g-sub{color:var(--ink-2);font-size:.85rem}
+  .group-head .g-count{margin-left:auto;color:var(--sky);font-weight:900;font-size:.88rem;white-space:nowrap}
+  ul.items{list-style:none;margin:0;padding:6px 8px}
+  ul.items li{border-bottom:1px solid var(--line)}
+  ul.items li:last-child{border-bottom:none}
+  label.item{
+    display:flex;align-items:center;gap:12px;
+    padding:10px 8px;min-height:48px;cursor:pointer;border-radius:10px;
+  }
+  label.item:active{background:var(--surface-2)}
+  label.item input[type="checkbox"]{
+    appearance:none;-webkit-appearance:none;flex:none;
+    width:26px;height:26px;margin:0;border:2px solid var(--sky);border-radius:8px;
+    background:var(--surface);cursor:pointer;position:relative;
+  }
+  label.item input[type="checkbox"]:checked{background:var(--good);border-color:var(--good)}
+  label.item input[type="checkbox"]:checked::after{
+    content:"";position:absolute;left:8px;top:3px;width:6px;height:12px;
+    border:solid #fff;border-width:0 3px 3px 0;transform:rotate(42deg);
+  }
+  .item-text{flex:1}
+  .item-text .name{font-weight:600}
+  .item-text .detail{display:block;color:var(--ink-2);font-size:.85rem}
+  label.item:has(input:checked) .name{color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:2px}
+  label.item:has(input:checked) .detail{opacity:.65}
+  body.hide-packed li:has(input:checked){display:none}
+  body.hide-packed .group.all-done ul.items{display:none}
+  .group-done{display:none;padding:12px 16px;color:var(--good);font-weight:700;font-size:.92rem}
+  body.hide-packed .group.all-done .group-done{display:block}
+  .item-note{
+    margin:12px 16px 2px;padding:10px 12px;border-radius:10px;
+    background:var(--accent-soft);color:var(--ink);
+    font-size:.92rem;font-weight:700;
+  }
+
+  /* principles */
+  ol.steps{list-style:none;counter-reset:step;margin:0;padding:8px 16px}
+  ol.steps li{
+    counter-increment:step;display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px solid var(--line);
+  }
+  ol.steps li:last-child{border-bottom:none}
+  ol.steps li::before{
+    content:counter(step);flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--navy);color:#eef6fa;font-weight:900;display:grid;place-items:center;font-size:.95rem;
+  }
+  ol.steps p{margin:3px 0 0}
+  ol.steps b{color:var(--accent)}
+
+  /* Visit Japan Web */
+  .vjw{padding:16px}
+  .vjw-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .vjw-head .big{font-size:1.25rem;font-weight:900;line-height:1.3}
+  .vjw-tag{
+    margin-left:auto;background:var(--good-soft);color:var(--good);
+    font-weight:900;font-size:.82rem;border-radius:999px;padding:3px 11px;white-space:nowrap;
+  }
+  .vjw-lede{margin:0 0 12px;color:var(--ink-2);font-size:.94rem}
+  .vjw-lede b{color:var(--ink)}
+  .vjw-link{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--navy);color:#eef6fa;text-decoration:none;
+    font-weight:900;font-size:.98rem;border-radius:999px;
+    padding:11px 20px;min-height:46px;margin:0 0 14px;
+  }
+  .vjw-link:active{background:var(--navy-2)}
+  .vjw-link:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .vjw-link .ext{font-size:.9em;line-height:1}
+  .vjw-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  .vjw-field{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+  .vjw-field.wide{grid-column:1 / -1}
+  .vjw-field dt{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--ink-2)}
+  .vjw-field dd{margin:2px 0 0;font-weight:900;overflow-wrap:anywhere}
+  .vjw-field dd small{display:block;font-weight:500;color:var(--ink-2);font-size:.85rem}
+  .vjw-open-note{margin:-6px 0 14px;color:var(--ink-2);font-size:.88rem}
+  .copy-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .copy-line + .copy-line{margin-top:6px}
+  .copy-btn{
+    flex:none;min-height:32px;padding:4px 12px;font-size:.82rem;font-weight:900;
+    background:var(--surface);border-color:var(--line);color:var(--sky);
+  }
+  .copy-btn.copied{background:var(--good-soft);color:var(--good);border-color:transparent}
+  @media (max-width:520px){ .vjw-tag{margin-left:0} }
+
+  footer{color:var(--ink-2);font-size:.85rem;text-align:center;margin-top:8px}
+
+  @media (max-width:520px){
+    .rrow{grid-template-columns:74px 1fr auto}
+    .target{font-size:1.55rem}
+    .case{padding:14px 12px}
+    .progress-actions{margin-left:0}
+  }
+  @media print{
+    .progress-actions{display:none}
+    .progress-bar{position:static}
+    body{background:#fff}
+    .card,.case,.group,.carryon,.vjw{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<a href="index.html" style="display:inline-block;margin:12px 16px 0;font-size:14px;color:#2563eb;text-decoration:none">← 返回行程表</a>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">HOKKAIDO · 雪地行李</p>
+    <h1>北海道行李分配<br>和打包清單</h1>
+    <p class="lede">去程 3 箱輕裝出發、重的集中一箱；回程伴手禮照額度分重量放。</p>
+    <ul class="chips">
+      <li>2026/12/23 – 12/27</li>
+      <li>5 天 4 夜</li>
+      <li>6 位大人</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="alert" role="note">
+    <b>注意</b>
+    <p>不同訂位代號，託運額度<strong>不能合併</strong>。箱子要掛在有買額度的人名下託運。</p>
+  </div>
+
+  <!-- 出發前提醒 -->
+  <section aria-labelledby="vjw-h">
+    <div class="sec-head">
+      <h2 id="vjw-h">出發前提醒</h2>
+      <span class="sub">每個人都要填</span>
+    </div>
+    <div class="card vjw">
+      <div class="vjw-head">
+        <div class="big">填好 Visit Japan Web</div>
+        <span class="vjw-tag">免費 · 只有網頁版</span>
+      </div>
+      <p class="vjw-lede">出發前先填好，<b>每個人都要有自己的 QR Code</b>，填完先截圖存好，入境時直接出示。</p>
+      <a class="vjw-link" id="vjw-open" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">開啟 Visit Japan Web <span class="ext" aria-hidden="true">↗</span></a>
+      <p class="vjw-open-note">手機會直接跳到預設瀏覽器開啟，這頁會留著不被覆蓋；填的時候可以切回來，或先按下面的「複製」再貼上。</p>
+      <dl class="vjw-fields">
+        <div class="vjw-field">
+          <dt>航班</dt>
+          <dd class="copy-line"><span>IT234</span><button type="button" class="copy-btn" data-copy="IT234" aria-label="複製航班 IT234">複製</button></dd>
+        </div>
+        <div class="vjw-field">
+          <dt>停留天數</dt>
+          <dd>5 天</dd>
+        </div>
+        <div class="vjw-field wide">
+          <dt>住宿（第一晚）</dt>
+          <dd>
+            <div class="copy-line"><span>OTARU FURUKAWA（小樽古川旅館）</span><button type="button" class="copy-btn" data-copy="OTARU FURUKAWA" aria-label="複製住宿名稱 OTARU FURUKAWA">複製</button></div>
+            <div class="copy-line"><span>〒0470031 北海道小樽市色内1丁目2番15号</span><button type="button" class="copy-btn" data-copy="〒0470031 北海道小樽市色内1丁目2番15号" aria-label="複製住宿地址">複製</button></div>
+          </dd>
+        </div>
+        <div class="vjw-field wide">
+          <dt>住宿電話</dt>
+          <dd>
+            <div class="copy-line"><span>0134292345</span><button type="button" class="copy-btn" data-copy="0134292345" aria-label="複製住宿電話 0134292345">複製</button></div>
+            <small>填數字、不加連字號</small>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 去程 -->
+  <section aria-labelledby="outbound-h">
+    <div class="sec-head">
+      <h2 id="outbound-h">去程分配</h2>
+      <span class="sub">3 個 28 吋行李箱</span>
+      <span class="total">額度 15 + 20 kg</span>
+    </div>
+
+    <div class="cases">
+      <article class="case case-a">
+        <div class="case-letter" aria-hidden="true">A</div>
+        <h3>A 箱</h3>
+        <p class="owner">掛 15 kg 的人 · 1 箱</p>
+        <div class="target-label">目標重量</div>
+        <div class="target">≤ 14.5 <small>kg</small></div>
+        <p class="note"><strong>重的東西集中放這箱。</strong></p>
+      </article>
+
+      <article class="case case-b">
+        <div class="case-letter" aria-hidden="true">B</div>
+        <h3>B 箱</h3>
+        <p class="owner">掛 20 kg 的人</p>
+        <div class="target-label">約</div>
+        <div class="target">9.5–10 <small>kg</small></div>
+        <p class="note">只放輕的。</p>
+      </article>
+
+      <article class="case case-c">
+        <div class="case-letter" aria-hidden="true">C</div>
+        <h3>C 箱</h3>
+        <p class="owner">掛 20 kg 的人</p>
+        <div class="target-label">約</div>
+        <div class="target">9.5–10 <small>kg</small></div>
+        <p class="note">只放輕的。</p>
+      </article>
+
+      <p class="bc-note">B + C 兩箱合計 ≤ 19.5 kg</p>
+    </div>
+
+    <div class="carryon">
+      <div class="carryon-head">
+        <div class="big">每人隨身 2 件 <small>合計不超過 10 kg</small></div>
+        <span class="carryon-tag">台灣虎航規範</span>
+      </div>
+      <div class="carryon-pieces">
+        <article class="carryon-piece">
+          <div class="p-count">1 件</div>
+          <h3 class="p-name">手提行李</h3>
+          <p class="p-size">尺寸小於 54×38×23 公分</p>
+          <p class="p-desc">含輪子、把手等外部突出物。</p>
+        </article>
+        <div class="carryon-plus" aria-hidden="true">＋</div>
+        <article class="carryon-piece">
+          <div class="p-count">1 件</div>
+          <h3 class="p-name">個人隨身物品</h3>
+          <p class="p-size">官網未公布固定尺寸</p>
+          <p class="p-desc">如手提包、電腦包或<b>免稅商品</b>。機場工作人員會測量大小、數量與重量，並貼上<b>黃色標籤</b>；建議以能放進前方座椅下方的小包為準。</p>
+        </article>
+      </div>
+      <ul class="carryon-rules">
+        <li><b>背包算其中一件</b>，不能背包＋登機箱＋小包共三件。</li>
+        <li><b>免稅商品也算一件</b>，並計入合計 10 公斤。</li>
+        <li><b>20 吋登機箱要量含輪尺寸</b>，不是所有 20 吋都符合 54×38×23 公分。</li>
+        <li class="fee"><b>超件或超重</b>未在報到櫃台託運，登機門託運每件收 <b>NT$2,000</b>。</li>
+      </ul>
+      <p class="carryon-note">大外套<b>直接穿身上</b>，不佔託運重量；雪靴放背包或登機箱，<b>不要穿著過安檢</b>，穿一般好穿脫的鞋，到新千歲機場再換雪靴。</p>
+    </div>
+  </section>
+
+  <!-- 回程 -->
+  <section aria-labelledby="return-h">
+    <div class="sec-head">
+      <h2 id="return-h">回程分配</h2>
+      <span class="sub">伴手禮照額度分</span>
+      <span class="total">額度 30 + 20 + 15 kg</span>
+    </div>
+
+    <div class="card return-card">
+      <div class="rrow">
+        <div class="who">30 kg<small>的人 · 拆兩件託運</small></div>
+        <div class="bar split" aria-hidden="true"><i style="width:69%"></i><i style="width:31%"></i></div>
+        <div class="kg">合計 ≤ 29 <small>kg</small></div>
+        <div class="what">
+          重的伴手禮、藥妝放這組，拆兩件託運，不要全塞進一箱
+          <div class="split-cases">
+            <div class="split-case">
+              <div class="s-name">28 吋行李箱</div>
+              <div class="s-kg">≤ 20 <small>kg</small></div>
+              <div class="s-note">回程託運</div>
+            </div>
+            <div class="split-case small">
+              <div class="s-name">20 吋登機箱</div>
+              <div class="s-kg">≤ 9 <small>kg</small></div>
+              <div class="s-note">回程改託運</div>
+            </div>
+          </div>
+          <p class="split-note">去程 20 吋可以當<b>隨身登機箱</b>帶去，但要先量含輪、含把手的尺寸，小於 54×38×23 公分才符合，不是所有 20 吋都可以；隨身共 2 件合計 10 kg 以內。回程裝伴手禮後改託運，算在 30 kg 額度內。</p>
+        </div>
+      </div>
+      <div class="rrow">
+        <div class="who">20 kg<small>的人</small></div>
+        <div class="bar" aria-hidden="true"><i style="width:66%"></i></div>
+        <div class="kg">≤ 19 <small>kg</small></div>
+      </div>
+      <div class="rrow">
+        <div class="who">15 kg<small>的人</small></div>
+        <div class="bar" aria-hidden="true"><i style="width:48%"></i></div>
+        <div class="kg">≤ 14 <small>kg</small></div>
+        <div class="what">只放輕的</div>
+      </div>
+      <p class="return-note">單件行李不能超過 30 kg；液體、酒類包好，放託運箱中間。</p>
+    </div>
+  </section>
+
+  <!-- 打包清單 -->
+  <section aria-labelledby="pack-h">
+    <div class="sec-head">
+      <h2 id="pack-h">每人打包清單</h2>
+      <span class="sub">邊打包邊勾</span>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-top">
+        <span class="count" id="progress-count">已打包 0 / 34</span>
+        <span class="hint">勾選只在這次開啟有效</span>
+        <div class="progress-actions">
+          <button type="button" id="toggle-packed" aria-pressed="false">隱藏已打包</button>
+          <button type="button" id="reset">全部取消</button>
+        </div>
+      </div>
+      <div class="track" role="progressbar" aria-label="打包進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track">
+        <i id="track-fill"></i>
+      </div>
+      <p class="done-msg" id="done-msg">全部打包完成，北海道見！</p>
+    </div>
+
+    <div class="group" data-group>
+      <div class="group-head">
+        <h3>穿身上</h3>
+        <span class="g-sub">不佔行李重量 · 穿一般好穿脫的鞋過安檢，到新千歲機場再換雪靴</span>
+        <span class="g-count" data-count></span>
+      </div>
+      <ul class="items">
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">大外套</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">圍巾</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">手套</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">毛帽</span></span></label></li>
+      </ul>
+      <p class="group-done">這組都好了 ✓</p>
+    </div>
+
+    <div class="group" data-group>
+      <div class="group-head">
+        <h3>隨身包／登機箱</h3>
+        <span class="g-sub">每人 2 件合計 10 kg 內 · 背包算一件，免稅商品也算一件</span>
+        <span class="g-count" data-count></span>
+      </div>
+      <p class="item-note">出發日穿便鞋搭機，雪靴放隨身行李，抵達新千歲機場再換雪靴。</p>
+      <ul class="items">
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">雪靴（放背包或登機箱，不要穿著過安檢）</span><span class="detail">到新千歲機場再換上</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">護照</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">錢包</span><span class="detail">含日圓現鈔，隨身不要託運</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">手機</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">行動電源</span><span class="detail">不能託運，一定要隨身</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">充電線</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">藥品</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">眼鏡／隱形眼鏡</span><span class="detail">有需要的人再帶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">發熱衣一套</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗小包</span><span class="detail">液體每瓶 100 ml 以內，超過 100ml 的液體只能托運</span></span></label></li>
+      </ul>
+      <p class="group-done">這組都好了 ✓</p>
+    </div>
+
+    <div class="group" data-group>
+      <div class="group-head">
+        <h3>託運</h3>
+        <span class="g-count" data-count></span>
+      </div>
+      <ul class="items">
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">發熱衣褲 2 套</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">毛衣或刷毛 2 件</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">長褲 1–2 件</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">內衣褲襪子 5 套</span><span class="detail">5 天帶滿 5 套，沒時間洗衣服，不要少帶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">睡衣 1 套</span><span class="detail">古川旅館有浴衣，第一晚可不帶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗用品小瓶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">保養品</span><span class="detail">日本冬天很乾，乳液、護手霜必帶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">暖暖包</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">冰爪或防滑鞋套</span><span class="detail">小樽和動物園路面結冰</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">壓縮袋</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">髒衣袋</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">摺疊購物袋</span><span class="detail">回程裝伴手禮</span></span></label></li>
+      </ul>
+      <p class="group-done">這組都好了 ✓</p>
+    </div>
+
+    <div class="group" data-group>
+      <div class="group-head">
+        <h3>共用物品</h3>
+        <span class="g-sub">充電組每房一份，其餘先講好誰帶</span>
+        <span class="g-count" data-count></span>
+      </div>
+      <ul class="items">
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">每房一份，共 3 份（轉接頭／多孔充電器／延長線）</span><span class="detail">日本與台灣同為兩孔插座，手機充電器可直接用，三孔插頭才需要轉接頭</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">行李秤</span><span class="detail">回程秤重用</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">感冒藥</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">腸胃藥</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">止痛藥</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">OK 繃</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">夾鏈袋</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">摺疊保冷袋 1–2 個（共用，回程裝生巧克力、起司蛋糕）</span></span></label></li>
+      </ul>
+      <p class="group-done">這組都好了 ✓</p>
+    </div>
+  </section>
+
+  <!-- 原則 -->
+  <section aria-labelledby="rules-h">
+    <div class="sec-head">
+      <h2 id="rules-h">打包原則</h2>
+    </div>
+    <div class="card">
+      <ol class="steps">
+        <li><p>先決定 A、B、C 箱各歸誰，箱子貼上持有人的名字。</p></li>
+        <li><p>重的進 <b>A 箱</b>，B、C 箱只放衣服這種輕的。</p></li>
+        <li><p>出發前在家秤好三箱，留 <b>0.5 kg</b> 緩衝；超重就線上加購，不要到機場付每公斤 NT$500。</p></li>
+        <li><p>回程前一晚在飯店秤重分配，重的往 <b>30 kg</b> 那組挪。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>2026/12/23 – 12/27 · 北海道 5 天 4 夜 · 6 位大人</footer>
+</div>
+
+<script>
+(function(){
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"]'));
+  var countEl = document.getElementById('progress-count');
+  var fill = document.getElementById('track-fill');
+  var track = document.getElementById('track');
+  var doneMsg = document.getElementById('done-msg');
+  var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+
+  function update(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    var total = boxes.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    countEl.textContent = '已打包 ' + done + ' / ' + total;
+    fill.style.width = pct + '%';
+    track.setAttribute('aria-valuenow', String(pct));
+    doneMsg.classList.toggle('show', done === total && total > 0);
+    groups.forEach(function(g){
+      var items = g.querySelectorAll('input[type="checkbox"]');
+      var d = 0;
+      items.forEach(function(b){ if (b.checked) d++; });
+      g.querySelector('[data-count]').textContent = d + ' / ' + items.length;
+      g.classList.toggle('all-done', d === items.length);
+    });
+  }
+
+  boxes.forEach(function(b){ b.addEventListener('change', update); });
+
+  var toggle = document.getElementById('toggle-packed');
+  toggle.addEventListener('click', function(){
+    var on = document.body.classList.toggle('hide-packed');
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? '顯示全部' : '隱藏已打包';
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    update();
+  });
+
+  /* Visit Japan Web：手機內建瀏覽器會用 target="_blank" 覆蓋這頁，
+     改用系統 scheme 直接跳預設瀏覽器開啟，只開一次；
+     桌機不攔截，維持 target="_blank" 另開新分頁。 */
+  var vjwLink = document.getElementById('vjw-open');
+  if (vjwLink) {
+    vjwLink.addEventListener('click', function(event){
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
+      if (isIOS) {
+        event.preventDefault();
+        window.location.assign('x-safari-https://www.vjw.digital.go.jp/');
+      } else if (isAndroid) {
+        event.preventDefault();
+        window.location.assign('intent://www.vjw.digital.go.jp/#Intent;scheme=https;action=android.intent.action.VIEW;end');
+      }
+    });
+  }
+
+  /* 複製按鈕：填表前先複製，不必在分頁之間來回切換抄寫 */
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.copy-btn')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.getAttribute('data-copy')).then(function(){
+        btn.textContent = '已複製 ✓';
+        btn.classList.add('copied');
+        setTimeout(function(){
+          btn.textContent = '複製';
+          btn.classList.remove('copied');
+        }, 1600);
+      }).catch(function(){
+        btn.textContent = '請長按文字複製';
+        setTimeout(function(){ btn.textContent = '複製'; }, 2000);
+      });
+    });
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
