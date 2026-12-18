@@ -82,6 +82,17 @@
     main [class~="space-y-2"][class~="border-t"]{animation:expandIn .28s ease both;transform-origin:top}
     main svg{transition:transform .25s ease}
     nav button:active{transform:scale(.94)}
+    /* UX 優化：觸控目標 / 易讀 / focus / 防橫向捲動 */
+    html,body{overflow-x:hidden}
+    body{font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+    img,video{max-width:100%}
+    nav button{min-height:52px;min-width:56px;padding:8px 10px!important}
+    header a[href="packing.html"]{
+      display:inline-flex;align-items:center;min-height:44px;
+      padding:10px 14px!important;font-size:13px!important}
+    main button{min-height:44px}
+    main a{color:var(--sky);font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
   </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">

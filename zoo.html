@@ -33,7 +33,21 @@ a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid 
     main li:nth-child(4){animation-delay:.09s}
     main li:nth-child(5){animation-delay:.12s}
     a:active{opacity:.65}
+
+    /* UX 優化：觸控目標 / 易讀 / focus / 防橫向捲動 */
+    html,body{overflow-x:hidden}
+    body{font-size:16px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+    img,video{max-width:100%}
+    p,li{font-size:16px;line-height:1.7}
+    li{margin:10px 0}
+    a{color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:3px;
+      display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;overflow-wrap:anywhere}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+    .back-link{position:sticky;top:8px;z-index:5;display:inline-flex;align-items:center;
+      min-height:44px;padding:8px 14px;margin:0 0 14px;font-size:.95rem;
+      text-decoration:none;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 </style></head><body><main>
+<a class="back-link" href="index.html">← 返回行程表</a>
 <h1>旭山動物園 2 小時路線</h1>
 <p class="note">冬季 10:30 開園。園內是山坡雪地，穿防滑雪靴，逆時針繞最順。</p>
 <h2>參觀順序</h2><ol>
