@@ -93,7 +93,41 @@
     main button{min-height:44px}
     main a{color:var(--sky);font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
     a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-  </style>
+  
+    /* ===== 設計系統 v2：字級階梯/間距/金色點綴/聖誕特效 ===== */
+    :root{--gold:#c9a45c;--gold-soft:rgba(201,164,92,.35);--shadow-soft:0 8px 24px rgba(15,47,66,.08),0 2px 8px rgba(15,47,66,.05)}
+    @keyframes snowDrift{from{background-position:0 -120px,40px -60px,90px -180px}to{background-position:24px 240px,64px 300px,114px 180px}}
+    @keyframes lightsBreath{0%,100%{opacity:.55}50%{opacity:1}}
+    .xmas-snow{position:relative;overflow:hidden}
+    .xmas-snow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.75) 1.5px,transparent 2.2px);
+      background-size:120px 120px,90px 90px,160px 160px;animation:snowDrift 22s linear infinite}
+    .xmas-lights::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;pointer-events:none;
+      background-image:radial-gradient(circle at 4px 4px,#f3d492 2.2px,rgba(243,212,146,.25) 4px,transparent 6px);
+      background-size:36px 8px;background-repeat:repeat-x;animation:lightsBreath 4.5s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){.xmas-snow::before,.xmas-lights::after{animation:none!important}}
+
+    header{position:relative;overflow:hidden;padding:20px 16px 24px!important}
+    header .opacity-30{opacity:.16!important}
+    header::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;pointer-events:none;z-index:1;
+      background-image:radial-gradient(circle at 4px 4px,#f3d492 2.2px,rgba(243,212,146,.25) 4px,transparent 6px);
+      background-size:36px 8px;background-repeat:repeat-x;animation:lightsBreath 4.5s ease-in-out infinite}
+    header h1{font-size:28px!important;line-height:1.3;letter-spacing:.06em}
+    header h1::after{content:"";display:block;width:48px;height:2px;margin:10px auto 0;border-radius:999px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    header p{font-size:14px!important;margin-top:8px!important;letter-spacing:.14em}
+    main{padding:16px!important}
+    main h2{font-size:22px!important;line-height:1.4}
+    main [class~="text-base"]{font-size:18px!important;line-height:1.5}
+    main [class~="text-sm"]{font-size:16px!important;line-height:1.6}
+    main [class~="text-xs"]{font-size:14px!important;line-height:1.6}
+    main [class~="rounded-2xl"]{box-shadow:var(--shadow-soft)!important;transition:box-shadow .25s ease,transform .15s ease}
+    main [class~="rounded-2xl"]:active{box-shadow:0 6px 20px rgba(15,47,66,.10),0 0 0 1px var(--gold-soft)!important}
+    @media (hover:hover){main [class~="rounded-2xl"]:hover{box-shadow:0 12px 32px rgba(15,47,66,.12),0 0 0 1px var(--gold-soft)!important}}
+    nav [class~="bg-blue-600"]{background:var(--navy)!important;box-shadow:inset 0 -2px 0 var(--gold)!important}
+    @media (prefers-reduced-motion: reduce){header::after{animation:none!important}}
+
+</style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
 

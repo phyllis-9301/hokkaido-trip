@@ -396,6 +396,49 @@
     .back-link{display:inline-flex;align-items:center;min-height:44px;margin:8px 16px 0;
       padding:8px 14px;font-size:.95rem;font-weight:700;color:var(--sky);
       text-decoration:none;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+
+    /* ===== 設計系統 v2：字級階梯/間距/金色點綴/聖誕特效 ===== */
+    :root{--gold:#c9a45c;--gold-soft:rgba(201,164,92,.35);--shadow-soft:0 8px 24px rgba(15,47,66,.08),0 2px 8px rgba(15,47,66,.05)}
+    @keyframes snowDrift{from{background-position:0 -120px,40px -60px,90px -180px}to{background-position:24px 240px,64px 300px,114px 180px}}
+    @keyframes lightsBreath{0%,100%{opacity:.55}50%{opacity:1}}
+    .xmas-snow{position:relative;overflow:hidden}
+    .xmas-snow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.75) 1.5px,transparent 2.2px);
+      background-size:120px 120px,90px 90px,160px 160px;animation:snowDrift 22s linear infinite}
+    .xmas-lights::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;pointer-events:none;
+      background-image:radial-gradient(circle at 4px 4px,#f3d492 2.2px,rgba(243,212,146,.25) 4px,transparent 6px);
+      background-size:36px 8px;background-repeat:repeat-x;animation:lightsBreath 4.5s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){.xmas-snow::before,.xmas-lights::after{animation:none!important}}
+
+    header{position:relative;overflow:hidden;padding:32px 0 36px;margin-bottom:20px}
+    header .wrap{position:relative;z-index:1}
+    header::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.75) 1.5px,transparent 2.2px);
+      background-size:120px 120px,90px 90px,160px 160px;animation:snowDrift 22s linear infinite}
+    header::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;pointer-events:none;
+      background-image:radial-gradient(circle at 4px 4px,#f3d492 2.2px,rgba(243,212,146,.25) 4px,transparent 6px);
+      background-size:36px 8px;background-repeat:repeat-x;animation:lightsBreath 4.5s ease-in-out infinite}
+    h1{font-size:28px;line-height:1.35;letter-spacing:.03em}
+    h1::after{content:"";display:block;width:48px;height:2px;margin-top:12px;border-radius:999px;
+      background:linear-gradient(90deg,var(--gold),transparent)}
+    .kicker{font-size:12px;letter-spacing:.18em;color:#d8c08a}
+    .lede{font-size:16px;line-height:1.6;margin-bottom:16px}
+    .chips li{font-size:12px;padding:4px 12px;border-color:rgba(201,164,92,.45)}
+    h2{font-size:22px;line-height:1.4}
+    .sec-head{margin-bottom:12px}
+    .sec-head .sub{font-size:14px}
+    .total,.carryon-tag,.vjw-tag{font-size:12px;padding:4px 12px}
+    .group-head h3,.case h3,.carryon .big,.vjw-head .big{font-size:18px;line-height:1.45}
+    body{line-height:1.6}
+    .item-text .name{font-size:16px}
+    .item-text .detail,.case .owner,.case .note,.return-note,.vjw-lede,.alert{font-size:14px;line-height:1.6}
+    .target-label,.vjw-field dt{font-size:12px}
+    .card,.case,.group,.carryon,.progress-bar{box-shadow:var(--shadow-soft);transition:box-shadow .25s ease}
+    @media (hover:hover){.card:hover,.case:hover,.group:hover{box-shadow:0 12px 32px rgba(15,47,66,.12),0 0 0 1px var(--gold-soft)}}
+    label.item:active{box-shadow:inset 0 0 0 1px var(--gold-soft)}
+    section{margin-bottom:32px}
+    @media (prefers-reduced-motion: reduce){header::before,header::after{animation:none!important}}
+
 </style>
 </head>
 <body>
