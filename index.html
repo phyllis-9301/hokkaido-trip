@@ -236,8 +236,8 @@
 
 /* ===== 導航小精靈 ===== */
 .mascot-nav{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:1000;font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif}
-.mascot-btn{display:block;padding:0;border:none;border-radius:0;overflow:visible;background:transparent;cursor:pointer;animation:mascotFloat 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
-.mascot-btn img{height:88px;width:auto;object-fit:contain;display:block;pointer-events:none;transition:opacity .3s ease;filter:drop-shadow(0 6px 10px rgba(7,24,43,.35))}
+.mascot-btn{display:flex;align-items:center;justify-content:center;width:72px;height:72px;padding:0;border:none;border-radius:0;overflow:visible;background:transparent;cursor:pointer;animation:mascotFloat 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.mascot-btn img{width:72px;height:72px;object-fit:contain;object-position:center;display:block;pointer-events:none;transition:opacity .3s ease;filter:drop-shadow(0 6px 10px rgba(7,24,43,.35))}
 .mascot-btn:focus-visible{outline:3px solid #e8cf9a;outline-offset:2px}
 .mascot-btn.bounce{animation:mascotBounce .55s ease}
 @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
