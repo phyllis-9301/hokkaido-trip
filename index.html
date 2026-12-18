@@ -249,6 +249,17 @@
 .mascot-spark{position:absolute;left:0;top:0;color:#ffe9a8;text-shadow:0 0 4px #fff6d8,0 0 10px #ffd76a,0 0 20px rgba(255,190,60,.95),0 0 34px rgba(255,170,30,.7);filter:drop-shadow(0 0 6px rgba(255,205,80,.95));animation:mascotSpark 1.4s ease-out forwards}
 @keyframes mascotSpark{0%{transform:translate(-50%,-50%) rotate(0deg) scale(.7);opacity:1}60%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.3);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mascot-btn,.mascot-btn.bounce{animation:none}.mascot-tip{transition:none}.mascot-spark{display:none}}
+.sleep-pet-host{position:relative;padding-bottom:66px!important}
+.sleep-pet{position:absolute;right:8px;bottom:4px;width:56px;height:56px;padding:0;border:none;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:sleepBreathe 2.6s ease-in-out infinite;transform-origin:50% 85%}
+.sleep-pet img{width:56px;height:56px;object-fit:contain;object-position:center bottom;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(7,24,43,.28))}
+.sleep-pet:focus-visible{outline:3px solid #c8a45d;outline-offset:2px;border-radius:12px}
+.sleep-pet.awake{animation:none;transform:scale(1.12)}
+@keyframes sleepBreathe{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.05) rotate(-3deg)}}
+.sleep-zzz{position:absolute;right:52px;bottom:44px;color:#9a7a35;font-size:13px;font-weight:700;letter-spacing:1px;pointer-events:none;animation:sleepZzz 2.6s ease-in-out infinite}
+@keyframes sleepZzz{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-7px);opacity:1}}
+.sleep-msg{position:absolute;right:66px;bottom:18px;max-width:62%;padding:5px 9px;border:1px solid #c8a45d;border-radius:999px;background:#07182b;color:#f4e3bb;font-size:12px;line-height:1.4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s ease}
+.sleep-msg.show{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.sleep-pet,.sleep-zzz{animation:none}.sleep-msg{transition:none}}
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -1242,6 +1253,37 @@ btn.addEventListener('click',function(){
   sp.style.animationDelay=(Math.random()*.15)+'s';
   sparks.appendChild(sp);(function(el){setTimeout(function(){el.remove();},1650);})(sp);}
 });
+
+function maybeSleepPet(drawer){
+ if(!drawer||drawer.dataset.sleepRolled)return;
+ drawer.dataset.sleepRolled='1';
+ if(Math.random()>=1/3)return;
+ var i=Math.floor(Math.random()*IMGS.length);
+ drawer.classList.add('sleep-pet-host');
+ var zzz=document.createElement('span');zzz.className='sleep-zzz';zzz.textContent='Z z';zzz.setAttribute('aria-hidden','true');
+ var msg=document.createElement('span');msg.className='sleep-msg';msg.setAttribute('role','status');msg.textContent=NAMES[i]+'：被吵醒了…';
+ var pet=document.createElement('button');pet.type='button';pet.className='sleep-pet';
+ pet.setAttribute('aria-label','睡覺的小精靈'+NAMES[i]+'，點我叫醒');
+ var pimg=document.createElement('img');pimg.src=IMGS[i];pimg.alt=ALTS[i];pet.appendChild(pimg);
+ var wakeTimer=null;
+ pet.addEventListener('click',function(e){
+  e.stopPropagation();
+  pet.classList.add('awake');zzz.style.visibility='hidden';msg.classList.add('show');
+  clearTimeout(wakeTimer);
+  wakeTimer=setTimeout(function(){pet.classList.remove('awake');zzz.style.visibility='';msg.classList.remove('show');},2000);
+ });
+ drawer.appendChild(zzz);drawer.appendChild(msg);drawer.appendChild(pet);
+}
+function scanSleepPets(root){
+ if(!root||root.nodeType!==1)return;
+ var sel='main div[class~="space-y-2"][class~="border-t"]';
+ if(root.matches&&root.matches(sel))maybeSleepPet(root);
+ if(root.querySelectorAll){var list=root.querySelectorAll(sel);for(var k=0;k<list.length;k++)maybeSleepPet(list[k]);}
+}
+scanSleepPets(document.body);
+if(window.MutationObserver)new MutationObserver(function(muts){
+ for(var m=0;m<muts.length;m++)for(var n=0;n<muts[m].addedNodes.length;n++)scanSleepPets(muts[m].addedNodes[n]);
+}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
