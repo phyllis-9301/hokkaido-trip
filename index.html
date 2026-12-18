@@ -260,6 +260,18 @@
 .sleep-msg{position:absolute;right:66px;bottom:18px;max-width:62%;padding:5px 9px;border:1px solid #c8a45d;border-radius:999px;background:#07182b;color:#f4e3bb;font-size:12px;line-height:1.4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s ease}
 .sleep-msg.show{opacity:1;visibility:visible}
 @media (prefers-reduced-motion:reduce){.sleep-pet,.sleep-zzz{animation:none}.sleep-msg{transition:none}}
+.peek-wrap{position:absolute;right:8px;bottom:0;width:56px;height:56px;overflow:hidden}
+.peek-pet{position:absolute;left:0;bottom:0;width:56px;height:56px;padding:0;border:none;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:peekUp 3s ease-in-out infinite}
+.peek-pet img{width:56px;height:56px;object-fit:contain;object-position:center bottom;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(7,24,43,.28))}
+.peek-pet.gone{animation:none;transform:translateY(115%);transition:transform .35s ease}
+@keyframes peekUp{0%,100%{transform:translateY(42%)}50%{transform:translateY(18%)}}
+.foot-pet{position:absolute;right:8px;bottom:4px;width:56px;height:56px;padding:0;border:none;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:footWalk 2.2s ease-out both,sleepBreathe 2.6s ease-in-out 2.2s infinite;transform-origin:50% 85%}
+.foot-pet img{width:56px;height:56px;object-fit:contain;object-position:center bottom;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(7,24,43,.28))}
+@keyframes footWalk{0%{transform:translateX(-110px) rotate(-4deg);opacity:0}25%{opacity:1}50%{transform:translateX(-55px) rotate(3deg)}100%{transform:translateX(0) rotate(-3deg)}}
+.foot-print{position:absolute;bottom:6px;font-size:13px;opacity:0;pointer-events:none;animation:footFade 2.2s ease-out both}
+@keyframes footFade{0%{opacity:0}100%{opacity:.55}}
+.mascot-collection{position:absolute;right:78px;bottom:10px;padding:4px 9px;border:1px solid #c8a45d;border-radius:999px;background:rgba(7,24,43,.88);color:#f4e3bb;font-size:11px;font-weight:600;letter-spacing:.04em;white-space:nowrap;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.peek-pet,.foot-pet,.foot-print{animation:none}}
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -1230,7 +1242,13 @@ var IMGS=['data:image/webp;base64,UklGRjxmAABXRUJQVlA4WAoAAAAQAAAA/AAAPwEAQUxQSB
 var nav=document.getElementById('mascotNav'),btn=document.getElementById('mascotBtn'),img=document.getElementById('mascotImg'),tip=document.getElementById('mascotTip'),sparks=document.getElementById('mascotSparks');
 var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cur=-1,duty=0,hidden=false,lastDay=null,tipIdx=0,tipTimer=null;
-function showMascot(i){if(i===cur||!IMGS[i])return;cur=i;btn.setAttribute('aria-label','聖誕小精靈'+NAMES[i]+'，點我有小提醒');img.style.opacity='0';setTimeout(function(){img.src=IMGS[i];img.alt=ALTS[i];img.style.opacity='1';},reduced?0:160);}
+var collection=[];try{collection=JSON.parse(localStorage.getItem('hokkaido-mascot-collection-v1')||'[]');}catch(e){collection=[];}
+var badge=document.createElement('div');badge.className='mascot-collection';badge.setAttribute('aria-label','小精靈圖鑑收集進度');nav.appendChild(badge);
+function updateBadge(){badge.textContent='圖鑑 '+collection.length+'/7';}
+function celebrate(){if(reduced)return;for(var i=0;i<70;i++){var sp=document.createElement('span');sp.className='mascot-spark';sp.textContent=i%3?'✦':'●';var a=Math.random()*Math.PI*2,d=80+Math.random()*130;sp.style.setProperty('--dx',Math.cos(a)*d+'px');sp.style.setProperty('--dy',(Math.sin(a)*d-30)+'px');sp.style.setProperty('--rot',(Math.random()*320-160)+'deg');sp.style.fontSize=(i%3?18+Math.random()*14:9+Math.random()*8)+'px';sp.style.animationDelay=(Math.random()*.25)+'s';sparks.appendChild(sp);(function(el){setTimeout(function(){el.remove();},1800);})(sp);}}
+function collect(i){if(i==null||i<0||i>=IMGS.length)return;if(collection.indexOf(i)===-1){collection.push(i);try{localStorage.setItem('hokkaido-mascot-collection-v1',JSON.stringify(collection));}catch(e){}if(collection.length>=IMGS.length){tip.textContent='圖鑑集齊了！全員到齊 🎉';nav.classList.add('show-tip');clearTimeout(tipTimer);tipTimer=setTimeout(function(){nav.classList.remove('show-tip');},3500);celebrate();}}updateBadge();}
+updateBadge();
+function showMascot(i){if(i===cur||!IMGS[i])return;cur=i;collect(i);btn.setAttribute('aria-label','聖誕小精靈'+NAMES[i]+'，點我有小提醒');img.style.opacity='0';setTimeout(function(){img.src=IMGS[i];img.alt=ALTS[i];img.style.opacity='1';},reduced?0:160);}
 function setMascot(i){duty=i;if(!hidden)showMascot(i);}
 function byDate(){var n=new Date(),s=new Date(n.getFullYear(),0,0);setMascot(Math.floor((n-s)/864e5)%3);}
 function byDay(){var btns=document.querySelectorAll('nav button'),day=1;
@@ -1242,7 +1260,7 @@ if(MODE==='index'){byDay();
 }else byDate();
 btn.addEventListener('click',function(){
  if(hidden){hidden=false;showMascot(duty);}else if(Math.random()<0.25){hidden=true;showMascot(Math.random()<0.5?5:6);}
- var pool=hidden?(cur===6?TURTLE_TIPS:BAILONG_TIPS):(DAY_TIPS[duty]||DAY_TIPS[0]);tip.textContent=(NAMES[cur]||'得安')+'：'+pool[tipIdx++%pool.length];nav.classList.add('show-tip');
+ var pool=hidden?(cur===6?TURTLE_TIPS:BAILONG_TIPS):(DAY_TIPS[duty]||DAY_TIPS[0]);tip.textContent=(NAMES[cur]||'得安')+'：'+pool[tipIdx++%pool.length]+'（圖鑑 '+collection.length+'/7）';nav.classList.add('show-tip');
  clearTimeout(tipTimer);tipTimer=setTimeout(function(){nav.classList.remove('show-tip');},2500);
  if(reduced)return;
  btn.classList.remove('bounce');void btn.offsetWidth;btn.classList.add('bounce');
@@ -1259,7 +1277,27 @@ function maybeSleepPet(drawer){
  drawer.dataset.sleepRolled='1';
  if(Math.random()>=1/3)return;
  var i=Math.floor(Math.random()*IMGS.length);
+ collect(i);
  drawer.classList.add('sleep-pet-host');
+ var kind=Math.floor(Math.random()*3);
+ if(kind===1){
+  var wrap=document.createElement('div');wrap.className='peek-wrap';
+  var pmsg=document.createElement('span');pmsg.className='sleep-msg';pmsg.setAttribute('role','status');pmsg.textContent=NAMES[i]+'：被發現了！';
+  var ppet=document.createElement('button');ppet.type='button';ppet.className='peek-pet';
+  ppet.setAttribute('aria-label','探頭的小精靈'+NAMES[i]+'，點我讓他縮回去');
+  var ppimg=document.createElement('img');ppimg.src=IMGS[i];ppimg.alt=ALTS[i];ppet.appendChild(ppimg);
+  ppet.addEventListener('click',function(e){e.stopPropagation();ppet.classList.add('gone');pmsg.classList.add('show');setTimeout(function(){pmsg.classList.remove('show');},1800);});
+  wrap.appendChild(ppet);drawer.appendChild(pmsg);drawer.appendChild(wrap);return;
+ }
+ if(kind===2){
+  for(var f=0;f<5;f++){var fp=document.createElement('span');fp.className='foot-print';fp.textContent='🐾';fp.setAttribute('aria-hidden','true');fp.style.right=(70+f*24)+'px';fp.style.bottom=(f%2?14:4)+'px';fp.style.animationDelay=(f*.35)+'s';fp.style.transform='rotate(-70deg)';drawer.appendChild(fp);}
+  var fmsg=document.createElement('span');fmsg.className='sleep-msg';fmsg.setAttribute('role','status');fmsg.textContent=NAMES[i]+'：窩好了，晚安…';
+  var fpet=document.createElement('button');fpet.type='button';fpet.className='foot-pet';
+  fpet.setAttribute('aria-label','窩在角落的小精靈'+NAMES[i]);
+  var fpimg=document.createElement('img');fpimg.src=IMGS[i];fpimg.alt=ALTS[i];fpet.appendChild(fpimg);
+  fpet.addEventListener('click',function(e){e.stopPropagation();fmsg.classList.add('show');setTimeout(function(){fmsg.classList.remove('show');},2000);});
+  drawer.appendChild(fmsg);drawer.appendChild(fpet);return;
+ }
  var zzz=document.createElement('span');zzz.className='sleep-zzz';zzz.textContent='Z z';zzz.setAttribute('aria-hidden','true');
  var msg=document.createElement('span');msg.className='sleep-msg';msg.setAttribute('role','status');msg.textContent=NAMES[i]+'：被吵醒了…';
  var pet=document.createElement('button');pet.type='button';pet.className='sleep-pet';
