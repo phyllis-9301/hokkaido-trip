@@ -998,7 +998,11 @@
 /* Sun: text should naturally fill the full column width; no clause blocks jumping early */
 .clause,.clause-line{display:inline!important;max-width:none!important;vertical-align:baseline!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-break:strict!important}
 .clause-line+.clause-line{margin-top:0!important}
-p,li,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert p,.note,.soup-desc,.event-detail,.detail-box,.xmas-body{text-align:justify!important;text-justify:inter-ideograph!important;text-wrap:pretty}
+p,li,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert p,.note,.soup-desc,.event-detail,.detail-box,.xmas-body{text-align:left!important;text-justify:auto!important;letter-spacing:.01em;line-height:1.7!important;text-wrap:pretty}
+/* 例外：頁首小標/膠囊/頁尾維持原設計 */
+.kicker{letter-spacing:.18em!important;line-height:1.6!important}
+.chips li{text-align:center!important;letter-spacing:.03em!important;line-height:1.55!important}
+main .footer-tip,footer{text-align:center!important}
 h1,h2,h3,h4,.soup-name,.t,button,a.detail-link,.map-nav-link{text-align:inherit}
 </style>
 </head>
