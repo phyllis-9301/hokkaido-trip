@@ -584,6 +584,14 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     .xmas-done:focus-visible{outline:3px solid #fbf8f1;outline-offset:2px}
     @media (prefers-reduced-motion:reduce){.xmas-badge,.xmas-card,.xmas-card.opened .xmas-letter{animation:none}}
 
+    /* v9 詳細區間距/懸掛縮排最終修正：交通框與叮嚀框間距 12px，條列換行對齊文字 */
+    main .event-detail.event-detail>*{margin-top:0!important}
+    main .event-detail.event-detail>*+*{margin-top:12px!important}
+    main .event-detail.event-detail>.detail-box+.detail-box{margin-top:12px!important}
+    main .event-detail.event-detail>div:has(>a.detail-link)+div:has(>a.detail-link){margin-top:8px!important}
+    main .event-detail .detail-list>div{display:grid!important;grid-template-columns:8px minmax(0,1fr)!important;column-gap:8px!important;align-items:start!important}
+    main .event-detail .detail-list>div>span:first-child{text-align:center!important}
+    main .event-detail .detail-list>div>span:last-child{min-width:0!important;overflow-wrap:break-word!important}
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -1230,7 +1238,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
 
             {/* 展開抽屜區塊 */}
             {isExpanded && (
-              <div className="event-detail px-3 pb-3 pt-1 border-t border-slate-100 text-xs text-slate-600 space-y-2 bg-slate-50/50">
+              <div className="event-detail px-3 pb-3 pt-1 border-t border-slate-100 text-xs text-slate-600 bg-slate-50/50">
                 {event.transport && (
                   <div className="detail-box detail-transport bg-indigo-50/80 p-2.5 rounded-lg border border-indigo-100/80">
                     <div className="detail-head flex items-center gap-1 font-bold text-indigo-800 mb-0.5">
@@ -1252,7 +1260,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
                 )}
 
                 {event.details && event.details.length > 0 && (
-                  <div className="detail-box detail-list bg-white p-2.5 rounded-lg border border-slate-100 space-y-1.5">
+                  <div className="detail-box detail-list bg-white p-2.5 rounded-lg border border-slate-100">
                     {event.details.map((detail, idx) => (
                       <div key={idx} className="flex items-start gap-1.5 leading-relaxed">
                         <span className="text-blue-400 font-bold shrink-0">•</span>
