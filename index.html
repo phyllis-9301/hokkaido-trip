@@ -488,6 +488,49 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main .event-detail .egg-pet{bottom:10px!important;right:10px!important}
     main .event-detail .egg-print{bottom:14px!important}
     main .event-detail .egg-msg{bottom:14px!important}
+
+    /* ===== 間距系統統一（8px 倍數，文字行間 4px 半階）===== */
+    /* 頁首/橫幅/主欄 */
+    header{padding:24px 16px!important}
+    header>div:nth-child(2){margin-bottom:16px!important;gap:8px!important}
+    header h1::after{margin-top:12px!important}
+    header p{margin-top:8px!important}
+    .baggage-banner{padding:8px 16px!important;gap:8px!important}
+    main{padding-top:16px!important}
+    main>div:first-child{padding:16px!important;margin-bottom:16px!important}
+    main>div:first-child [class~="mb-1.5"]{margin-bottom:8px!important}
+    main>div:first-child [class~="mt-1.5"]{margin-top:8px!important}
+    main [class~="mt-2"][class~="inline-flex"]{margin-top:8px!important;padding:4px 12px!important;gap:8px!important}
+    /* 卡片間與卡片標題區 */
+    main .pl-7{padding-bottom:16px!important}
+    main .pl-7 [role="button"]{padding:16px!important}
+    main .pl-7 [role="button"]>div{gap:8px!important}
+    main .pl-7 [role="button"] [class~="gap-2.5"]{gap:12px!important}
+    main .pl-7 [role="button"] [class~="p-1.5"]{padding:8px!important}
+    main .pl-7 h3{margin-top:4px!important;gap:4px!important}
+    /* 詳細區：清除 space-y 疊加，區段間距一律 12px */
+    main .event-detail{padding:16px!important}
+    main .event-detail>*{margin-top:0!important}
+    main .event-detail>*+*{margin-top:12px!important}
+    main .event-detail .detail-box{padding:12px!important;margin-bottom:0!important}
+    main .event-detail .detail-head{gap:8px!important;margin:0 0 4px!important}
+    main .event-detail .detail-list{padding:0 12px!important;margin:0!important}
+    main .event-detail .detail-list>*{margin-top:0!important}
+    main .event-detail .detail-list>div{gap:8px!important;margin:0 0 8px!important}
+    main .event-detail .detail-list>div:last-child{margin-bottom:0!important}
+    /* 連結按鈕：與上方 12px、彼此 8px、內距 12/16 */
+    main .event-detail>div:has(>a.detail-link){margin-top:12px!important;padding-top:0!important}
+    main .event-detail>div:has(>a.detail-link)+div:has(>a.detail-link){margin-top:8px!important}
+    main .event-detail a.detail-link{padding:12px 16px!important;gap:8px!important;min-height:48px!important}
+    /* 彩蛋專屬底部空間改 56px，位置對齊 8px */
+    main .event-detail:has(.egg-pet){padding-bottom:56px!important}
+    main .event-detail .egg-pet{bottom:8px!important;right:8px!important}
+    main .event-detail .egg-print{bottom:16px!important}
+    main .event-detail .egg-msg{bottom:16px!important}
+    /* 頁尾/導航/泡泡 */
+    main .footer-tip{margin-top:24px!important;padding:16px 8px!important}
+    nav>div{gap:4px!important;padding-top:8px!important}
+    .mascot-tip{padding:8px 16px!important}
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
