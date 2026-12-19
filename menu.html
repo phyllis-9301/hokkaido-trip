@@ -262,30 +262,106 @@ a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid 
     main a:not(.back-link){padding:8px 16px!important;margin-top:8px!important}
     @media (max-width:360px){main{padding-inline:16px!important}}
 
+
+    /* ===== v9 文字排版全面修正：孤字孤行/拆字/懸掛縮排/8px間距/行距 =====
+       間距只用 4(半階)/8/12/16/24/32；標題行距1.35，內文與詳細1.65 */
+    :root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp6:24px;--sp8:32px}
+    body{line-height:1.65!important}
+    h1,h2,h3,h4{line-height:1.35!important;text-wrap:balance;
+      word-break:normal;overflow-wrap:break-word;line-break:strict}
+    p,li,.sub,.note{line-height:1.65!important;text-wrap:pretty;
+      word-break:normal;overflow-wrap:break-word;line-break:strict;
+      hanging-punctuation:allow-end}
+    .nb{white-space:nowrap}                 /* 專名/價格/時間/單位不拆、不孤行 */
+    .sub{display:block;margin-top:var(--sp1);font-size:13px;color:var(--muted)}
+    .tag{display:inline-block;margin-left:var(--sp2);padding:0 var(--sp2);
+      border:1px solid var(--gold-line);border-radius:999px;white-space:nowrap;
+      font-size:13px;font-weight:600;line-height:1.35;color:var(--sky);vertical-align:baseline}
+    .p{margin-left:var(--sp2)!important;white-space:nowrap}
+    a,button{line-height:1.35!important;overflow-wrap:normal}
+
+    /* 頁首與容器：框距統一，消除 note 首項雙重上距 */
+    body>.back-link{margin:var(--sp4) 0 0 max(var(--sp4),calc(50% - 296px))!important;
+      padding:var(--sp2) var(--sp4)!important;min-height:48px;overflow-wrap:normal}
+    body>h1{margin:var(--sp4) 0!important;padding:var(--sp6) var(--sp4)!important;
+      font-size:clamp(22px,6.4vw,25px)!important;letter-spacing:.04em!important}
+    h1::after{margin-top:var(--sp3)!important}
+    main{margin:0 auto!important;
+      padding:var(--sp6) var(--sp4) calc(var(--sp8) + env(safe-area-inset-bottom,0px))!important}
+    @media (min-width:681px){main{padding-inline:var(--sp6)!important}}
+    main .note{margin:0!important;padding:var(--sp4)!important}
+    main .note.addr{margin-top:var(--sp6)!important}
+    main h2{margin:var(--sp8) 0 var(--sp2)!important;padding-bottom:var(--sp2)!important;
+      letter-spacing:.02em!important}
+    main p+ul,main p+ol,main ul+p,main ol+p{margin-top:var(--sp4)!important}
+    main a:not(.back-link){min-height:48px;padding:var(--sp2) var(--sp4)!important;margin-top:0!important;overflow-wrap:normal;word-break:normal}
+
+    /* 一般清單：懸掛縮排，續行對齊文字而非項目符號 */
+    main ul,main ol{padding-left:var(--sp6)!important;margin:0!important}
+    main li{padding-left:var(--sp1)!important;margin:0!important}
+    main li+li{margin-top:var(--sp2)!important}
+    main ul.roomy li+li{margin-top:var(--sp3)!important}
+
+    /* 菜單・辣度：兩欄卡片，編號欄固定，續行對齊名稱欄 */
+    main ul.spice{list-style:none;padding-left:0!important;display:grid;
+      grid-template-columns:1fr 1fr;gap:var(--sp2) var(--sp4)}
+    main ul.spice li{display:grid;grid-template-columns:28px 1fr;column-gap:var(--sp2);
+      margin:0!important;padding:var(--sp2)!important;
+      border:1px solid var(--gold-faint);border-radius:12px}
+    ul.spice .n{font-weight:700;color:var(--sky);font-variant-numeric:tabular-nums;white-space:nowrap}
+    ul.spice .sub{margin-top:0}
+
+    /* 菜單・主菜：名稱左、價格右，價格永不孤行 */
+    main ul.dishes{list-style:none;padding-left:0!important}
+    main ul.dishes li{display:flex;justify-content:space-between;align-items:baseline;
+      gap:var(--sp4);margin:0!important;padding:var(--sp1) 0!important;
+      border-bottom:1px dotted var(--gold-faint)}
+    main ul.dishes li:last-child{border-bottom:0}
+    ul.dishes .p{margin-left:0!important;flex:none}
+
+    /* 動物園・路線：時間欄固定寬，續行與詳細對齊內容欄（真懸掛縮排） */
+    main ol.route{list-style:none;padding-left:0!important}
+    main ol.route li{display:grid;grid-template-columns:48px 1fr;column-gap:var(--sp3);
+      padding-left:0!important}
+    main ol.route li+li{margin-top:var(--sp3)!important}
+    ol.route .t{min-width:0;margin:0;white-space:nowrap}
+    @media (max-width:360px){
+      main{padding-inline:var(--sp4)!important}
+      main ul.spice{gap:var(--sp2)}
+      main ol.route li{grid-template-columns:44px 1fr;column-gap:var(--sp2)}
+    }
+
 </style></head><body><a class="back-link" href="index.html">← 返回行程表</a>
-<h1>円山ピカンティ 湯咖喱菜單</h1>
+<h1><span class="nb">円山ピカンティ</span> <span class="nb">湯咖喱菜單</span></h1>
 <main>
-<p class="note">先決定好三件事，入座直接點：<b>湯底、辣度、主菜</b>。現做可能要 30–45 分鐘。</p>
-<h2>湯底（5 種選 1）</h2><ul>
-<li><b>38億年の風</b>：濃厚系，香料味最重、口感最濃，最受歡迎，第一次吃選這個</li>
-<li><b>曼陀羅</b>：清爽系，湯比較清、鮮味明顯，適合喜歡清淡的人</li>
-<li><b>阿育吠陀藥膳</b>：藥膳香料風，濃度介於中間，有養生的香氣</li>
-<li><b>番茄曼陀羅</b>：曼陀羅加番茄，酸甜溫和，不太吃辣的人選這個 <span class="p">+¥150</span></li>
-<li><b>蝦曼陀羅</b>：曼陀羅加蝦味，有海鮮鮮味，想吃蝦湯感選這個 <span class="p">+¥150</span></li></ul>
-<h2>辣度</h2><ul>
-<li>1 序章：微辣（沒有 0 番不辣）</li><li>2 知覺之門：適中辣</li><li>2.5 覺醒：稍辣</li><li>3 幻影：辣 <span class="p">+¥100</span></li><li>4 無量：很辣 <span class="p">+¥200</span></li><li>5 あがり：激辣 <span class="p">+¥300</span></li></ul>
-<h2>主菜</h2><ul>
-<li>酥脆 PICA 雞腿（最受歡迎）<span class="p">¥1,640</span></li>
-<li>燉雞腿 <span class="p">¥1,540</span></li>
-<li>頂級舞茸 <span class="p">¥1,580</span></li>
-<li>燉豬角煮（圓山店限定）<span class="p">¥1,620</span></li>
-<li>燉牛筋（圓山店限定）<span class="p">¥1,730</span></li>
-<li>滿滿蔬菜 <span class="p">¥1,620</span></li>
-<li>蒜香小羔羊 <span class="p">¥1,830</span></li>
-<li>無骨雞肉 <span class="p">¥1,580</span>／酥脆無骨雞肉 <span class="p">¥1,680</span></li>
-<li>手打漢堡排 <span class="p">¥1,620</span></li>
-<li>成吉思汗咖喱 <span class="p">¥1,820</span></li>
-<li>基本雞腿 <span class="p">¥1,150</span>／基本蔬菜 <span class="p">¥1,150</span></li></ul>
-<p>地址：札幌市中央区大通西28丁目1-2 円山公園ビル1F（圓山公園站步行約 3 分鐘）</p>
+<p class="note">先想好<b>湯底・辣度・主菜</b>，入座直接點。現做約 <span class="nb">30–45 分鐘</span>。</p>
+<h2><span class="nb">湯底（5 種選 1）</span></h2><ul class="roomy">
+<li><b class="nb">38億年の風</b>：濃厚系，香料最重、口感最濃。最受歡迎，<span class="nb">第一次選它</span></li>
+<li><b class="nb">曼陀羅</b>：清爽系，湯清、鮮味明顯，<span class="nb">適合清淡口味</span></li>
+<li><b class="nb">阿育吠陀藥膳</b>：藥膳香料，濃度居中，<span class="nb">帶養生香氣</span></li>
+<li><b class="nb">番茄曼陀羅</b>：曼陀羅加番茄，酸甜溫和，<span class="nb">不太吃辣選它<span class="p">+¥150</span></span></li>
+<li><b class="nb">蝦曼陀羅</b>：曼陀羅加蝦，鮮味十足，<span class="nb">想喝蝦湯選它<span class="p">+¥150</span></span></li></ul>
+<h2>辣度</h2><ul class="spice">
+<li><span class="n">1</span><span><b class="nb">序章</b><span class="sub">微辣，無 <span class="nb">0 番</span></span></span></li>
+<li><span class="n">2</span><span><b class="nb">知覺之門</b><span class="sub">適中辣</span></span></li>
+<li><span class="n">2.5</span><span><b class="nb">覺醒</b><span class="sub">稍辣</span></span></li>
+<li><span class="n">3</span><span><b class="nb">幻影</b><span class="sub">辣<span class="p">+¥100</span></span></span></li>
+<li><span class="n">4</span><span><b class="nb">無量</b><span class="sub">很辣<span class="p">+¥200</span></span></span></li>
+<li><span class="n">5</span><span><b class="nb">あがり</b><span class="sub">激辣<span class="p">+¥300</span></span></span></li></ul>
+<h2>主菜</h2><ul class="dishes">
+<li><span><span class="nb">酥脆 PICA 雞腿</span><span class="tag">最受歡迎</span></span><span class="p">¥1,640</span></li>
+<li><span class="nb">燉雞腿</span><span class="p">¥1,540</span></li>
+<li><span class="nb">頂級舞茸</span><span class="p">¥1,580</span></li>
+<li><span><span class="nb">燉豬角煮</span><span class="tag">圓山店限定</span></span><span class="p">¥1,620</span></li>
+<li><span><span class="nb">燉牛筋</span><span class="tag">圓山店限定</span></span><span class="p">¥1,730</span></li>
+<li><span class="nb">滿滿蔬菜</span><span class="p">¥1,620</span></li>
+<li><span class="nb">蒜香小羔羊</span><span class="p">¥1,830</span></li>
+<li><span class="nb">無骨雞肉</span><span class="p">¥1,580</span></li>
+<li><span class="nb">酥脆無骨雞肉</span><span class="p">¥1,680</span></li>
+<li><span class="nb">手打漢堡排</span><span class="p">¥1,620</span></li>
+<li><span class="nb">成吉思汗咖喱</span><span class="p">¥1,820</span></li>
+<li><span class="nb">基本雞腿</span><span class="p">¥1,150</span></li>
+<li><span class="nb">基本蔬菜</span><span class="p">¥1,150</span></li></ul>
+<p class="note addr"><b>地址</b>　<span class="nb">札幌市中央区大通西28丁目1-2</span> <span class="nb">円山公園ビル1F</span><span class="sub">圓山公園站步行約 <span class="nb">3 分鐘</span></span></p>
 </main>
 </body></html>

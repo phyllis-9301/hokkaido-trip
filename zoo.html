@@ -262,22 +262,91 @@ a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid 
     main a:not(.back-link){padding:8px 16px!important;margin-top:8px!important}
     @media (max-width:360px){main{padding-inline:16px!important}}
 
+
+    /* ===== v9 文字排版全面修正：孤字孤行/拆字/懸掛縮排/8px間距/行距 =====
+       間距只用 4(半階)/8/12/16/24/32；標題行距1.35，內文與詳細1.65 */
+    :root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp6:24px;--sp8:32px}
+    body{line-height:1.65!important}
+    h1,h2,h3,h4{line-height:1.35!important;text-wrap:balance;
+      word-break:normal;overflow-wrap:break-word;line-break:strict}
+    p,li,.sub,.note{line-height:1.65!important;text-wrap:pretty;
+      word-break:normal;overflow-wrap:break-word;line-break:strict;
+      hanging-punctuation:allow-end}
+    .nb{white-space:nowrap}                 /* 專名/價格/時間/單位不拆、不孤行 */
+    .sub{display:block;margin-top:var(--sp1);font-size:13px;color:var(--muted)}
+    .tag{display:inline-block;margin-left:var(--sp2);padding:0 var(--sp2);
+      border:1px solid var(--gold-line);border-radius:999px;white-space:nowrap;
+      font-size:13px;font-weight:600;line-height:1.35;color:var(--sky);vertical-align:baseline}
+    .p{margin-left:var(--sp2)!important;white-space:nowrap}
+    a,button{line-height:1.35!important;overflow-wrap:normal}
+
+    /* 頁首與容器：框距統一，消除 note 首項雙重上距 */
+    body>.back-link{margin:var(--sp4) 0 0 max(var(--sp4),calc(50% - 296px))!important;
+      padding:var(--sp2) var(--sp4)!important;min-height:48px;overflow-wrap:normal}
+    body>h1{margin:var(--sp4) 0!important;padding:var(--sp6) var(--sp4)!important;
+      font-size:clamp(22px,6.4vw,25px)!important;letter-spacing:.04em!important}
+    h1::after{margin-top:var(--sp3)!important}
+    main{margin:0 auto!important;
+      padding:var(--sp6) var(--sp4) calc(var(--sp8) + env(safe-area-inset-bottom,0px))!important}
+    @media (min-width:681px){main{padding-inline:var(--sp6)!important}}
+    main .note{margin:0!important;padding:var(--sp4)!important}
+    main .note.addr{margin-top:var(--sp6)!important}
+    main h2{margin:var(--sp8) 0 var(--sp2)!important;padding-bottom:var(--sp2)!important;
+      letter-spacing:.02em!important}
+    main p+ul,main p+ol,main ul+p,main ol+p{margin-top:var(--sp4)!important}
+    main a:not(.back-link){min-height:48px;padding:var(--sp2) var(--sp4)!important;margin-top:0!important;overflow-wrap:normal;word-break:normal}
+
+    /* 一般清單：懸掛縮排，續行對齊文字而非項目符號 */
+    main ul,main ol{padding-left:var(--sp6)!important;margin:0!important}
+    main li{padding-left:var(--sp1)!important;margin:0!important}
+    main li+li{margin-top:var(--sp2)!important}
+    main ul.roomy li+li{margin-top:var(--sp3)!important}
+
+    /* 菜單・辣度：兩欄卡片，編號欄固定，續行對齊名稱欄 */
+    main ul.spice{list-style:none;padding-left:0!important;display:grid;
+      grid-template-columns:1fr 1fr;gap:var(--sp2) var(--sp4)}
+    main ul.spice li{display:grid;grid-template-columns:28px 1fr;column-gap:var(--sp2);
+      margin:0!important;padding:var(--sp2)!important;
+      border:1px solid var(--gold-faint);border-radius:12px}
+    ul.spice .n{font-weight:700;color:var(--sky);font-variant-numeric:tabular-nums;white-space:nowrap}
+    ul.spice .sub{margin-top:0}
+
+    /* 菜單・主菜：名稱左、價格右，價格永不孤行 */
+    main ul.dishes{list-style:none;padding-left:0!important}
+    main ul.dishes li{display:flex;justify-content:space-between;align-items:baseline;
+      gap:var(--sp4);margin:0!important;padding:var(--sp1) 0!important;
+      border-bottom:1px dotted var(--gold-faint)}
+    main ul.dishes li:last-child{border-bottom:0}
+    ul.dishes .p{margin-left:0!important;flex:none}
+
+    /* 動物園・路線：時間欄固定寬，續行與詳細對齊內容欄（真懸掛縮排） */
+    main ol.route{list-style:none;padding-left:0!important}
+    main ol.route li{display:grid;grid-template-columns:48px 1fr;column-gap:var(--sp3);
+      padding-left:0!important}
+    main ol.route li+li{margin-top:var(--sp3)!important}
+    ol.route .t{min-width:0;margin:0;white-space:nowrap}
+    @media (max-width:360px){
+      main{padding-inline:var(--sp4)!important}
+      main ul.spice{gap:var(--sp2)}
+      main ol.route li{grid-template-columns:44px 1fr;column-gap:var(--sp2)}
+    }
+
 </style></head><body><a class="back-link" href="index.html">← 返回行程表</a>
-<h1>旭山動物園 2 小時路線</h1>
+<h1><span class="nb">旭山動物園</span> <span class="nb">2 小時路線</span></h1>
 <main>
-<p class="note">冬季 10:30 開園。園內是山坡雪地，穿防滑雪靴，逆時針繞最順。</p>
-<h2>參觀順序</h2><ol>
-<li><span class="t">10:30</span> 入園先到<b>中央食堂坐著吃午餐</b>（海豹館 2 樓，剛開園不用排隊，約 25 分鐘），同層中央店順便買伴手禮</li>
-<li><span class="t">10:55</span> 到企鵝館卡位</li>
-<li><span class="t">11:00</span> <b>企鵝散步</b>（國王企鵝走雪道，約 30 分鐘，不必看完，企鵝走過面前約 11:20 即可離開去看其他動物；12 月下旬開始，看積雪，出發前查官方 SNS）</li>
-<li><span class="t">11:20</span> <b>海豹館・北極熊館・小貓熊</b>，狼・蝦夷鹿・島梟（毛腿漁鴞）・丹頂鶴順路瞄（狼是北美森林狼，蝦夷狼已滅絕；蝦夷鹿、丹頂鶴、島梟是北海道原生）</li>
-<li><span class="t">12:10</span> <b>集合</b>（停留 2 小時，12:15 發車去美瑛）</li>
+<p class="note">冬季 <span class="nb">10:30 開園</span>。山坡雪地，穿防滑雪靴；<span class="nb">逆時針繞最順。</span></p>
+<h2>參觀順序</h2><ol class="route">
+<li><span class="t">10:30</span><span><b class="nb">中央食堂吃午餐</b>（坐著吃）<span class="sub"><span class="nb">海豹館 2 樓</span>・約 <span class="nb">25 分鐘</span>，剛開園免排隊；同層中央店買伴手禮</span></span></li>
+<li><span class="t">10:55</span><span>到<b class="nb">企鵝館</b>卡位</span></li>
+<li><span class="t">11:00</span><span><b class="nb">企鵝散步</b><span class="sub">國王企鵝走雪道，約 <span class="nb">30 分鐘</span>，不必看完；約 <span class="nb">11:20</span> 走過面前即可離開。<span class="nb">12 月下旬</span>起，視積雪，出發前查<span class="nb">官方 SNS</span></span></span></li>
+<li><span class="t">11:20</span><span><b class="nb">海豹・北極熊・小貓熊</b><span class="sub">順路看狼、蝦夷鹿、<span class="nb">島梟（毛腿漁鴞）</span>、丹頂鶴。狼為<span class="nb">北美森林狼</span>（蝦夷狼已滅絕）；蝦夷鹿、丹頂鶴、島梟為<span class="nb">北海道原生</span></span></span></li>
+<li><span class="t">12:10</span><span><b>集合</b><span class="sub">停留 <span class="nb">2 小時</span>，<span class="nb">12:15</span> 發車去美瑛</span></span></li>
 </ol>
 <h2>吃的部分</h2>
-<p>一日遊沒有正式午餐，動物園裡簡單吃，晚餐 19:30 是成吉思汗烤肉，午餐不要吃太飽：</p><ul>
-<li><b>中央食堂</b>（海豹館 2 樓，路線正中間）：旭山拉麵、蝦夷鹿肉餅咖喱，快速吃完；看完海豹順路吃，不用另外繞</li>
-<li><b>小吃攤</b>：蝦夷鹿肉餅、炸雞、熱飲，邊走邊吃</li>
-<li>建議：入園前在車上先吃點零食，10:30 入園先在中央食堂坐著吃拉麵或肉餅咖喱，下午在精靈露台再補點心</li></ul>
-<p><a href="https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/generalinformation/d053783_d/fil/hantaiji.pdf">官方園區地圖（繁體中文版）</a></p>
+<p>一日遊無正式午餐，園內簡單吃；晚餐 <span class="nb">19:30 成吉思汗烤肉</span>，午餐別吃太飽。</p><ul class="roomy">
+<li><b class="nb">中央食堂</b>（<span class="nb">海豹館 2 樓</span>，路線正中間）：<span class="nb">旭山拉麵</span>、<span class="nb">蝦夷鹿肉餅咖喱</span>，快速吃完；看完海豹順路吃，免繞路</li>
+<li><b class="nb">小吃攤</b>：蝦夷鹿肉餅、炸雞、熱飲，邊走邊吃</li>
+<li><b>建議</b>：入園前車上先吃零食；<span class="nb">10:30</span> 先在中央食堂坐著吃拉麵或肉餅咖喱，下午<span class="nb">精靈露台再補點心</span></li></ul>
+<p><a href="https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/generalinformation/d053783_d/fil/hantaiji.pdf"><span class="nb">官方園區地圖（繁體中文版）</span></a></p>
 </main>
 </body></html>

@@ -781,6 +781,128 @@
     @media (max-width:520px){.carryon-pieces{gap:8px!important}.carryon-piece{padding:12px!important}}
     @media (max-width:420px){.case{padding:16px 12px!important}.rrow{gap:8px!important}}
 
+
+    /* ===== v9 全面排版修正：孤字/拆字/框距/懸掛縮排/標題跨行/8px間距 =====
+       系統：間距只用 4(半階)/8/12/16/24/32；標題行高1.35、內文與詳細1.65。
+       不改清單 .name 文字，localStorage(hokkaido-packing-v1) 識別不失效。 */
+    :root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px}
+    /* 拆字斷行：中文嚴格斷行、英文不拆字、長字串才斷；數字等寬 */
+    body{line-break:strict;word-break:normal;overflow-wrap:break-word;hyphens:none;
+      font-variant-numeric:tabular-nums}
+    p,li,dd,small,.detail,.g-sub,.sub,.hint,.note,.owner,.what,.s-note,.split-note,
+    .return-note,.vjw-lede,.carryon-note,.p-desc,.alert p,.item-note,footer{
+      text-wrap:pretty;overflow-wrap:break-word}
+    h1,h2,h3,.big,.p-name,.s-name,.target,.group-head h3,.case h3{text-wrap:balance}
+    .keep{white-space:nowrap}
+    /* 短標籤/數值永不拆行（避免孤字與單位分家） */
+    .kicker,.chips li,.total,.carryon-tag,.vjw-tag,.target,.target-label,.p-count,
+    .rrow .kg,.split-case .s-kg,.vjw-field dt,.g-count,.count,
+    .case h3,.group-head h3,.sec-head h2,button,.copy-btn,.back-link,.vjw-link,
+    .case-letter,.carryon-plus{white-space:nowrap}
+    /* 行距統一：標題1.35 / 內文1.65（覆蓋 v5/v6 殘留的 1.4~1.6） */
+    h1,h2,h3,h4,.big,.p-name,.p-size,.s-name,.s-kg,.target,.kicker,.chips li,
+    .total,.carryon-tag,.vjw-tag,.target-label,.p-count,.vjw-field dt,
+    button,.copy-btn,.vjw-link,.back-link{line-height:1.35!important}
+    body,p,li,dt,dd,small,label,.item-text .name,.item-text .detail,.lede,
+    .alert,.alert p,.sec-head .sub,.group-head .g-sub,.case .owner,.case .note,
+    .bc-note,.carryon-piece .p-desc,.carryon-rules li,.carryon-note,.rrow .who,
+    .rrow .who small,.rrow .kg,.rrow .what,.split-case .s-note,.split-note,
+    .return-note,.vjw-lede,.vjw-field dd,.vjw-field dd small,.hint,.done-msg,
+    .group-done,.item-note,ol.steps p,footer{line-height:1.65!important}
+    /* 間距統一 8px 系統：清掉 v5 的 .55/.65em 與負邊距貼合 */
+    p,li{margin:0!important}
+    p+p{margin-top:var(--s2)!important}
+    section{margin-bottom:var(--s8)!important}
+    header{padding:var(--s8) 0!important;margin-bottom:var(--s6)!important}
+    .kicker{margin:0 0 var(--s2)!important}
+    header h1{margin:0 0 var(--s2)!important}
+    header h1::after{margin-top:var(--s3)!important}
+    .lede{margin:0 0 var(--s4)!important}
+    .chips{gap:var(--s2)!important}
+    .chips li{padding:var(--s1) var(--s3)!important}
+    body>.back-link{margin:var(--s4) var(--s4) 0!important;padding:var(--s2) var(--s4)!important}
+    .alert{gap:var(--s2)!important;padding:var(--s4)!important;margin-bottom:var(--s6)!important}
+    /* 標題跨行：標題不縮、副標可縮換行、徽章靠右不孤行；窄屏徽章整顆下移 */
+    .sec-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+      gap:var(--s2) var(--s3)!important;margin-bottom:var(--s4)!important}
+    .sec-head .sub{min-width:0}
+    .sec-head .total{margin-left:0}
+    .group-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+      gap:var(--s2) var(--s3)!important;padding:var(--s4)!important}
+    .group-head .g-sub{min-width:0}
+    .group-head .g-count{margin-left:0}
+    .carryon-head,.vjw-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+      gap:var(--s2) var(--s3)!important;margin-bottom:var(--s4)!important}
+    .carryon .big,.vjw-head .big{min-width:0;margin:0!important}
+    .carryon-tag,.vjw-tag{margin-left:0}
+    .total,.carryon-tag,.vjw-tag{padding:var(--s1) var(--s3)!important}
+    @media (max-width:420px){
+      .sec-head{gap:var(--s2)!important}
+      .group-head{gap:var(--s2)!important}
+    }
+    /* 框距貼合：所有卡片內距≥16、內框≥12，文字不貼邊 */
+    .card,.case,.carryon,.vjw,.progress-bar{padding:var(--s4)!important}
+    .return-card{padding:var(--s4)!important}
+    .carryon-piece,.split-case,.vjw-field{padding:var(--s3)!important;min-width:0}
+    .bc-note{padding:var(--s2) var(--s3)!important;margin:0!important}
+    .item-note{margin:var(--s4) var(--s4) var(--s2)!important;padding:var(--s3) var(--s4)!important}
+    .cases,.carryon-pieces,.split-cases,.vjw-fields{gap:var(--s2)!important}
+    .case-letter{margin-bottom:var(--s2)!important}
+    .case h3{margin:0 0 var(--s1)!important}
+    .case .owner{margin:0 0 var(--s2)!important}
+    .case .note,.carryon-note,.return-note,.split-note{margin:var(--s2) 0 0!important}
+    .carryon-piece .p-count{margin:0 0 var(--s1)!important}
+    .carryon-piece .p-name,.carryon-piece .p-size{margin:0 0 var(--s1)!important}
+    .split-cases{margin-top:var(--s3)!important}
+    .split-case .s-name,.split-case .s-kg{margin:0 0 var(--s1)!important}
+    .vjw-lede{margin:0 0 var(--s4)!important}
+    .vjw-link{margin:0 0 var(--s4)!important;padding:var(--s3) var(--s6)!important}
+    .vjw-field dd{margin:var(--s1) 0 0!important}
+    .vjw-field dd small{margin-top:var(--s1)!important}
+    .copy-line{gap:var(--s2)!important}
+    .copy-line+.copy-line{margin-top:var(--s2)!important}
+    .copy-btn{padding:var(--s2) var(--s4)!important}
+    .progress-bar{margin-bottom:var(--s4)!important}
+    .progress-top{gap:var(--s2) var(--s3)!important}
+    .progress-actions{gap:var(--s2)!important}
+    .progress-actions button,button{padding:var(--s2) var(--s4)!important}
+    .track{margin-top:var(--s3)!important}
+    .done-msg{margin:var(--s2) 0 0!important}
+    .group{margin-bottom:var(--s4)!important}
+    .group-done{padding:var(--s3) var(--s4)!important}
+    footer{margin-top:var(--s6)!important;padding:var(--s4) 0 0!important}
+    /* 清單懸掛縮排：第二行與第一行文字對齊，不退到符號/勾選框下 */
+    .carryon-rules{margin:var(--s4) 0 0!important;padding:0!important}
+    .carryon-rules li{position:relative;padding:var(--s2) 0 var(--s2) var(--s4)!important;
+      text-indent:0}
+    .carryon-rules li::before{left:var(--s1);top:calc(var(--s2) + .62em)}
+    .carryon-rules li+li{margin-top:0!important}
+    ul.items{padding:var(--s2)!important}
+    ul.items li{margin:0!important}
+    ul.items li+li{margin-top:0!important}
+    label.item{display:flex;align-items:flex-start!important;gap:var(--s3)!important;
+      padding:var(--s3) var(--s2)!important}
+    label.item input[type="checkbox"]{flex:none;margin-top:2px}
+    .item-text{flex:1 1 auto;min-width:0}
+    .item-text .name,.item-text .detail{display:block;margin:0!important}
+    ol.steps{padding:var(--s2) var(--s4)!important;margin:0!important}
+    ol.steps li{display:flex;align-items:flex-start;gap:var(--s3)!important;
+      padding:var(--s4) 0!important;margin:0!important}
+    ol.steps li+li{margin-top:0!important}
+    ol.steps li::before{flex:none;margin-top:1px}
+    ol.steps p{flex:1 1 auto;min-width:0;margin:0!important}
+    .alert{align-items:flex-start}
+    .alert b{flex:none;white-space:nowrap}
+    .alert p{flex:1 1 auto;min-width:0}
+    /* 回程列：消除負邊距貼合，說明欄與長條對齊 */
+    .rrow{gap:var(--s2) var(--s3)!important;padding:var(--s3) 0!important}
+    .rrow .what{margin-top:0!important;min-width:0}
+    .rrow .who small{display:block}
+    @media (max-width:520px){
+      .carryon-piece{padding:var(--s3)!important}
+      .case{padding:var(--s4) var(--s3)!important}
+    }
+
 </style>
 </head>
 <body>
@@ -790,7 +912,7 @@
   <div class="wrap">
     <p class="kicker">HOKKAIDO · 雪地行李</p>
     <h1>北海道行李分配<br>和打包清單</h1>
-    <p class="lede">去程 3 箱輕裝出發、重的集中一箱；回程伴手禮照額度分重量放。</p>
+    <p class="lede">去程 3 箱輕裝、重的集中一箱；回程伴手禮<span class="keep">照額度分放</span>。</p>
     <ul class="chips">
       <li>2026/12/23 – 12/27</li>
       <li>5 天 4 夜</li>
@@ -803,7 +925,7 @@
 
   <div class="alert" role="note">
     <b>注意</b>
-    <p>不同訂位代號，託運額度<strong>不能合併</strong>。箱子要掛在有買額度的人名下託運。</p>
+    <p>不同訂位代號<strong>不能合併</strong>託運額度，箱子須掛在<span class="keep">有額度的人</span>名下。</p>
   </div>
 
   <!-- 出發前提醒 -->
@@ -814,10 +936,10 @@
     </div>
     <div class="card vjw">
       <div class="vjw-head">
-        <div class="big">填好 Visit Japan Web</div>
+        <div class="big">填好 <span class="keep">Visit Japan Web</span></div>
         <span class="vjw-tag">免費 · 只有網頁版</span>
       </div>
-      <p class="vjw-lede">出發前先填好，<b>每個人都要有自己的 QR Code</b>，填完先截圖存好，入境時直接出示。</p>
+      <p class="vjw-lede">出發前填好，<b>每人要有自己的 <span class="keep">QR Code</span></b>；截圖存好，<span class="keep">入境直接出示</span>。</p>
       <a class="vjw-link" id="vjw-open" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">開啟 Visit Japan Web <span class="ext" aria-hidden="true">↗</span></a>
       <dl class="vjw-fields">
         <div class="vjw-field">
@@ -831,9 +953,9 @@
         <div class="vjw-field wide">
           <dt>住宿（第一晚）</dt>
           <dd>
-            <div class="copy-line"><span>OTARU FURUKAWA（小樽古川旅館）</span><button type="button" class="copy-btn" data-copy="OTARU FURUKAWA" aria-label="複製住宿名稱 OTARU FURUKAWA">複製</button></div>
+            <div class="copy-line"><span><span class="keep">OTARU FURUKAWA</span><span class="keep">（小樽古川旅館）</span></span><button type="button" class="copy-btn" data-copy="OTARU FURUKAWA" aria-label="複製住宿名稱 OTARU FURUKAWA">複製</button></div>
             <div class="copy-line"><span>〒0470031</span><button type="button" class="copy-btn" data-copy="0470031" aria-label="複製郵遞區號 0470031">複製</button></div>
-            <small>填入郵遞區號會自動帶出地址，再補 1丁目2番15号</small>
+            <small>填郵遞區號自動帶出地址，再補 <span class="keep">1丁目2番15号</span></small>
           </dd>
         </div>
         <div class="vjw-field wide">
@@ -895,7 +1017,7 @@
         <article class="carryon-piece">
           <div class="p-count">1 件</div>
           <h3 class="p-name">手提行李</h3>
-          <p class="p-size">尺寸小於 54×38×23 公分</p>
+          <p class="p-size">尺寸小於 <span class="keep">54×38×23 公分</span></p>
           <p class="p-desc">含輪子、把手等外部突出物。</p>
         </article>
         <div class="carryon-plus" aria-hidden="true">＋</div>
@@ -903,16 +1025,16 @@
           <div class="p-count">1 件</div>
           <h3 class="p-name">個人隨身物品</h3>
           <p class="p-size">官網未公布固定尺寸</p>
-          <p class="p-desc">如手提包、電腦包或<b>免稅商品</b>。機場工作人員會測量大小、數量與重量，並貼上<b>黃色標籤</b>；建議以能放進前方座椅下方的小包為準。</p>
+          <p class="p-desc">如手提包、電腦包或<b>免稅商品</b>。工作人員會量大小、數量與重量並貼<b>黃色標籤</b>；以能放進<span class="keep">前方座椅下方</span>的小包為準。</p>
         </article>
       </div>
       <ul class="carryon-rules">
-        <li><b>背包算其中一件</b>，不能背包＋登機箱＋小包共三件。</li>
-        <li><b>免稅商品也算一件</b>，並計入合計 10 公斤。</li>
-        <li><b>20 吋登機箱要量含輪尺寸</b>，不是所有 20 吋都符合 54×38×23 公分。</li>
-        <li class="fee"><b>超件或超重</b>未在報到櫃台託運，登機門託運每件收 <b>NT$2,000</b>。</li>
+        <li><b>背包算一件</b>，不能背包＋登機箱＋小包<span class="keep">共三件</span>。</li>
+        <li><b>免稅商品也算一件</b>，計入合計 <span class="keep">10 公斤</span>。</li>
+        <li><b>20 吋登機箱要量含輪尺寸</b>，不是每款都符合 <span class="keep">54×38×23 公分</span>。</li>
+        <li class="fee"><b>超件或超重</b>未在櫃台託運，登機門託運每件 <b class="keep">NT$2,000</b>。</li>
       </ul>
-      <p class="carryon-note">大外套<b>直接穿身上</b>，不佔託運重量；雪靴放背包或登機箱，<b>不要穿著過安檢</b>，穿一般好穿脫的鞋，接機包車上再換雪靴。</p>
+      <p class="carryon-note">大外套<b>穿身上</b>，不佔託運重量。雪靴放背包或登機箱，<b>不要穿著過安檢</b>；穿好穿脫的鞋，<span class="keep">接機包車上再換雪靴</span>。</p>
     </div>
   </section>
 
@@ -930,7 +1052,7 @@
         <div class="bar split" aria-hidden="true"><i style="width:69%"></i><i style="width:31%"></i></div>
         <div class="kg">合計 ≤ 29 <small>kg</small></div>
         <div class="what">
-          重的伴手禮、藥妝放這組，拆兩件託運，不要全塞進一箱
+          重伴手禮、藥妝放這組，拆兩件託運，<span class="keep">勿全塞一箱</span>
           <div class="split-cases">
             <div class="split-case">
               <div class="s-name">28 吋行李箱</div>
@@ -943,7 +1065,7 @@
               <div class="s-note">回程改託運</div>
             </div>
           </div>
-          <p class="split-note">去程 20 吋可以當<b>隨身登機箱</b>帶去，但要先量含輪、含把手的尺寸，小於 54×38×23 公分才符合，不是所有 20 吋都可以；隨身共 2 件合計 10 kg 以內。回程裝伴手禮後改託運，算在 30 kg 額度內。</p>
+          <p class="split-note">去程 20 吋可當<b>隨身登機箱</b>，但含輪、把手須小於 <span class="keep">54×38×23 公分</span>（不是每款都符合），隨身 2 件合計 <span class="keep">≤ 10 kg</span>。回程裝伴手禮後改託運，計入 <span class="keep">30 kg 額度</span>。</p>
         </div>
       </div>
       <div class="rrow">
@@ -957,7 +1079,7 @@
         <div class="kg">≤ 14 <small>kg</small></div>
         <div class="what">只放輕的</div>
       </div>
-      <p class="return-note">單件行李不能超過 30 kg；液體、酒類包好，放託運箱中間。</p>
+      <p class="return-note">單件行李不超過 <span class="keep">30 kg</span>；液體、酒類包好，放<span class="keep">託運箱中間</span>。</p>
     </div>
   </section>
 
@@ -971,7 +1093,7 @@
     <div class="progress-bar">
       <div class="progress-top">
         <span class="count" id="progress-count">已打包 0 / 34</span>
-        <span class="hint">勾選會保存在這支手機</span>
+        <span class="hint">勾選保存在<span class="keep">這支手機</span></span>
         <div class="progress-actions">
           <button type="button" id="toggle-packed" aria-pressed="false">隱藏已打包</button>
           <button type="button" id="reset">全部取消</button>
@@ -986,7 +1108,7 @@
     <div class="group" data-group>
       <div class="group-head">
         <h3>穿身上</h3>
-        <span class="g-sub">不佔行李重量 · 穿一般好穿脫的鞋過安檢，接機包車上再換雪靴</span>
+        <span class="g-sub">不佔行李重量 · <span class="keep">包車上換雪靴</span></span>
         <span class="g-count" data-count></span>
       </div>
       <ul class="items">
@@ -1001,10 +1123,10 @@
     <div class="group" data-group>
       <div class="group-head">
         <h3>隨身包／登機箱</h3>
-        <span class="g-sub">每人 2 件合計 10 kg 內 · 背包算一件，免稅商品也算一件</span>
+        <span class="g-sub">2 件合計 <span class="keep">≤ 10 kg</span> · 背包、免稅商品<span class="keep">各算一件</span></span>
         <span class="g-count" data-count></span>
       </div>
-      <p class="item-note">出發日穿便鞋搭機，雪靴放隨身行李，接機包車上換雪靴。</p>
+      <p class="item-note">出發日穿便鞋搭機，雪靴放隨身行李，<span class="keep">接機包車上換雪靴</span>。</p>
       <ul class="items">
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">雪靴（放背包或登機箱，不要穿著過安檢）</span><span class="detail">接機包車上換上</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">護照</span></span></label></li>
@@ -1015,7 +1137,7 @@
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">藥品</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">眼鏡／隱形眼鏡</span><span class="detail">有需要的人再帶</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">發熱衣一套</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗小包</span><span class="detail">液體每瓶 100 ml 以內，超過 100ml 的液體只能托運</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗小包</span><span class="detail">液體每瓶 <span class="keep">≤ 100 ml</span>；超過只能託運</span></span></label></li>
       </ul>
       <p class="group-done">這組都好了 ✓</p>
     </div>
@@ -1029,10 +1151,10 @@
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">發熱衣褲 2 套</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">毛衣或刷毛 2 件</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">長褲 1–2 件</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">內衣褲襪子 5 套</span><span class="detail">5 天帶滿 5 套，沒時間洗衣服，不要少帶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">內衣褲襪子 5 套</span><span class="detail">帶滿 5 套，沒時間洗，<span class="keep">不要少帶</span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">睡衣 1 套</span><span class="detail">古川旅館有浴衣，第一晚可不帶</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗用品小瓶</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">保養品</span><span class="detail">日本冬天很乾，乳液、護手霜必帶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">保養品</span><span class="detail">日本冬天乾，乳液、<span class="keep">護手霜必帶</span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">暖暖包</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">冰爪或防滑鞋套</span><span class="detail">小樽和動物園路面結冰</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">壓縮袋</span></span></label></li>
@@ -1049,7 +1171,7 @@
         <span class="g-count" data-count></span>
       </div>
       <ul class="items">
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">每房一份，共 3 份（轉接頭／多孔充電器／延長線）</span><span class="detail">日本與台灣同為兩孔插座，手機充電器可直接用，三孔插頭才需要轉接頭</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">每房一份，共 3 份（轉接頭／多孔充電器／延長線）</span><span class="detail">台日同為兩孔，手機充電器可直接用；<span class="keep">三孔才需轉接頭</span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">行李秤</span><span class="detail">回程秤重用</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">感冒藥</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">腸胃藥</span></span></label></li>
@@ -1071,8 +1193,8 @@
       <ol class="steps">
         <li><p>先決定 A、B、C 箱各歸誰，箱子貼上持有人的名字。</p></li>
         <li><p>重的進 <b>A 箱</b>，B、C 箱只放衣服這種輕的。</p></li>
-        <li><p>出發前在家秤好三箱，留 <b>0.5 kg</b> 緩衝；超重就線上加購，不要到機場付每公斤 NT$500。</p></li>
-        <li><p>回程前一晚在飯店秤重分配，重的往 <b>30 kg</b> 那組挪。</p></li>
+        <li><p>出發前秤好三箱，留 <b class="keep">0.5 kg</b> 緩衝；超重先線上加購，機場每公斤 <span class="keep">NT$500</span>。</p></li>
+        <li><p>回程前一晚在飯店秤重，重的往 <b class="keep">30 kg</b> 那組挪。</p></li>
       </ol>
     </div>
   </section>
