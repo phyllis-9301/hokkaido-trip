@@ -794,6 +794,7 @@ header p{text-align:center!important}
 .fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .fx-suggest{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .fx-suggest:empty{display:none}
+.fx-nodata{flex:1 1 100%;font-size:12px;color:#8a7a5c;text-align:left;margin:2px 0 0}
 .fx-suggest button{flex:1 1 45%;min-height:44px;padding:8px;border:1px solid rgba(200,164,93,.55);border-radius:12px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
 .fx-chip{flex:1 1 0;text-align:center;text-decoration:none;box-sizing:border-box;min-height:44px;padding:8px 4px;border:1px solid rgba(200,164,93,.55);border-radius:999px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fx-divider{height:1px;margin:16px 0;background:linear-gradient(90deg,transparent,rgba(200,164,93,.55),transparent)}
@@ -2191,13 +2192,12 @@ function renderSearchLinks(){
   searchLinks.innerHTML='';
   if(!q||fxMatch(q).length){searchLinks.style.display='none';searchLinks.setAttribute('aria-hidden','true');return;}
   searchLinks.style.display='';searchLinks.removeAttribute('aria-hidden');
-  [['Google 日本價格',q+' 価格 日本'],['Google 台灣價格',q+' 台灣 價格'],['價格.com',q+' site:kakaku.com']].forEach(function(item){
-    var a=document.createElement('a');a.className='fx-chip';a.target='_blank';a.rel='noopener noreferrer';
-    a.href='https://www.google.com/search?q='+encodeURIComponent(item[1]);a.textContent='🔍 '+item[0];
-    searchLinks.appendChild(a);
-  });
+  var note=document.createElement('p');note.className='fx-nodata';note.textContent='系統無資料，請選 Google 搜尋';searchLinks.appendChild(note);
+  var a=document.createElement('a');a.className='fx-chip';a.target='_blank';a.rel='noopener noreferrer';
+  a.href='https://www.google.com/search?q='+encodeURIComponent(q+' 価格 日本 台灣 價格');a.textContent='🔍 Google 搜尋';
+  searchLinks.appendChild(a);
 }
-if(customName)customName.addEventListener('input',function(){renderSuggest();savePrefs();renderSearchLinks();update();});
+if(customName)customName.addEventListener('input',function(){if(!customName.value.trim()){if(refJpy)refJpy.value='';twPrice.value='';}renderSuggest();savePrefs();renderSearchLinks();update();});
 if(refJpy){refJpy.addEventListener('input',function(){savePrefs();update();});refJpy.addEventListener('blur',function(){reformat(refJpy,0);savePrefs();});}
 function syncClear(){document.querySelectorAll('.fx-clear').forEach(function(b){var el=document.getElementById(b.dataset.clear);b.classList.toggle('show',!!(el&&el.value));});}
 document.querySelectorAll('.fx-clear').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var el=document.getElementById(b.dataset.clear);if(!el)return;var priceIds=['fxJpy','fxTwd','fxRefJpy','fxTwPrice'];if(priceIds.indexOf(b.dataset.clear)>=0){priceIds.forEach(function(id){var p=document.getElementById(id);if(p)p.value='';});savePrefs();update('jpy');}else{el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));}syncClear();el.focus();});});
