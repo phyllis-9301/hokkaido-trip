@@ -464,6 +464,23 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
       main .event-detail .detail-transport .detail-head{color:#a5b4fc!important}
       main .event-detail .detail-logistics .detail-head{color:#fda4af!important}
     }
+
+    /* ===== 詳細連結最終覆寫（地圖/動物園指引/咖哩菜單）：淺色象牙底金棕字，壓過所有舊層與 Tailwind ===== */
+    main .event-detail a.detail-link,main .event-detail a.detail-link:visited{
+      background:#fbf8f1!important;background-image:none!important;color:#8a6d35!important;
+      border:1px solid rgba(200,164,93,.55)!important;box-shadow:none!important;text-decoration:none!important}
+    main .event-detail a.detail-link span{color:#8a6d35!important}
+    main .event-detail a.detail-link svg{color:#b08d4f!important}
+    main .event-detail a.detail-link:active{background:#f6eeda!important;background-image:none!important;
+      box-shadow:0 0 0 1px var(--champagne)!important}
+    @media (prefers-color-scheme:dark){
+      main .event-detail a.detail-link,main .event-detail a.detail-link:visited{
+        background:#f6eeda!important;background-image:none!important;color:#7a5c2e!important;
+        border-color:rgba(200,164,93,.7)!important}
+      main .event-detail a.detail-link span{color:#7a5c2e!important}
+      main .event-detail a.detail-link svg{color:#8a6d35!important}
+      main .event-detail a.detail-link:active{background:#efe3c8!important;background-image:none!important}
+    }
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -1148,19 +1165,19 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
                       href={event.mapLink} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="map-nav-link flex items-center justify-center gap-1.5 w-full py-2 px-3 text-xs font-bold text-blue-600 bg-blue-50/90 active:bg-blue-100 rounded-lg border border-blue-200"
+                      className="detail-link map-nav-link flex items-center justify-center gap-1.5 w-full py-2 px-3 text-xs font-bold rounded-lg border"
                     >
-                      <MapPinIcon className="w-3.5 h-3.5 text-blue-500" />
+                      <MapPinIcon className="w-3.5 h-3.5" />
                       <span>開啟 Google 地圖路線導航</span>
-                      <ExternalLinkIcon className="w-3 h-3 text-blue-400" />
+                      <ExternalLinkIcon className="w-3 h-3" />
                     </a>
                   </div>
                 )}
                 {event.menuLink && (
                   <div className="pt-1">
-                    <a href={event.menuLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 w-full py-2 px-3 text-xs font-bold text-amber-700 bg-amber-50 active:bg-amber-100 rounded-lg border border-amber-200">
+                    <a href={event.menuLink} target="_blank" rel="noopener noreferrer" className="detail-link flex items-center justify-center gap-1.5 w-full py-2 px-3 text-xs font-bold rounded-lg border">
                       <span>{event.linkLabel || '看繁中菜單（先選湯底辣度）'}</span>
-                      <ExternalLinkIcon className="w-3 h-3 text-amber-400" />
+                      <ExternalLinkIcon className="w-3 h-3" />
                     </a>
                   </div>
                 )}
