@@ -308,7 +308,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main [class~="cursor-pointer"]{min-height:44px;display:flex;align-items:center}
     main [class~="cursor-pointer"]>div{width:100%;min-width:0}
     /* 詳細：統一 14px（彩蛋 zzz/msg 為疊加裝飾除外）、連結觸控區 ≥44px、長字串不溢出 */
-    main .event-detail{overflow-wrap:anywhere}
+    main .event-detail{overflow-wrap:break-word}
     main .event-detail a{min-height:44px;align-items:center}
     /* 頁尾：置中、單行不跨行、窄螢幕自動縮字級、底部避開小精靈 */
     main .footer-tip{font-size:clamp(9.5px,3.1vw,11px)!important;line-height:1.7!important;
@@ -453,6 +453,9 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main .event-detail .detail-list>div{margin:0 0 7px!important}
     main .event-detail .detail-list>div:last-child{margin-bottom:0!important}
     main .event-detail:has(.egg-pet){padding-bottom:16px!important}
+    main .event-detail p,main .event-detail li,main .event-detail .detail-list>div,main .event-detail .detail-box p{text-wrap:pretty;line-break:strict;word-break:normal;overflow-wrap:break-word;hanging-punctuation:allow-end}
+    main h2,main h3{text-wrap:balance;line-break:strict}
+    main p,footer p{text-wrap:pretty;line-break:strict}
     /* 行李額度橫幅：低調淡色，不搶眼 */
     .baggage-banner{background:#f4efe4!important;color:#7a7263!important;border-bottom:1px solid rgba(200,164,93,.25)!important;font-weight:500!important}
     .baggage-banner svg{color:#a89a7d!important}
@@ -525,8 +528,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: PlaneIcon,
             color: 'text-sky-500',
             bg: 'bg-sky-50 border-sky-200',
-            transport: '航班 IT234：桃園 06:20 → 新千歲 10:55（飛行約 3 小時 35 分）',
-            logistics: '抓 90 分鐘通關與領取托運行李（3 件 28 吋）。',
+            transport: 'IT234 桃園 06:20 → 新千歲 10:55（3 小時 35 分）',
+            logistics: '通關領行李約 90 分鐘（3 件 28 吋）',
             details: []
           },
           {
@@ -536,11 +539,10 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: CarIcon,
             color: 'text-indigo-500',
             bg: 'bg-indigo-50 border-indigo-200',
-            transport: '包車：新千歲機場 → 古川旅館，約 75–90 分鐘',
-            logistics: '💡 司機免費等候 90 分鐘，通關後直接上車。',
+            transport: '包車：新千歲 → 古川旅館，75–90 分鐘',
+            logistics: '💡 司機免費等 90 分鐘，通關直接上車',
             details: [
-              '車程約 75 分鐘直達飯店。',
-              '目的地：運河の宿 おたる ふる川 (小樽古川旅館)。'
+              '運河の宿 おたる ふる川（古川旅館）'
             ]
           },
           {
@@ -550,7 +552,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: BaggageIcon,
             color: 'text-slate-600',
             bg: 'bg-slate-50 border-slate-200',
-            details: ['櫃檯迅速寄放行李，輕裝出發吃午餐！']
+            details: ['寄放行李，輕裝吃午餐']
           },
           {
             id: 'd1-4',
@@ -559,14 +561,14 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: UtensilsIcon,
             color: 'text-amber-600',
             bg: 'bg-amber-50 border-amber-200',
-            transport: '步行：古川旅館 → 堺町通，約 5–10 分鐘',
+            transport: '步行：古川旅館 → 堺町通，5–10 分鐘',
             logistics: '💡 午餐吃拉麵，不影響 18:30 懷石晚餐。',
             details: [
-              '🍜 午餐：前往「Mahoro」品嚐選用天然食材的濃郁味噌拉麵。',
-              '🎵 小樽音樂盒堂本館欣賞歐式古董鐘與旋律。',
-              '🍰 甜點三巨頭：LeTAO雙層起司、北菓樓夢不思議大泡芙、六花亭蘭姆葡萄夾心。',
+              '🍜 Mahoro 天然食材濃郁味噌拉麵',
+              '🎵 音樂盒堂：歐式古董鐘與旋律',
+              '🍰 LeTAO 雙層起司、北菓樓大泡芙、六花亭夾心',
               '🍢 かま栄麵包捲魚板。',
-              '📮 堺町郵便局 (營業至17:00) 寄出北海道限定明信片。'
+              '📮 堺町郵便局寄明信片（至 17:00）'
             ],
             mapLink: 'https://maps.app.goo.gl/msK6Hc3UQW7ca3Bd6'
           },
@@ -577,9 +579,9 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: CameraIcon,
             color: 'text-blue-500',
             bg: 'bg-blue-50 border-blue-200',
-            transport: '步行：堺町通 → 小樽運河，約 5 分鐘',
+            transport: '步行：堺町通 → 小樽運河，5 分鐘',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%A0%BA%E7%94%BA%E9%80%9A%E3%82%8A%20%E5%B0%8F%E6%A8%BD&destination=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3&travelmode=walking',
-            details: ['回程天色全暗，正好拍下沿岸復古瓦斯燈與倉庫倒影。']
+            details: ['天黑拍瓦斯燈與倉庫倒影']
           },
           {
             id: 'd1-6',
@@ -588,9 +590,9 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: UtensilsIcon,
             color: 'text-rose-500',
             bg: 'bg-rose-50 border-rose-200',
-            transport: '步行：運河 → 古川旅館，約 5 分鐘',
+            transport: '步行：運河 → 古川旅館，5 分鐘',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3&destination=%E9%81%8B%E6%B2%B3%E3%81%AE%E5%AE%BF%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%B5%E3%82%8B%E5%B7%9D&travelmode=walking',
-            details: ['小樽古川飯店內享用暖心在地旬之味，飯後享受溫泉風呂。']
+            details: ['在地旬之味，飯後泡溫泉']
           }
         ]
       },
@@ -619,7 +621,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: CarIcon,
             color: 'text-indigo-500',
             bg: 'bg-indigo-50 border-indigo-200',
-            transport: '巴士 9 系統：09:13 色内1丁目站上車（古川步行約 3 分鐘）→ 約 15 分鐘至天狗山纜車山麓，¥240/人 → 纜車約 4 分鐘登頂',
+            transport: '巴士 9：09:13 色内1丁目上車（古川步行 3 分）→ 15 分至天狗山纜車，¥240 → 纜車 4 分登頂',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E8%89%B2%E5%86%851%E4%B8%81%E7%9B%AE%E3%83%90%E3%82%B9%E5%81%9C%20%E5%B0%8F%E6%A8%BD&destination=%E5%A4%A9%E7%8B%97%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A8%E3%82%A4&travelmode=transit',
             details: [
               '俯瞰石狩灣與雪山。',
@@ -633,7 +635,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: UtensilsIcon,
             color: 'text-rose-500',
             bg: 'bg-rose-50 border-rose-200',
-            transport: '纜車下山約 4 分鐘 → 巴士 9 系統 11:37 天狗山發車，約 17 分鐘至小樽站前，¥240/人 → 步行 1 分鐘至三角市場',
+            transport: '纜車下山 → 巴士 9：11:37 天狗山發，17 分至小樽站前，¥240 → 步行 1 分至三角市場',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A9%E7%8B%97%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A8%E3%82%A4&destination=%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4%20%E5%B0%8F%E6%A8%BD&travelmode=transit',
             details: [
               '惠比壽櫻：現烤鱈場蟹、海膽丼、活扇貝。'
@@ -646,12 +648,12 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: LandmarkIcon,
             color: 'text-purple-600',
             bg: 'bg-purple-50 border-purple-200',
-            transport: '計程車：三角市場 → 花窗玻璃美術館，約 5 分鐘（步行約 15 分鐘）',
+            transport: '計程車 5 分鐘（步行 15 分鐘）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4%20%E5%B0%8F%E6%A8%BD&destination=%E3%82%B9%E3%83%86%E3%83%B3%E3%83%89%E3%82%B0%E3%83%A9%E3%82%B9%E7%BE%8E%E8%A1%93%E9%A4%A8%20%E5%B0%8F%E6%A8%BD%E8%8A%B8%E8%A1%93%E6%9D%91&travelmode=walking',
             details: [
               '19 世紀英國教堂彩繪花窗。',
-              '距離古川旅館步行僅 2 分鐘。',
-              '⏰ 14:25 前離開，回古川旅館取行李，搭計程車（約 5 分鐘）前往小樽車站。'
+              '步行回古川僅 2 分鐘',
+              '⏰ 14:25 離開，回古川取行李，計程車 5 分至小樽站'
             ]
           },
           {
@@ -661,13 +663,13 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: TrainIcon,
             color: 'text-indigo-500',
             bg: 'bg-indigo-50 border-indigo-200',
-            transport: '步行 2 分鐘回古川取行李 → 計程車約 5 分鐘至小樽站 → JR 34 分鐘至札幌',
+            transport: '回古川取行李 → 計程車 5 分至小樽站 → JR 34 分至札幌',
             details: [
-              '14:53 特別快速エアポート出發，15:27 抵達札幌，車程 34 分鐘。',
-              '自由席 ¥800/人，不用事先買票，售票機買票或刷 IC 卡。',
-              '💡 自由席 1、2、3、5、6 號車，避開 4 號車。始發站，提早到月台有座。',
+              '14:53 特別快速エアポート，15:27 到札幌',
+              '自由席 ¥800，售票機買票或刷 IC 卡',
+              '💡 自由席避開 4 號車，提早到月台有座',
               '💡 提早結束可改搭 14:17，14:57 到札幌。',
-              '⚠️ 不要錯過 14:53，下一班會趕不上 UTme。'
+              '⚠️ 錯過 14:53 會趕不上 UTme'
             ]
           },
           {
@@ -677,12 +679,12 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: CarIcon,
             color: 'text-slate-600',
             bg: 'bg-slate-50 border-slate-200',
-            transport: '計程車：札幌站 → JR INN，約 3 分鐘（步行約 7 分鐘）',
+            transport: '計程車 3 分鐘（步行 7 分鐘）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=JR%E6%9C%AD%E5%B9%8C%E9%A7%85&destination=JR%E3%82%A4%E3%83%B3%E6%9C%AD%E5%B9%8C%E5%8C%972%E6%9D%A1&travelmode=walking',
             details: [
               'JR INN 札幌北2条。',
-              '札幌車站南口分搭 2 台計程車，約 3 分鐘即達；也可步行約 7 分鐘。',
-              '辦理 Check-in 放下行李，16:00 直接出發去 Uniqlo UTme。'
+              '南口分搭 2 台計程車，3 分鐘到',
+              'Check-in 後 16:00 出發 UTme'
             ]
           },
           {
@@ -692,10 +694,10 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: ShoppingBagIcon,
             color: 'text-orange-500',
             bg: 'bg-orange-50 border-orange-200',
-            transport: '步行約 10 分鐘（可走地下道避雪）',
+            transport: '步行 10 分鐘（地下道避雪）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=JR%E3%82%A4%E3%83%B3%E6%9C%AD%E5%B9%8C%E5%8C%972%E6%9D%A1&destination=%E6%9C%AD%E5%B9%8C%E6%9D%B1%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97&travelmode=walking',
             logistics: '東急百貨 7F Uniqlo。',
-            details: ['現場操作平板提交 UTme! 印刷訂單，訂製 Deli 與 Dean 專屬帆布袋。']
+            details: ['平板下單 UTme!，訂製 Deli、Dean 帆布袋']
           },
           {
             id: 'd2-8',
@@ -704,7 +706,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: SparklesIcon,
             color: 'text-amber-500',
             bg: 'bg-amber-50 border-amber-200',
-            transport: '步行約 5 分鐘（地下連通）',
+            transport: '步行 5 分鐘（地下連通）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E6%9C%AD%E5%B9%8C%E6%9D%B1%E6%80%A5%E7%99%BE%E8%B2%A8%E5%BA%97&destination=%E5%A4%A7%E4%B8%B8%E6%9C%AD%E5%B9%8C%E5%BA%97&travelmode=walking',
             logistics: '大丸專用電梯直達 8F。',
             details: [
@@ -719,7 +721,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: SnowflakeIcon,
             color: 'text-cyan-500',
             bg: 'bg-cyan-50 border-cyan-200',
-            transport: '步行約 10 分鐘（可走地下道避雪）',
+            transport: '步行 10 分鐘（地下道避雪）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E4%B8%B8%E6%9C%AD%E5%B9%8C%E5%BA%97&destination=%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92&travelmode=walking',
             details: [
               '聖誕市集點燈。',
@@ -743,11 +745,11 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: BusIcon,
             color: 'text-purple-600',
             bg: 'bg-purple-50 border-purple-200',
-            transport: '步行至大通站 31 號出口約 5 分鐘（可走地下道，約 10 分鐘）',
+            transport: '步行至大通 31 號出口 5 分鐘（地下道 10 分）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=JR%E3%82%A4%E3%83%B3%E6%9C%AD%E5%B9%8C%E5%8C%972%E6%9D%A1&destination=%E5%A4%A7%E9%80%9A%E9%A7%8531%E7%95%AA%E5%87%BA%E5%8F%A3%20%E6%9C%AD%E5%B9%8C&travelmode=walking',
-            logistics: '⚠️ 07:40 大通地鐵站 31 號口 / 07:50 札幌站北口公車場。務必提早 10 分鐘！',
+            logistics: '⚠️ 07:40 大通 31 號口／07:50 札幌站北口，提早 10 分',
             details: [
-              '從 JR INN 步行至大通 31 號出口僅約 5 分鐘，走到札幌站北口約 8 分鐘。',
+              '步行：大通 31 號口 5 分、札幌站北口 8 分',
               '出示 KKday 訂單憑證上車。'
             ]
           },
@@ -758,11 +760,11 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: CameraIcon,
             color: 'text-blue-500',
             bg: 'bg-blue-50 border-blue-200',
-            transport: 'KKday 專車：札幌 → 旭山動物園，約 2 小時 30 分鐘',
+            transport: 'KKday 專車：札幌 → 旭山動物園，2 小時 30 分',
             menuLink: 'https://phyllis-9301.github.io/hokkaido-trip/zoo.html',
             linkLabel: '看動物園路線指引（含吃什麼）',
             details: [
-              '停留約 2 小時。',
+              '停留 2 小時',
               '🐧 國王企鵝雪地散步。',
               '北極熊館、海豹館，園內有熱食。'
             ]
@@ -774,8 +776,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: TreesIcon,
             color: 'text-emerald-600',
             bg: 'bg-emerald-50 border-emerald-200',
-            transport: 'KKday 專車：旭山動物園 → 美瑛，約 35 分鐘',
-            details: ['美瑛車覽約 10 分鐘，汽車廣告名木，雪原中的孤樹。']
+            transport: 'KKday 專車：旭山動物園 → 美瑛，35 分鐘',
+            details: ['車覽 10 分鐘，雪原孤樹名木']
           },
           {
             id: 'd3-4',
@@ -784,9 +786,9 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: WavesIcon,
             color: 'text-teal-600',
             bg: 'bg-teal-50 border-teal-200',
-            transport: 'KKday 專車：美瑛 → 白須瀑布，約 20 分鐘',
+            transport: 'KKday 專車：美瑛 → 白須瀑布，20 分鐘',
             details: [
-              '停留約 20 分鐘，湧泉瀑布與藍色溪谷。',
+              '停留 20 分鐘，湧泉與藍色溪谷',
               '冰柱與霧凇。'
             ]
           },
@@ -797,8 +799,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: SparklesIcon,
             color: 'text-sky-600',
             bg: 'bg-sky-50 border-sky-200',
-            transport: 'KKday 專車：白須瀑布 → 白金青池，約 10 分鐘',
-            details: ['停留約 20 分鐘，枯木倒映在藍色池面。']
+            transport: 'KKday 專車：白須瀑布 → 白金青池，10 分鐘',
+            details: ['停留 20 分鐘，枯木映藍池']
           },
           {
             id: 'd3-6',
@@ -807,9 +809,9 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: LandmarkIcon,
             color: 'text-amber-500',
             bg: 'bg-amber-50 border-amber-200',
-            transport: 'KKday 專車：青池 → 富良野森林精靈露台，約 1 小時',
+            transport: 'KKday 專車：青池 → 森林精靈露台，1 小時',
             logistics: '💡 若未開放，改去拓真館 30 分鐘。',
-            details: ['富良野停留約 30 分鐘，雪林中的原木小屋與點燈木棧道。']
+            details: ['停留 30 分鐘，雪林木屋點燈棧道']
           },
           {
             id: 'd3-7',
@@ -818,8 +820,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: ClockIcon,
             color: 'text-slate-600',
             bg: 'bg-slate-50 border-slate-200',
-            transport: 'KKday 專車：富良野 → 札幌，約 2 小時 30 分鐘',
-            details: ['18:20 停靠 JR 札幌站北口，18:30 停靠大通站 31 號口，就地下車解散。']
+            transport: 'KKday 專車：富良野 → 札幌，2 小時 30 分',
+            details: ['18:20 札幌站北口、18:30 大通 31 號口下車']
           },
           {
             id: 'd3-8',
@@ -828,10 +830,10 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: UtensilsIcon,
             color: 'text-orange-600',
             bg: 'bg-orange-50 border-orange-200',
-            transport: '步行約 10 分鐘（可走地下街避雪）',
+            transport: '步行 10 分鐘（地下街避雪）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%80%9A%E9%A7%85%20%E6%9C%AD%E5%B9%8C&destination=%E7%82%AD%E7%84%BC%E3%82%B8%E3%83%B3%E3%82%AE%E3%82%B9%E3%82%AB%E3%83%B3%E5%8C%97%E3%81%AE%E9%A2%A8%20%E7%8B%B8%E5%B0%8F%E8%B7%AF&travelmode=walking',
             logistics: '狸小路 4 丁目。',
-            details: ['炭焼ジンギスカン 北の風，肉質極為細緻軟嫩、完全沒有羊羶味，聖誕夜最佳暖身美食！']
+            details: ['炭焼ジンギスカン 北の風，肉嫩無羊羶味']
           }
         ]
       },
@@ -850,13 +852,13 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: LandmarkIcon,
             color: 'text-rose-600',
             bg: 'bg-rose-50 border-rose-200',
-            transport: '地鐵東豐線札幌 → 北13条東約 5 分鐘 → 步行約 3 分鐘至諏訪神社（步行全程約 20 分鐘）',
+            transport: '地鐵東豐線：札幌 → 北13条東 5 分 → 步行 3 分（全程步行 20 分）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=JR%E3%82%A4%E3%83%B3%E6%9C%AD%E5%B9%8C%E5%8C%972%E6%9D%A1&destination=%E6%9C%AD%E5%B9%8C%E8%AB%8F%E8%A8%AA%E7%A5%9E%E7%A4%BE&travelmode=transit',
             details: [
               '每月更換的花手水。',
               '雪之妖精木製御守、透明蕾絲御守。',
-              '🎫 今日搭地鐵 3 趟，進站先買週末假日一日券ドニチカキップ ¥520。',
-              '⏰ 停留約 30 分鐘，10:00 出發前往北海道神宮。']
+              '🎫 地鐵 3 趟，先買ドニチカキップ ¥520',
+              '⏰ 停留 30 分鐘，10:00 前往神宮']
           },
           {
             id: 'd4-3',
@@ -865,9 +867,9 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: LandmarkIcon,
             color: 'text-indigo-500',
             bg: 'bg-indigo-50 border-indigo-200',
-            transport: '地鐵：北13条東 → 大通轉東西線至圓山公園，約 20 分鐘 → 步行約 15 分鐘至神宮（出站計程車約 5 分鐘）',
+            transport: '地鐵北13条東 → 大通轉東西線至圓山公園 20 分 → 步行 15 分至神宮（計程車 5 分）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E6%9C%AD%E5%B9%8C%E8%AB%8F%E8%A8%AA%E7%A5%9E%E7%A4%BE&destination=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE&travelmode=transit',
-            details: ['穿過雪地鳥居參拜祈求平安，並收藏北海道限定神宮御守。',
+            details: ['雪地鳥居參拜，買限定御守',
               '神宮茶屋六花亭判官餅。']
           },
           {
@@ -877,11 +879,11 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: UtensilsIcon,
             color: 'text-blue-600',
             bg: 'bg-blue-50 border-blue-200',
-            transport: '步行：北海道神宮 → 円山ピカンティ，約 15 分鐘（圓山公園站 3 號出口旁）',
+            transport: '步行 15 分鐘（圓山公園站 3 號出口旁）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE&destination=%E5%86%86%E5%B1%B1%E3%83%94%E3%82%AB%E3%83%B3%E3%83%86%E3%82%A3&travelmode=walking',
             menuLink: 'https://phyllis-9301.github.io/hokkaido-trip/menu.html',
-            details: ['湯咖喱名店ピカンティ円山分店，招牌雞腿湯咖喱。',
-              '⏰ 現做 30–45 分鐘，先看菜單，入座直接點。',
+            details: ['ピカンティ円山分店，招牌雞腿湯咖喱',
+              '⏰ 現做 30–45 分，先看菜單直接點',
               '湯底 5 種：38億年の風、曼陀羅、藥膳、番茄曼陀羅、蝦曼陀羅。']
           },
           {
@@ -891,13 +893,14 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: TrainIcon,
             color: 'text-amber-600',
             bg: 'bg-amber-50 border-amber-200',
-            transport: '地鐵東西線圓山公園 → 宮之澤約 10 分鐘 → 步行約 7 分鐘，約 14:00 抵達',
+            transport: '地鐵圓山公園 → 宮之澤 10 分 → 步行 7 分，14:00 到',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%86%86%E5%B1%B1%E3%83%94%E3%82%AB%E3%83%B3%E3%83%86%E3%82%A3&destination=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF&travelmode=transit',
             details: [
               '紅磚城堡、雪景庭園、霜淇淋。',
               '伴手禮與客製商品，預留結帳時間。',
-              '⏰ 客製照片鐵盒尖峰取貨可能等 1–4 小時：抵達先去免費區 Photo Shop MEMENTO，下單前先問取貨時間，16:00 前拿不到就不要做；照片先在手機選好。',
-              '⏰ 16:00 點燈拍照後離開，約 16:45 到冰雪之門。'
+              '⏰ 客製鐵盒先去 Photo Shop MEMENTO 問取貨時間',
+              '尖峰等 1–4 小時，16:00 前拿不到不做；照片先選好',
+              '⏰ 16:00 點燈拍照，16:45 到冰雪之門'
             ]
           },
           {
@@ -907,12 +910,11 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: UtensilsIcon,
             color: 'text-orange-500',
             bg: 'bg-orange-50 border-orange-200',
-            transport: '地鐵宮之澤 → 大通轉南北線至薄野，約 30–35 分鐘',
+            transport: '地鐵宮之澤 → 大通轉南北線至薄野，30–35 分',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E7%99%BD%E3%81%84%E6%81%8B%E4%BA%BA%E3%83%91%E3%83%BC%E3%82%AF&destination=%E6%B0%B7%E9%9B%AA%E3%81%AE%E9%96%80%20%E6%9C%AD%E5%B9%8C&travelmode=transit',
             logistics: '🦀 已預訂 17:00。',
             details: [
-              '三大蟹刺身、烤帝王蟹、蟹肉火鍋。',
-              ''
+              '三大蟹刺身、烤帝王蟹、蟹肉火鍋。' 
             ]
           },
           {
@@ -922,11 +924,12 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: ShoppingBagIcon,
             color: 'text-rose-500',
             bg: 'bg-rose-50 border-rose-200',
-            transport: '步行約 5 分鐘（可走地下街避雪）',
+            transport: '步行 5 分鐘（地下街避雪）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E6%B0%B7%E9%9B%AA%E3%81%AE%E9%96%80%20%E6%9C%AD%E5%B9%8C&destination=%E7%8B%B8%E5%B0%8F%E8%B7%AF%E5%95%86%E5%BA%97%E8%A1%97&travelmode=walking',
             logistics: '🛍️ 可逛 2～3 小時。',
             details: [
-              '有 UTme 要領的話：晚餐後先去東急百貨 7F Uniqlo 領（20:00 打烊），地下道步行約 15 分鐘，順手寄明信片；沒有就直接逛狸小路。',
+              '有 UTme 要領：先去東急 7F Uniqlo（20:00 打烊）',
+              '地下道 15 分，順寄明信片；沒有直接逛狸小路',
               '松本清、札幌藥妝、伴手禮店。',
               '24 小時唐吉訶德、締めパフェ。'
             ]
@@ -968,8 +971,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: TrainIcon,
             color: 'text-indigo-500',
             bg: 'bg-indigo-50 border-indigo-200',
-            transport: 'JR 快速エアポート：札幌 08:21 → 新千歲機場 08:59，38 分鐘',
-            details: ['08:21 快速エアポート出發，08:59 抵達新千歲機場，車程 38 分鐘。', '4 號車 uシート指定席：運賃 ¥1,230 + 指定席券約 ¥840–1,000/人。', '⏰ Day 2 抵達札幌站時順便在指定席售票機買好 6 人份，年末連假人多不要當天賭自由席。']
+            transport: 'JR 札幌 08:21 → 新千歲 08:59，38 分鐘',
+            details: ['4 號車 uシート指定席：運賃 ¥1,230 + 指定席券約 ¥840–1,000/人。', '⏰ Day 2 到札幌站先買 6 人指定席，勿當天賭自由席']
           },
           {
             id: 'd5-4',
@@ -978,10 +981,10 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: ScaleIcon,
             color: 'text-amber-600',
             bg: 'bg-amber-50 border-amber-200',
-            transport: '步行：機場站 → 國際線航廈 3F，約 5–10 分鐘',
+            transport: '步行至國際線航廈 3F，5–10 分鐘',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=JR%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%E9%A7%85&destination=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF%20%E5%9B%BD%E9%9A%9B%E7%B7%9A%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&travelmode=walking',
             details: [
-              '國際線 3F。⚠️ 先帶行李到 KIOSK 掃護照退稅，不要先託運。',
+              '⚠️ 國際線 3F 先 KIOSK 掃護照退稅，勿先託運',
               '綠燈過關，紅燈需海關查驗。',
               '退稅後掛行李（65kg）。'
             ]
@@ -993,7 +996,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: ShoppingBagIcon,
             color: 'text-rose-500',
             bg: 'bg-rose-50 border-rose-200',
-            logistics: '🛍️ 過安檢後逛，免稅店伴手禮不佔託運額度。',
+            logistics: '🛍️ 過安檢後逛，不佔託運額度',
             details: [
               'Royce、白色戀人、薯條三兄弟、LeTAO。',
               'Food Court：拉麵、烏龍麵、輕食。'
@@ -1006,7 +1009,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             icon: PlaneIcon,
             color: 'text-sky-500',
             bg: 'bg-sky-50 border-sky-200',
-            transport: '航班 IT235：新千歲 11:55 → 桃園 15:35（飛行約 4 小時 40 分）',
+            transport: 'IT235 新千歲 11:55 → 桃園 15:35（4 小時 40 分）',
             details: ['平安返家。']
           }
         ]
