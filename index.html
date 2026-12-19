@@ -795,7 +795,11 @@ header p{text-align:center!important}
 .fx-suggest{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .fx-suggest:empty{display:none}
 .fx-nodata{flex:1 1 100%;font-size:12px;color:#8a7a5c;text-align:left;margin:2px 0 0}
-.fx-suggest button{flex:1 1 45%;min-height:44px;padding:8px;border:1px solid rgba(200,164,93,.55);border-radius:12px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.fx-suggest button{flex:1 1 45%;min-height:44px;padding:8px;border:1px solid rgba(200,164,93,.55);border-radius:12px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left;line-height:1.45}
+.fx-suggest .fx-jp-name{display:block;font-size:13px;font-weight:700}
+.fx-suggest .fx-zh-name{display:block;font-size:11px;font-weight:500;opacity:.78;margin-top:1px}
+.fx-item-zh{margin:6px 2px 0!important;text-align:left!important;font-size:12px;color:#8a7a5c;line-height:1.5!important}
+.fx-item-zh:empty{display:none}
 .fx-chip{flex:1 1 0;text-align:center;text-decoration:none;box-sizing:border-box;min-height:44px;padding:8px 4px;border:1px solid rgba(200,164,93,.55);border-radius:999px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fx-divider{height:1px;margin:16px 0;background:linear-gradient(90deg,transparent,rgba(200,164,93,.55),transparent)}
 .fx-verdict{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(200,164,93,.45);border-radius:14px;background:#fbf8f1;text-align:center}
@@ -1978,13 +1982,13 @@ setInterval(maybeXmas,600);maybeXmas();
       <span class="fx-label">日本標價（含稅）JPY</span>
       <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxJpy" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-label="日本標價日圓"><button type="button" class="fx-clear" data-clear="fxJpy" aria-label="清除日本價格">✕</button></span>
     </label>
-    <div class="fx-ocr" role="group" aria-label="拍照辨識價格">
-      <button type="button" class="fx-ocr-btn" id="fxOcrCamera">📷 拍照辨識價格</button>
+    <div class="fx-ocr" role="group" aria-label="拍照辨識品名與價格">
+      <button type="button" class="fx-ocr-btn" id="fxOcrCamera">📷 拍照辨識品名＋價格</button>
       <button type="button" class="fx-ocr-btn" id="fxOcrPick">🖼 選圖辨識</button>
       <input type="file" id="fxOcrCameraInput" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
       <input type="file" id="fxOcrPickInput" accept="image/*" hidden aria-hidden="true" tabindex="-1">
     </div>
-    <img class="fx-ocr-preview" id="fxOcrPreview" alt="已選取的價格照片預覽">
+    <img class="fx-ocr-preview" id="fxOcrPreview" alt="已選取的商品照片預覽">
     <p class="fx-ocr-status" id="fxOcrStatus" aria-live="polite"></p>
     <div class="fx-ocr-cands" id="fxOcrCands" role="group" aria-label="其他可能的價格"></div>
     <div class="fx-tax" role="group" aria-label="免稅方式">
@@ -2006,9 +2010,10 @@ setInterval(maybeXmas,600);maybeXmas();
     </div>
     <div class="fx-divider" aria-hidden="true"></div>
     <label class="fx-field" for="fxCustomName">
-      <span class="fx-label">品項比價（內建200+商品·依行程景點）</span>
-      <span class="fx-input-row"><input class="fx-input" id="fxCustomName" type="search" autocomplete="off" placeholder="輸入品項，例：草莓一盒、UNIQLO 外套" aria-label="輸入品項搜尋比價"><button type="button" class="fx-clear" data-clear="fxCustomName" aria-label="清除品項">✕</button></span>
+      <span class="fx-label">品項比價（日文／中文都可查·內建200+商品）</span>
+      <span class="fx-input-row"><input class="fx-input" id="fxCustomName" type="search" autocomplete="off" placeholder="輸入品項，例：いちご、草莓一盒" aria-label="輸入品項搜尋比價"><button type="button" class="fx-clear" data-clear="fxCustomName" aria-label="清除品項">✕</button></span>
     </label>
+    <p class="fx-item-zh" id="fxItemZh" aria-live="polite"></p>
     <div class="fx-suggest" id="fxSuggest" role="group" aria-label="商品建議"></div>
     <div class="fx-chips" id="fxSearchLinks" role="group" aria-label="搜尋合理價格"></div>
     <label class="fx-field" for="fxRefJpy">
@@ -2152,20 +2157,31 @@ jpy.addEventListener('input',function(){update('jpy');});
 twd.addEventListener('input',function(){update('twd');});
 twPrice.addEventListener('input',function(){savePrefs();update();});
 
-var FX_DB=[["白色戀人 12枚", "白色戀人 白い恋人 ishiya", 972, 450], ["白色戀人 18枚", "白色戀人 白い恋人", 1458, 650], ["白色戀人 36枚", "白色戀人 白い恋人", 2916, 1200], ["ROYCE 生巧克力", "royce 生巧克力 巧克力", 864, 550], ["ROYCE 洋芋片巧克力", "royce 洋芋片 巧克力", 864, 520], ["ROYCE 巧克力棒", "royce 巧克力", 648, 400], ["六花亭 草莓巧克力", "六花亭 草莓 巧克力", 700, 420], ["六花亭 奶油夾心餅乾 5入", "六花亭 夾心餅乾", 650, 400], ["六花亭 酒糖", "六花亭 酒糖", 600, 350], ["北菓樓 年輪蛋糕", "北菓樓 年輪蛋糕", 1200, 700], ["北菓樓 夢不思議泡芙", "北菓樓 泡芙", 250, 0], ["LeTAO 雙層乳酪蛋糕", "letao 乳酪蛋糕 起司蛋糕", 2160, 1100], ["LeTAO 起司餅乾", "letao 起司餅乾", 1080, 600], ["札幌農學校 牛奶餅乾 12枚", "札幌農學校 牛奶餅乾", 972, 500], ["札幌農學校 紅豆奶油夾心", "札幌農學校 紅豆 夾心", 300, 0], ["薯條三兄弟", "薯條三兄弟 jagapokkuru", 972, 550], ["Calbee 北海道薯條", "calbee 薯條", 600, 350], ["北海道玉米巧克力", "玉米巧克力", 600, 350], ["夕張哈密瓜果凍", "夕張 哈密瓜 果凍", 800, 450], ["夕張哈密瓜布丁", "夕張 哈密瓜 布丁", 600, 350], ["夕張哈密瓜一顆", "哈密瓜 夕張 メロン", 2980, 1500], ["草莓一盒", "草莓 いちご", 698, 350], ["櫻桃一盒", "櫻桃 櫻桃一盒 さくらんぼ", 1980, 900], ["葡萄一串", "葡萄 ぶどう", 1500, 700], ["水蜜桃一顆", "水蜜桃 桃", 800, 350], ["蘋果一顆", "蘋果 りんご", 300, 120], ["北海道牛奶 1L", "牛奶 牛乳", 280, 120], ["函館牛奶布丁", "牛奶布丁 布丁", 350, 0], ["十勝優格", "優格 ヨーグルト", 200, 90], ["北海道起司蛋糕", "起司蛋糕 乳酪蛋糕", 1800, 900], ["一幻拉麵禮盒", "一幻 拉麵", 1200, 650], ["札幌味噌拉麵禮盒", "味噌拉麵 拉麵", 1000, 550], ["湯咖哩調理包", "湯咖哩 咖哩", 600, 320], ["成吉思汗醬汁", "成吉思汗 醬汁", 500, 280], ["北海道昆布", "昆布", 1000, 550], ["乾干貝", "干貝 乾貝", 2500, 1400], ["鮭魚鬆", "鮭魚鬆 鮭魚", 800, 450], ["鮭魚卵醬油漬", "鮭魚卵", 3000, 1600], ["海膽一盒", "海膽 ウニ", 5000, 2600], ["帝王蟹腳", "帝王蟹 蟹", 8000, 4200], ["毛蟹", "毛蟹 蟹", 6000, 3200], ["扇貝一盒", "扇貝 干貝", 2000, 1100], ["北海道米 5kg", "米 北海道米", 3500, 900], ["十勝紅豆", "紅豆", 800, 400], ["北海道玉米罐頭", "玉米 罐頭", 300, 150], ["Sapporo Classic 350ml", "sapporo classic 啤酒", 250, 90], ["札幌啤酒 500ml", "札幌啤酒 啤酒", 300, 110], ["余市威士忌", "余市 威士忌", 3500, 1800], ["竹鶴威士忌", "竹鶴 威士忌", 4500, 2400], ["北海道葡萄酒", "葡萄酒 紅酒", 2000, 1100], ["哈密瓜酒", "哈密瓜酒", 1500, 800], ["梅酒 720ml", "梅酒", 1500, 750], ["清酒 720ml", "清酒 日本酒", 2000, 1100], ["LuLuLun 北海道面膜", "lululun 面膜", 1500, 750], ["雪肌精化妝水", "雪肌精 化妝水", 3500, 1800], ["肌研化妝水", "肌研 化妝水", 900, 450], ["專科洗面乳", "專科 洗面乳", 500, 250], ["Canmake 腮紅", "canmake 腮紅", 800, 380], ["KATE 眉筆", "kate 眉筆", 600, 300], ["KissMe 睫毛膏", "kissme 睫毛膏", 1200, 550], ["DHC 護唇膏", "dhc 護唇膏", 700, 320], ["休足時間", "休足時間", 600, 300], ["龍角散", "龍角散", 800, 420], ["EVE 止痛藥", "eve 止痛藥", 600, 300], ["合利他命", "合利他命", 3200, 1600], ["眼藥水", "眼藥水", 800, 380], ["Anessa 防曬乳", "anessa 防曬 防曬乳", 2500, 1200], ["雪肌粹洗面乳", "雪肌粹 洗面乳", 500, 260], ["馬油", "馬油", 1000, 520], ["薰衣草精油", "薰衣草 精油", 1500, 750], ["薰衣草香皂", "薰衣草 香皂 肥皂", 600, 300], ["北海道護手霜", "護手霜", 800, 400], ["UNIQLO 發熱衣", "uniqlo 發熱衣 heattech", 1290, 590], ["UNIQLO 輕羽絨外套", "uniqlo 羽絨 外套", 4990, 2490], ["GU 外套", "gu 外套", 2990, 1490], ["雪靴", "雪靴 靴子", 8000, 3500], ["保暖手套", "手套", 2000, 900], ["圍巾", "圍巾", 2500, 1100], ["毛帽", "毛帽 帽子", 2000, 900], ["羊毛襪", "羊毛襪 襪子", 1000, 450], ["帆布袋", "帆布袋", 1500, 700], ["UTme T恤", "utme t恤 uniqlo", 1990, 790], ["北一硝子玻璃杯", "北一硝子 玻璃杯", 2000, 1000], ["小樽音樂盒", "音樂盒 小樽", 3000, 1500], ["熊木雕", "熊 木雕", 2000, 1000], ["狐狸玩偶", "狐狸 玩偶", 1800, 900], ["雪人玩偶", "雪人 玩偶", 1500, 750], ["北海道限定 KitKat", "kitkat 巧克力", 800, 420], ["Pocky 夕張哈密瓜", "pocky 哈密瓜", 600, 320], ["Pretz 北海道玉米", "pretz 玉米", 600, 320], ["北海道牛奶糖", "牛奶糖", 500, 260], ["星巴克北海道杯", "星巴克 杯子 馬克杯", 2500, 1100], ["北海道限定帆布包", "帆布包", 2000, 900], ["旭山動物園玩偶", "旭山動物園 玩偶", 1800, 900], ["企鵝玩偶", "企鵝 玩偶", 1600, 800], ["北極熊玩偶", "北極熊 玩偶", 1800, 900], ["薰衣草乾燥花", "薰衣草 乾燥花", 1000, 500], ["富良野薰衣草枕", "薰衣草 枕頭", 2000, 1000], ["北海道起司", "起司 乳酪", 1200, 650], ["十勝起司蛋糕", "十勝 起司蛋糕", 1800, 900], ["北一硝子 風鈴", "堺町通 北一硝子 風鈴 玻璃", 1800, 900], ["北一硝子 酒杯", "堺町通 北一硝子 酒杯 玻璃杯", 2500, 1200], ["北一硝子 花瓶", "堺町通 北一硝子 花瓶", 3000, 1500], ["小樽音樂盒 小型", "堺町通 音樂盒堂 音樂盒 オルゴール", 2500, 1200], ["小樽音樂盒 大型", "堺町通 音樂盒堂 音樂盒", 6000, 3000], ["SNOOPY茶屋 吊飾", "堺町通 snoopy 史努比 吊飾", 1200, 600], ["SNOOPY茶屋 馬克杯", "堺町通 snoopy 史努比 馬克杯", 1800, 900], ["MIFFY 米飛兔玩偶", "堺町通 miffy 米飛兔 玩偶", 2200, 1100], ["MIFFY 帆布袋", "堺町通 miffy 米飛兔 帆布袋", 1800, 900], ["かま栄 魚板", "堺町通 かま栄 魚板 蒲鉾", 400, 0], ["六花亭 奶油蛋糕", "堺町通 六花亭 蛋糕", 900, 500], ["LeTAO 乳酪丹麥酥", "堺町通 letao 丹麥酥", 350, 0], ["小樽啤酒 330ml", "堺町通 小樽啤酒 啤酒", 600, 0], ["小樽葡萄酒 720ml", "堺町通 小樽 葡萄酒 紅酒", 2200, 1100], ["蒸氣鐘 磁鐵", "堺町通 蒸氣鐘 磁鐵 紀念品", 600, 300], ["小樽運河 明信片組", "堺町通 小樽運河 明信片", 500, 250], ["硝子項鍊", "堺町通 玻璃 項鍊 硝子", 2500, 1200], ["琉璃耳環", "堺町通 琉璃 耳環 硝子", 2000, 1000], ["海鮮丼", "三角市場 海鮮丼 丼飯", 2500, 0], ["鮭魚親子丼", "三角市場 鮭魚親子丼 鮭魚卵丼", 2800, 0], ["海膽丼", "三角市場 海膽丼 ウニ丼", 4500, 0], ["甜蝦刺身", "三角市場 甜蝦 刺身 生魚片", 1500, 800], ["牡丹蝦刺身", "三角市場 牡丹蝦 刺身", 2500, 1300], ["生蠔一顆", "三角市場 生蠔 牡蠣", 500, 250], ["烤扇貝一顆", "三角市場 烤扇貝 扇貝", 800, 0], ["鮑魚刺身", "三角市場 鮑魚 刺身", 2000, 1100], ["北寄貝刺身", "三角市場 北寄貝 刺身", 1200, 650], ["鮪魚刺身", "三角市場 鮪魚 刺身 生魚片", 2000, 1100], ["螃蟹味噌湯", "三角市場 螃蟹 味噌湯", 800, 0], ["烤帝王蟹腳一份", "三角市場 烤帝王蟹 蟹腳", 3500, 0], ["鮭魚生魚片", "三角市場 鮭魚 刺身 生魚片", 1200, 650], ["干貝刺身", "三角市場 干貝 刺身 扇貝", 1500, 800], ["魷魚刺身", "三角市場 魷魚 刺身", 1000, 550], ["北海道哈密瓜切片", "三角市場 哈密瓜 切片 メロン", 800, 0], ["UTme 帆布托特包", "東急 utme uniqlo 帆布袋 托特包", 1990, 790], ["UTme 兒童T恤", "東急 utme uniqlo 兒童 t恤", 1490, 590], ["UNIQLO 札幌限定T恤", "東急 uniqlo 札幌限定 t恤", 1990, 790], ["UNIQLO 保暖褲", "東急 uniqlo 保暖褲 heattech", 1990, 990], ["UNIQLO 羽絨背心", "東急 uniqlo 羽絨背心", 3990, 1990], ["UNIQLO 刷毛外套", "東急 uniqlo 刷毛 外套 fleece", 2990, 1490], ["UNIQLO 羊毛毛衣", "東急 uniqlo 羊毛 毛衣", 3990, 1990], ["UNIQLO 圍巾", "東急 uniqlo 圍巾", 1990, 990], ["UNIQLO 手套", "東急 uniqlo 手套", 1290, 590], ["UNIQLO 毛帽", "東急 uniqlo 毛帽", 1290, 590], ["UNIQLO 襪子三雙", "東急 uniqlo 襪子", 990, 390], ["UNIQLO 內褲", "東急 uniqlo 內褲", 790, 290], ["皮卡丘玩偶", "大丸 寶可夢中心 皮卡丘 玩偶 pokemon", 2200, 1100], ["伊布玩偶", "大丸 寶可夢 伊布 玩偶 pokemon", 2200, 1100], ["卡比獸玩偶", "大丸 寶可夢 卡比獸 玩偶", 3000, 1500], ["耿鬼玩偶", "大丸 寶可夢 耿鬼 玩偶", 2200, 1100], ["寶可夢卡包", "大丸 寶可夢 卡包 卡牌 pokemon", 200, 100], ["寶可夢吊飾", "大丸 寶可夢 吊飾 pokemon", 900, 450], ["寶可夢貼紙組", "大丸 寶可夢 貼紙 pokemon", 500, 250], ["寶可夢餅乾禮盒", "大丸 寶可夢 餅乾 pokemon", 1200, 650], ["寶可夢文具組", "大丸 寶可夢 文具 pokemon", 1000, 500], ["寶可夢馬克杯", "大丸 寶可夢 馬克杯 pokemon", 1600, 800], ["寶可夢T恤", "大丸 寶可夢 t恤 pokemon", 3500, 1600], ["寶可夢扭蛋", "大丸 寶可夢 扭蛋 pokemon", 500, 250], ["阿羅拉六尾玩偶", "大丸 寶可夢 六尾 北海道 玩偶", 2200, 1100], ["熱紅酒一杯", "聖誕市集 熱紅酒 紅酒 gluhwein", 800, 0], ["德國香腸一份", "聖誕市集 德國香腸 香腸", 900, 0], ["聖誕市集馬克杯", "聖誕市集 馬克杯 杯子", 1200, 600], ["聖誕吊飾", "聖誕市集 吊飾 聖誕飾品", 1000, 500], ["雪花球", "聖誕市集 雪花球 水晶球", 2500, 1200], ["薑餅", "聖誕市集 薑餅 餅乾", 600, 300], ["烤杏仁堅果", "聖誕市集 堅果 杏仁", 800, 400], ["北海道蜂蜜", "聖誕市集 蜂蜜", 1500, 800], ["果醬一瓶", "聖誕市集 果醬", 800, 420], ["香氛蠟燭", "聖誕市集 蠟燭 香氛", 1800, 900], ["聖誕花圈", "聖誕市集 花圈 聖誕", 3000, 1500], ["熱巧克力一杯", "聖誕市集 熱巧克力 可可", 700, 0], ["紅熊貓玩偶", "旭山動物園 紅熊貓 小熊貓 玩偶", 1800, 900], ["海豹玩偶", "旭山動物園 海豹 玩偶", 1600, 800], ["狼玩偶", "旭山動物園 狼 玩偶", 1800, 900], ["長頸鹿玩偶", "旭山動物園 長頸鹿 玩偶", 1800, 900], ["河馬玩偶", "旭山動物園 河馬 玩偶", 1800, 900], ["動物造型餅乾", "旭山動物園 餅乾 動物餅乾", 800, 420], ["旭山動物園明信片", "旭山動物園 明信片", 200, 100], ["旭山動物園徽章", "旭山動物園 徽章 別針", 600, 300], ["旭山動物園扭蛋", "旭山動物園 扭蛋", 400, 200], ["鹿肉肉餅", "旭山動物園 鹿肉 肉餅 メンチカツ", 500, 0], ["旭川醬油拉麵", "旭山動物園 拉麵 醬油拉麵", 1000, 0], ["北海道霜淇淋", "旭山動物園 霜淇淋 冰淇淋", 450, 0], ["企鵝吊飾", "旭山動物園 企鵝 吊飾", 800, 400], ["北極熊吊飾", "旭山動物園 北極熊 吊飾", 800, 400], ["白色戀人 24枚", "白色戀人公園 白い恋人 ishiya", 1944, 850], ["白色戀人 客製鐵盒", "白色戀人公園 客製 鐵盒 照片鐵盒", 2000, 0], ["ISHIYA 巧克力飲品", "白色戀人公園 ishiya 巧克力飲品", 600, 0], ["白色戀人 霜淇淋", "白色戀人公園 霜淇淋 冰淇淋", 500, 0], ["白色戀人 磁鐵", "白色戀人公園 磁鐵 紀念品", 600, 300], ["白色戀人 鑰匙圈", "白色戀人公園 鑰匙圈", 800, 400], ["ISHIYA 夾心餅乾", "白色戀人公園 ishiya 夾心餅乾", 1000, 550], ["白色戀人 馬克杯", "白色戀人公園 馬克杯", 1500, 750], ["撒隆巴斯貼布", "狸小路 藥妝 撒隆巴斯 貼布", 800, 380], ["痠痛貼布", "狸小路 藥妝 痠痛貼布 貼布", 700, 350], ["太田胃散", "狸小路 藥妝 太田胃散 胃藥", 1200, 600], ["若元錠", "狸小路 藥妝 若元錠", 1500, 750], ["小林製藥退熱貼", "狸小路 藥妝 退熱貼 小林製藥", 600, 300], ["日本牙膏", "狸小路 藥妝 牙膏", 400, 200], ["染髮劑", "狸小路 藥妝 染髮劑 染髮", 900, 450], ["隱形眼鏡藥水", "狸小路 藥妝 隱形眼鏡 藥水", 800, 400], ["暖暖包10入", "狸小路 藥妝 暖暖包", 500, 250], ["止汗劑", "狸小路 藥妝 止汗劑", 800, 400], ["護髮油", "狸小路 藥妝 護髮油 髮油", 1200, 600], ["泡澡粉", "狸小路 藥妝 泡澡粉 入浴劑", 600, 300], ["抹茶粉", "狸小路 抹茶 抹茶粉", 1000, 550], ["日本感冒藥", "狸小路 藥妝 感冒藥", 1200, 600], ["維他命C錠", "狸小路 藥妝 維他命 維生素", 1000, 500], ["葉黃素", "狸小路 藥妝 葉黃素", 2000, 1000], ["膠原蛋白粉", "狸小路 藥妝 膠原蛋白", 2500, 1300], ["唐吉訶德零食包", "狸小路 唐吉訶德 零食", 1000, 500], ["日本泡麵一碗", "狸小路 泡麵 日清", 250, 120], ["蒸氣眼罩", "狸小路 藥妝 蒸氣眼罩 眼罩", 800, 400], ["Kinotoya 起司塔", "新千歲機場 kinotoya 起司塔 蛋塔", 300, 0], ["Kinotoya 起司塔6入", "新千歲機場 kinotoya 起司塔", 1800, 900], ["Calbee 現炸薯條", "新千歲機場 calbee 現炸薯條 薯條", 500, 0], ["一幻拉麵一碗", "新千歲機場 一幻 拉麵", 1100, 0], ["雪印霜淇淋", "新千歲機場 雪印 霜淇淋 冰淇淋", 450, 0], ["哈密瓜霜淇淋", "新千歲機場 哈密瓜 霜淇淋", 600, 0], ["美瑛玉米麵包", "新千歲機場 美瑛 玉米麵包 麵包", 350, 0], ["美瑛豆麵包", "新千歲機場 美瑛 豆麵包 麵包", 350, 0], ["哆啦A夢玩偶", "新千歲機場 哆啦a夢 玩偶", 2000, 1000], ["Hello Kitty 北海道吊飾", "新千歲機場 hello kitty 吊飾", 900, 450], ["北海道限定啤酒杯", "新千歲機場 啤酒杯 杯子", 1500, 750], ["機場限定白色戀人鐵盒", "新千歲機場 白色戀人 鐵盒", 2000, 950], ["ROYCE 巧克力工廠餅乾", "新千歲機場 royce 巧克力 餅乾", 1000, 550], ["北海道牛奶布丁6入", "新千歲機場 牛奶布丁 布丁", 1800, 900], ["夕張哈密瓜果凍6入", "新千歲機場 夕張 哈密瓜 果凍", 1500, 800], ["北海道海鮮零食包", "新千歲機場 海鮮零食 零食", 1200, 650]];
+var FX_DB=[["白色戀人 12枚", "白色戀人 白い恋人 ishiya 白い恋人 12枚入", 972, 450, "白い恋人 12枚入"], ["白色戀人 18枚", "白色戀人 白い恋人 白い恋人 18枚入", 1458, 650, "白い恋人 18枚入"], ["白色戀人 36枚", "白色戀人 白い恋人 白い恋人 36枚入", 2916, 1200, "白い恋人 36枚入"], ["ROYCE 生巧克力", "royce 生巧克力 巧克力 ロイズ 生チョコレート", 864, 550, "ロイズ 生チョコレート"], ["ROYCE 洋芋片巧克力", "royce 洋芋片 巧克力 ロイズ ポテトチップチョコレート", 864, 520, "ロイズ ポテトチップチョコレート"], ["ROYCE 巧克力棒", "royce 巧克力 ロイズ チョコレートスティック", 648, 400, "ロイズ チョコレートスティック"], ["六花亭 草莓巧克力", "六花亭 草莓 巧克力 六花亭 ストロベリーチョコレート", 700, 420, "六花亭 ストロベリーチョコレート"], ["六花亭 奶油夾心餅乾 5入", "六花亭 夾心餅乾 六花亭 マルセイバターサンド 5個入", 650, 400, "六花亭 マルセイバターサンド 5個入"], ["六花亭 酒糖", "六花亭 酒糖 六花亭 六花のつゆ", 600, 350, "六花亭 六花のつゆ"], ["北菓樓 年輪蛋糕", "北菓樓 年輪蛋糕 北菓楼 バウムクーヘン", 1200, 700, "北菓楼 バウムクーヘン"], ["北菓樓 夢不思議泡芙", "北菓樓 泡芙 北菓楼 夢不思議 シュークリーム", 250, 0, "北菓楼 夢不思議 シュークリーム"], ["LeTAO 雙層乳酪蛋糕", "letao 乳酪蛋糕 起司蛋糕 ルタオ ドゥーブルフロマージュ", 2160, 1100, "ルタオ ドゥーブルフロマージュ"], ["LeTAO 起司餅乾", "letao 起司餅乾 ルタオ 小樽色内通りフロマージュ", 1080, 600, "ルタオ 小樽色内通りフロマージュ"], ["札幌農學校 牛奶餅乾 12枚", "札幌農學校 牛奶餅乾 札幌農学校 ミルククッキー 12枚入", 972, 500, "札幌農学校 ミルククッキー 12枚入"], ["札幌農學校 紅豆奶油夾心", "札幌農學校 紅豆 夾心 札幌農学校 あんバターサンド", 300, 0, "札幌農学校 あんバターサンド"], ["薯條三兄弟", "薯條三兄弟 jagapokkuru じゃがポックル", 972, 550, "じゃがポックル"], ["Calbee 北海道薯條", "calbee 薯條 カルビー 北海道ポテト", 600, 350, "カルビー 北海道ポテト"], ["北海道玉米巧克力", "玉米巧克力 北海道とうきびチョコ", 600, 350, "北海道とうきびチョコ"], ["夕張哈密瓜果凍", "夕張 哈密瓜 果凍 夕張メロンゼリー", 800, 450, "夕張メロンゼリー"], ["夕張哈密瓜布丁", "夕張 哈密瓜 布丁 夕張メロンプリン", 600, 350, "夕張メロンプリン"], ["夕張哈密瓜一顆", "哈密瓜 夕張 メロン 夕張メロン 1玉", 2980, 1500, "夕張メロン 1玉"], ["草莓一盒", "草莓 いちご いちご 1パック", 698, 350, "いちご 1パック"], ["櫻桃一盒", "櫻桃 櫻桃一盒 さくらんぼ さくらんぼ 1パック", 1980, 900, "さくらんぼ 1パック"], ["葡萄一串", "葡萄 ぶどう ぶどう 1房", 1500, 700, "ぶどう 1房"], ["水蜜桃一顆", "水蜜桃 桃 桃 1個", 800, 350, "桃 1個"], ["蘋果一顆", "蘋果 りんご りんご 1個", 300, 120, "りんご 1個"], ["北海道牛奶 1L", "牛奶 牛乳 北海道牛乳 1L", 280, 120, "北海道牛乳 1L"], ["函館牛奶布丁", "牛奶布丁 布丁 函館牛乳プリン", 350, 0, "函館牛乳プリン"], ["十勝優格", "優格 ヨーグルト 十勝ヨーグルト", 200, 90, "十勝ヨーグルト"], ["北海道起司蛋糕", "起司蛋糕 乳酪蛋糕 北海道チーズケーキ", 1800, 900, "北海道チーズケーキ"], ["一幻拉麵禮盒", "一幻 拉麵 えびそば一幻 ラーメンギフト", 1200, 650, "えびそば一幻 ラーメンギフト"], ["札幌味噌拉麵禮盒", "味噌拉麵 拉麵 札幌味噌ラーメン ギフト", 1000, 550, "札幌味噌ラーメン ギフト"], ["湯咖哩調理包", "湯咖哩 咖哩 スープカレー レトルト", 600, 320, "スープカレー レトルト"], ["成吉思汗醬汁", "成吉思汗 醬汁 ジンギスカンのたれ", 500, 280, "ジンギスカンのたれ"], ["北海道昆布", "昆布 北海道昆布", 1000, 550, "北海道昆布"], ["乾干貝", "干貝 乾貝 乾燥ホタテ貝柱", 2500, 1400, "乾燥ホタテ貝柱"], ["鮭魚鬆", "鮭魚鬆 鮭魚 鮭フレーク", 800, 450, "鮭フレーク"], ["鮭魚卵醬油漬", "鮭魚卵 いくらの醤油漬け", 3000, 1600, "いくらの醤油漬け"], ["海膽一盒", "海膽 ウニ ウニ 1パック", 5000, 2600, "ウニ 1パック"], ["帝王蟹腳", "帝王蟹 蟹 タラバガニの脚", 8000, 4200, "タラバガニの脚"], ["毛蟹", "毛蟹 蟹 毛ガニ", 6000, 3200, "毛ガニ"], ["扇貝一盒", "扇貝 干貝 ホタテ 1パック", 2000, 1100, "ホタテ 1パック"], ["北海道米 5kg", "米 北海道米 北海道米 5kg", 3500, 900, "北海道米 5kg"], ["十勝紅豆", "紅豆 十勝小豆", 800, 400, "十勝小豆"], ["北海道玉米罐頭", "玉米 罐頭 北海道とうもろこし缶", 300, 150, "北海道とうもろこし缶"], ["Sapporo Classic 350ml", "sapporo classic 啤酒 サッポロクラシック 350ml", 250, 90, "サッポロクラシック 350ml"], ["札幌啤酒 500ml", "札幌啤酒 啤酒 サッポロビール 500ml", 300, 110, "サッポロビール 500ml"], ["余市威士忌", "余市 威士忌 余市ウイスキー", 3500, 1800, "余市ウイスキー"], ["竹鶴威士忌", "竹鶴 威士忌 竹鶴ウイスキー", 4500, 2400, "竹鶴ウイスキー"], ["北海道葡萄酒", "葡萄酒 紅酒 北海道ワイン", 2000, 1100, "北海道ワイン"], ["哈密瓜酒", "哈密瓜酒 メロン酒", 1500, 800, "メロン酒"], ["梅酒 720ml", "梅酒 梅酒 720ml", 1500, 750, "梅酒 720ml"], ["清酒 720ml", "清酒 日本酒 日本酒 720ml", 2000, 1100, "日本酒 720ml"], ["LuLuLun 北海道面膜", "lululun 面膜 ルルルン 北海道フェイスマスク", 1500, 750, "ルルルン 北海道フェイスマスク"], ["雪肌精化妝水", "雪肌精 化妝水 雪肌精 化粧水", 3500, 1800, "雪肌精 化粧水"], ["肌研化妝水", "肌研 化妝水 肌ラボ 化粧水", 900, 450, "肌ラボ 化粧水"], ["專科洗面乳", "專科 洗面乳 専科 洗顔料", 500, 250, "専科 洗顔料"], ["Canmake 腮紅", "canmake 腮紅 キャンメイク チーク", 800, 380, "キャンメイク チーク"], ["KATE 眉筆", "kate 眉筆 ケイト アイブロウペンシル", 600, 300, "ケイト アイブロウペンシル"], ["KissMe 睫毛膏", "kissme 睫毛膏 ヒロインメイク マスカラ", 1200, 550, "ヒロインメイク マスカラ"], ["DHC 護唇膏", "dhc 護唇膏 DHC リップクリーム", 700, 320, "DHC リップクリーム"], ["休足時間", "休足時間", 600, 300, "休足時間"], ["龍角散", "龍角散", 800, 420, "龍角散"], ["EVE 止痛藥", "eve 止痛藥 イブ 頭痛薬", 600, 300, "イブ 頭痛薬"], ["合利他命", "合利他命 アリナミン", 3200, 1600, "アリナミン"], ["眼藥水", "眼藥水 目薬", 800, 380, "目薬"], ["Anessa 防曬乳", "anessa 防曬 防曬乳 アネッサ 日焼け止め", 2500, 1200, "アネッサ 日焼け止め"], ["雪肌粹洗面乳", "雪肌粹 洗面乳 雪肌粋 洗顔料", 500, 260, "雪肌粋 洗顔料"], ["馬油", "馬油", 1000, 520, "馬油"], ["薰衣草精油", "薰衣草 精油 ラベンダー精油", 1500, 750, "ラベンダー精油"], ["薰衣草香皂", "薰衣草 香皂 肥皂 ラベンダー石けん", 600, 300, "ラベンダー石けん"], ["北海道護手霜", "護手霜 北海道ハンドクリーム", 800, 400, "北海道ハンドクリーム"], ["UNIQLO 發熱衣", "uniqlo 發熱衣 heattech ユニクロ ヒートテック", 1290, 590, "ユニクロ ヒートテック"], ["UNIQLO 輕羽絨外套", "uniqlo 羽絨 外套 ユニクロ ウルトラライトダウンジャケット", 4990, 2490, "ユニクロ ウルトラライトダウンジャケット"], ["GU 外套", "gu 外套 GU ジャケット", 2990, 1490, "GU ジャケット"], ["雪靴", "雪靴 靴子 スノーブーツ", 8000, 3500, "スノーブーツ"], ["保暖手套", "手套 防寒手袋", 2000, 900, "防寒手袋"], ["圍巾", "圍巾 マフラー", 2500, 1100, "マフラー"], ["毛帽", "毛帽 帽子 ニット帽", 2000, 900, "ニット帽"], ["羊毛襪", "羊毛襪 襪子 ウールソックス", 1000, 450, "ウールソックス"], ["帆布袋", "帆布袋 キャンバストートバッグ", 1500, 700, "キャンバストートバッグ"], ["UTme T恤", "utme t恤 uniqlo UTme Tシャツ", 1990, 790, "UTme Tシャツ"], ["北一硝子玻璃杯", "北一硝子 玻璃杯 北一硝子 グラス", 2000, 1000, "北一硝子 グラス"], ["小樽音樂盒", "音樂盒 小樽 小樽オルゴール", 3000, 1500, "小樽オルゴール"], ["熊木雕", "熊 木雕 木彫りの熊", 2000, 1000, "木彫りの熊"], ["狐狸玩偶", "狐狸 玩偶 キツネ ぬいぐるみ", 1800, 900, "キツネ ぬいぐるみ"], ["雪人玩偶", "雪人 玩偶 雪だるま ぬいぐるみ", 1500, 750, "雪だるま ぬいぐるみ"], ["北海道限定 KitKat", "kitkat 巧克力 北海道限定 キットカット", 800, 420, "北海道限定 キットカット"], ["Pocky 夕張哈密瓜", "pocky 哈密瓜 ポッキー 夕張メロン", 600, 320, "ポッキー 夕張メロン"], ["Pretz 北海道玉米", "pretz 玉米 プリッツ 北海道とうもろこし", 600, 320, "プリッツ 北海道とうもろこし"], ["北海道牛奶糖", "牛奶糖 北海道ミルクキャンディ", 500, 260, "北海道ミルクキャンディ"], ["星巴克北海道杯", "星巴克 杯子 馬克杯 スターバックス 北海道マグカップ", 2500, 1100, "スターバックス 北海道マグカップ"], ["北海道限定帆布包", "帆布包 北海道限定 キャンバスバッグ", 2000, 900, "北海道限定 キャンバスバッグ"], ["旭山動物園玩偶", "旭山動物園 玩偶 旭山動物園 ぬいぐるみ", 1800, 900, "旭山動物園 ぬいぐるみ"], ["企鵝玩偶", "企鵝 玩偶 ペンギン ぬいぐるみ", 1600, 800, "ペンギン ぬいぐるみ"], ["北極熊玩偶", "北極熊 玩偶 ホッキョクグマ ぬいぐるみ", 1800, 900, "ホッキョクグマ ぬいぐるみ"], ["薰衣草乾燥花", "薰衣草 乾燥花 ラベンダー ドライフラワー", 1000, 500, "ラベンダー ドライフラワー"], ["富良野薰衣草枕", "薰衣草 枕頭 富良野 ラベンダー枕", 2000, 1000, "富良野 ラベンダー枕"], ["北海道起司", "起司 乳酪 北海道チーズ", 1200, 650, "北海道チーズ"], ["十勝起司蛋糕", "十勝 起司蛋糕 十勝チーズケーキ", 1800, 900, "十勝チーズケーキ"], ["北一硝子 風鈴", "堺町通 北一硝子 風鈴 玻璃", 1800, 900, "北一硝子 風鈴"], ["北一硝子 酒杯", "堺町通 北一硝子 酒杯 玻璃杯 北一硝子 ぐい呑み", 2500, 1200, "北一硝子 ぐい呑み"], ["北一硝子 花瓶", "堺町通 北一硝子 花瓶", 3000, 1500, "北一硝子 花瓶"], ["小樽音樂盒 小型", "堺町通 音樂盒堂 音樂盒 オルゴール 小樽オルゴール 小型", 2500, 1200, "小樽オルゴール 小型"], ["小樽音樂盒 大型", "堺町通 音樂盒堂 音樂盒 小樽オルゴール 大型", 6000, 3000, "小樽オルゴール 大型"], ["SNOOPY茶屋 吊飾", "堺町通 snoopy 史努比 吊飾 スヌーピー茶屋 ストラップ", 1200, 600, "スヌーピー茶屋 ストラップ"], ["SNOOPY茶屋 馬克杯", "堺町通 snoopy 史努比 馬克杯 スヌーピー茶屋 マグカップ", 1800, 900, "スヌーピー茶屋 マグカップ"], ["MIFFY 米飛兔玩偶", "堺町通 miffy 米飛兔 玩偶 ミッフィー ぬいぐるみ", 2200, 1100, "ミッフィー ぬいぐるみ"], ["MIFFY 帆布袋", "堺町通 miffy 米飛兔 帆布袋 ミッフィー キャンバストート", 1800, 900, "ミッフィー キャンバストート"], ["かま栄 魚板", "堺町通 かま栄 魚板 蒲鉾 かま栄 かまぼこ", 400, 0, "かま栄 かまぼこ"], ["六花亭 奶油蛋糕", "堺町通 六花亭 蛋糕 六花亭 バターケーキ", 900, 500, "六花亭 バターケーキ"], ["LeTAO 乳酪丹麥酥", "堺町通 letao 丹麥酥 ルタオ チーズデニッシュ", 350, 0, "ルタオ チーズデニッシュ"], ["小樽啤酒 330ml", "堺町通 小樽啤酒 啤酒 小樽ビール 330ml", 600, 0, "小樽ビール 330ml"], ["小樽葡萄酒 720ml", "堺町通 小樽 葡萄酒 紅酒 小樽ワイン 720ml", 2200, 1100, "小樽ワイン 720ml"], ["蒸氣鐘 磁鐵", "堺町通 蒸氣鐘 磁鐵 紀念品 蒸気時計 マグネット", 600, 300, "蒸気時計 マグネット"], ["小樽運河 明信片組", "堺町通 小樽運河 明信片 小樽運河 絵はがきセット", 500, 250, "小樽運河 絵はがきセット"], ["硝子項鍊", "堺町通 玻璃 項鍊 硝子 ガラスネックレス", 2500, 1200, "ガラスネックレス"], ["琉璃耳環", "堺町通 琉璃 耳環 硝子 とんぼ玉イヤリング", 2000, 1000, "とんぼ玉イヤリング"], ["海鮮丼", "三角市場 海鮮丼 丼飯", 2500, 0, "海鮮丼"], ["鮭魚親子丼", "三角市場 鮭魚親子丼 鮭魚卵丼 鮭親子丼", 2800, 0, "鮭親子丼"], ["海膽丼", "三角市場 海膽丼 ウニ丼", 4500, 0, "ウニ丼"], ["甜蝦刺身", "三角市場 甜蝦 刺身 生魚片 甘エビ刺身", 1500, 800, "甘エビ刺身"], ["牡丹蝦刺身", "三角市場 牡丹蝦 刺身 牡丹エビ刺身", 2500, 1300, "牡丹エビ刺身"], ["生蠔一顆", "三角市場 生蠔 牡蠣 牡蠣 1個", 500, 250, "牡蠣 1個"], ["烤扇貝一顆", "三角市場 烤扇貝 扇貝 焼きホタテ 1個", 800, 0, "焼きホタテ 1個"], ["鮑魚刺身", "三角市場 鮑魚 刺身 アワビ刺身", 2000, 1100, "アワビ刺身"], ["北寄貝刺身", "三角市場 北寄貝 刺身 ホッキ貝刺身", 1200, 650, "ホッキ貝刺身"], ["鮪魚刺身", "三角市場 鮪魚 刺身 生魚片 マグロ刺身", 2000, 1100, "マグロ刺身"], ["螃蟹味噌湯", "三角市場 螃蟹 味噌湯 カニ味噌汁", 800, 0, "カニ味噌汁"], ["烤帝王蟹腳一份", "三角市場 烤帝王蟹 蟹腳 焼きタラバガニ", 3500, 0, "焼きタラバガニ"], ["鮭魚生魚片", "三角市場 鮭魚 刺身 生魚片 サーモン刺身", 1200, 650, "サーモン刺身"], ["干貝刺身", "三角市場 干貝 刺身 扇貝 ホタテ刺身", 1500, 800, "ホタテ刺身"], ["魷魚刺身", "三角市場 魷魚 刺身 イカ刺身", 1000, 550, "イカ刺身"], ["北海道哈密瓜切片", "三角市場 哈密瓜 切片 メロン 北海道メロン カット", 800, 0, "北海道メロン カット"], ["UTme 帆布托特包", "東急 utme uniqlo 帆布袋 托特包 UTme キャンバストートバッグ", 1990, 790, "UTme キャンバストートバッグ"], ["UTme 兒童T恤", "東急 utme uniqlo 兒童 t恤 UTme キッズTシャツ", 1490, 590, "UTme キッズTシャツ"], ["UNIQLO 札幌限定T恤", "東急 uniqlo 札幌限定 t恤 ユニクロ 札幌限定Tシャツ", 1990, 790, "ユニクロ 札幌限定Tシャツ"], ["UNIQLO 保暖褲", "東急 uniqlo 保暖褲 heattech ユニクロ ヒートテックレギンス", 1990, 990, "ユニクロ ヒートテックレギンス"], ["UNIQLO 羽絨背心", "東急 uniqlo 羽絨背心 ユニクロ ウルトラライトダウンベスト", 3990, 1990, "ユニクロ ウルトラライトダウンベスト"], ["UNIQLO 刷毛外套", "東急 uniqlo 刷毛 外套 fleece ユニクロ フリースジャケット", 2990, 1490, "ユニクロ フリースジャケット"], ["UNIQLO 羊毛毛衣", "東急 uniqlo 羊毛 毛衣 ユニクロ ウールセーター", 3990, 1990, "ユニクロ ウールセーター"], ["UNIQLO 圍巾", "東急 uniqlo 圍巾 ユニクロ マフラー", 1990, 990, "ユニクロ マフラー"], ["UNIQLO 手套", "東急 uniqlo 手套 ユニクロ 手袋", 1290, 590, "ユニクロ 手袋"], ["UNIQLO 毛帽", "東急 uniqlo 毛帽 ユニクロ ニット帽", 1290, 590, "ユニクロ ニット帽"], ["UNIQLO 襪子三雙", "東急 uniqlo 襪子 ユニクロ ソックス3足組", 990, 390, "ユニクロ ソックス3足組"], ["UNIQLO 內褲", "東急 uniqlo 內褲 ユニクロ 下着", 790, 290, "ユニクロ 下着"], ["皮卡丘玩偶", "大丸 寶可夢中心 皮卡丘 玩偶 pokemon ピカチュウ ぬいぐるみ", 2200, 1100, "ピカチュウ ぬいぐるみ"], ["伊布玩偶", "大丸 寶可夢 伊布 玩偶 pokemon イーブイ ぬいぐるみ", 2200, 1100, "イーブイ ぬいぐるみ"], ["卡比獸玩偶", "大丸 寶可夢 卡比獸 玩偶 カビゴン ぬいぐるみ", 3000, 1500, "カビゴン ぬいぐるみ"], ["耿鬼玩偶", "大丸 寶可夢 耿鬼 玩偶 ゲンガー ぬいぐるみ", 2200, 1100, "ゲンガー ぬいぐるみ"], ["寶可夢卡包", "大丸 寶可夢 卡包 卡牌 pokemon ポケモンカード パック", 200, 100, "ポケモンカード パック"], ["寶可夢吊飾", "大丸 寶可夢 吊飾 pokemon ポケモン ストラップ", 900, 450, "ポケモン ストラップ"], ["寶可夢貼紙組", "大丸 寶可夢 貼紙 pokemon ポケモン シールセット", 500, 250, "ポケモン シールセット"], ["寶可夢餅乾禮盒", "大丸 寶可夢 餅乾 pokemon ポケモン クッキーギフト", 1200, 650, "ポケモン クッキーギフト"], ["寶可夢文具組", "大丸 寶可夢 文具 pokemon ポケモン 文具セット", 1000, 500, "ポケモン 文具セット"], ["寶可夢馬克杯", "大丸 寶可夢 馬克杯 pokemon ポケモン マグカップ", 1600, 800, "ポケモン マグカップ"], ["寶可夢T恤", "大丸 寶可夢 t恤 pokemon ポケモン Tシャツ", 3500, 1600, "ポケモン Tシャツ"], ["寶可夢扭蛋", "大丸 寶可夢 扭蛋 pokemon ポケモン ガチャ", 500, 250, "ポケモン ガチャ"], ["阿羅拉六尾玩偶", "大丸 寶可夢 六尾 北海道 玩偶 アローラロコン ぬいぐるみ", 2200, 1100, "アローラロコン ぬいぐるみ"], ["熱紅酒一杯", "聖誕市集 熱紅酒 紅酒 gluhwein ホットワイン", 800, 0, "ホットワイン"], ["德國香腸一份", "聖誕市集 德國香腸 香腸 ドイツソーセージ", 900, 0, "ドイツソーセージ"], ["聖誕市集馬克杯", "聖誕市集 馬克杯 杯子 クリスマスマーケット マグカップ", 1200, 600, "クリスマスマーケット マグカップ"], ["聖誕吊飾", "聖誕市集 吊飾 聖誕飾品 クリスマスオーナメント", 1000, 500, "クリスマスオーナメント"], ["雪花球", "聖誕市集 雪花球 水晶球 スノードーム", 2500, 1200, "スノードーム"], ["薑餅", "聖誕市集 薑餅 餅乾 ジンジャーブレッド", 600, 300, "ジンジャーブレッド"], ["烤杏仁堅果", "聖誕市集 堅果 杏仁 ローストアーモンド", 800, 400, "ローストアーモンド"], ["北海道蜂蜜", "聖誕市集 蜂蜜 北海道はちみつ", 1500, 800, "北海道はちみつ"], ["果醬一瓶", "聖誕市集 果醬 ジャム 1瓶", 800, 420, "ジャム 1瓶"], ["香氛蠟燭", "聖誕市集 蠟燭 香氛 アロマキャンドル", 1800, 900, "アロマキャンドル"], ["聖誕花圈", "聖誕市集 花圈 聖誕 クリスマスリース", 3000, 1500, "クリスマスリース"], ["熱巧克力一杯", "聖誕市集 熱巧克力 可可 ホットチョコレート", 700, 0, "ホットチョコレート"], ["紅熊貓玩偶", "旭山動物園 紅熊貓 小熊貓 玩偶 レッサーパンダ ぬいぐるみ", 1800, 900, "レッサーパンダ ぬいぐるみ"], ["海豹玩偶", "旭山動物園 海豹 玩偶 アザラシ ぬいぐるみ", 1600, 800, "アザラシ ぬいぐるみ"], ["狼玩偶", "旭山動物園 狼 玩偶 オオカミ ぬいぐるみ", 1800, 900, "オオカミ ぬいぐるみ"], ["長頸鹿玩偶", "旭山動物園 長頸鹿 玩偶 キリン ぬいぐるみ", 1800, 900, "キリン ぬいぐるみ"], ["河馬玩偶", "旭山動物園 河馬 玩偶 カバ ぬいぐるみ", 1800, 900, "カバ ぬいぐるみ"], ["動物造型餅乾", "旭山動物園 餅乾 動物餅乾 動物クッキー", 800, 420, "動物クッキー"], ["旭山動物園明信片", "旭山動物園 明信片 旭山動物園 絵はがき", 200, 100, "旭山動物園 絵はがき"], ["旭山動物園徽章", "旭山動物園 徽章 別針 旭山動物園 バッジ", 600, 300, "旭山動物園 バッジ"], ["旭山動物園扭蛋", "旭山動物園 扭蛋 旭山動物園 ガチャ", 400, 200, "旭山動物園 ガチャ"], ["鹿肉肉餅", "旭山動物園 鹿肉 肉餅 メンチカツ エゾシカメンチカツ", 500, 0, "エゾシカメンチカツ"], ["旭川醬油拉麵", "旭山動物園 拉麵 醬油拉麵 旭川醤油ラーメン", 1000, 0, "旭川醤油ラーメン"], ["北海道霜淇淋", "旭山動物園 霜淇淋 冰淇淋 北海道ソフトクリーム", 450, 0, "北海道ソフトクリーム"], ["企鵝吊飾", "旭山動物園 企鵝 吊飾 ペンギン ストラップ", 800, 400, "ペンギン ストラップ"], ["北極熊吊飾", "旭山動物園 北極熊 吊飾 ホッキョクグマ ストラップ", 800, 400, "ホッキョクグマ ストラップ"], ["白色戀人 24枚", "白色戀人公園 白い恋人 ishiya 白い恋人 24枚入", 1944, 850, "白い恋人 24枚入"], ["白色戀人 客製鐵盒", "白色戀人公園 客製 鐵盒 照片鐵盒 白い恋人 オリジナル缶", 2000, 0, "白い恋人 オリジナル缶"], ["ISHIYA 巧克力飲品", "白色戀人公園 ishiya 巧克力飲品 ISHIYA チョコレートドリンク", 600, 0, "ISHIYA チョコレートドリンク"], ["白色戀人 霜淇淋", "白色戀人公園 霜淇淋 冰淇淋 白い恋人 ソフトクリーム", 500, 0, "白い恋人 ソフトクリーム"], ["白色戀人 磁鐵", "白色戀人公園 磁鐵 紀念品 白い恋人 マグネット", 600, 300, "白い恋人 マグネット"], ["白色戀人 鑰匙圈", "白色戀人公園 鑰匙圈 白い恋人 キーホルダー", 800, 400, "白い恋人 キーホルダー"], ["ISHIYA 夾心餅乾", "白色戀人公園 ishiya 夾心餅乾 ISHIYA サンドクッキー", 1000, 550, "ISHIYA サンドクッキー"], ["白色戀人 馬克杯", "白色戀人公園 馬克杯 白い恋人 マグカップ", 1500, 750, "白い恋人 マグカップ"], ["撒隆巴斯貼布", "狸小路 藥妝 撒隆巴斯 貼布 サロンパス", 800, 380, "サロンパス"], ["痠痛貼布", "狸小路 藥妝 痠痛貼布 貼布 湿布", 700, 350, "湿布"], ["太田胃散", "狸小路 藥妝 太田胃散 胃藥", 1200, 600, "太田胃散"], ["若元錠", "狸小路 藥妝 若元錠 ワカモト", 1500, 750, "ワカモト"], ["小林製藥退熱貼", "狸小路 藥妝 退熱貼 小林製藥 小林製薬 熱さまシート", 600, 300, "小林製薬 熱さまシート"], ["日本牙膏", "狸小路 藥妝 牙膏 歯みがき粉", 400, 200, "歯みがき粉"], ["染髮劑", "狸小路 藥妝 染髮劑 染髮 ヘアカラー", 900, 450, "ヘアカラー"], ["隱形眼鏡藥水", "狸小路 藥妝 隱形眼鏡 藥水 コンタクトレンズ洗浄液", 800, 400, "コンタクトレンズ洗浄液"], ["暖暖包10入", "狸小路 藥妝 暖暖包 カイロ 10個入", 500, 250, "カイロ 10個入"], ["止汗劑", "狸小路 藥妝 止汗劑 制汗剤", 800, 400, "制汗剤"], ["護髮油", "狸小路 藥妝 護髮油 髮油 ヘアオイル", 1200, 600, "ヘアオイル"], ["泡澡粉", "狸小路 藥妝 泡澡粉 入浴劑 入浴剤", 600, 300, "入浴剤"], ["抹茶粉", "狸小路 抹茶 抹茶粉 抹茶パウダー", 1000, 550, "抹茶パウダー"], ["日本感冒藥", "狸小路 藥妝 感冒藥 総合感冒薬", 1200, 600, "総合感冒薬"], ["維他命C錠", "狸小路 藥妝 維他命 維生素 ビタミンC錠剤", 1000, 500, "ビタミンC錠剤"], ["葉黃素", "狸小路 藥妝 葉黃素 ルテイン", 2000, 1000, "ルテイン"], ["膠原蛋白粉", "狸小路 藥妝 膠原蛋白 コラーゲンパウダー", 2500, 1300, "コラーゲンパウダー"], ["唐吉訶德零食包", "狸小路 唐吉訶德 零食 ドン・キホーテ お菓子セット", 1000, 500, "ドン・キホーテ お菓子セット"], ["日本泡麵一碗", "狸小路 泡麵 日清 カップ麺", 250, 120, "カップ麺"], ["蒸氣眼罩", "狸小路 藥妝 蒸氣眼罩 眼罩 めぐりズム 蒸気でホットアイマスク", 800, 400, "めぐりズム 蒸気でホットアイマスク"], ["Kinotoya 起司塔", "新千歲機場 kinotoya 起司塔 蛋塔 きのとや チーズタルト", 300, 0, "きのとや チーズタルト"], ["Kinotoya 起司塔6入", "新千歲機場 kinotoya 起司塔 きのとや チーズタルト 6個入", 1800, 900, "きのとや チーズタルト 6個入"], ["Calbee 現炸薯條", "新千歲機場 calbee 現炸薯條 薯條 カルビー 揚げたてポテト", 500, 0, "カルビー 揚げたてポテト"], ["一幻拉麵一碗", "新千歲機場 一幻 拉麵 えびそば一幻 ラーメン", 1100, 0, "えびそば一幻 ラーメン"], ["雪印霜淇淋", "新千歲機場 雪印 霜淇淋 冰淇淋 雪印 ソフトクリーム", 450, 0, "雪印 ソフトクリーム"], ["哈密瓜霜淇淋", "新千歲機場 哈密瓜 霜淇淋 メロンソフトクリーム", 600, 0, "メロンソフトクリーム"], ["美瑛玉米麵包", "新千歲機場 美瑛 玉米麵包 麵包 美瑛コーンパン", 350, 0, "美瑛コーンパン"], ["美瑛豆麵包", "新千歲機場 美瑛 豆麵包 麵包 美瑛まめぱん", 350, 0, "美瑛まめぱん"], ["哆啦A夢玩偶", "新千歲機場 哆啦a夢 玩偶 ドラえもん ぬいぐるみ", 2000, 1000, "ドラえもん ぬいぐるみ"], ["Hello Kitty 北海道吊飾", "新千歲機場 hello kitty 吊飾 ハローキティ 北海道ストラップ", 900, 450, "ハローキティ 北海道ストラップ"], ["北海道限定啤酒杯", "新千歲機場 啤酒杯 杯子 北海道限定 ビールグラス", 1500, 750, "北海道限定 ビールグラス"], ["機場限定白色戀人鐵盒", "新千歲機場 白色戀人 鐵盒 空港限定 白い恋人缶", 2000, 950, "空港限定 白い恋人缶"], ["ROYCE 巧克力工廠餅乾", "新千歲機場 royce 巧克力 餅乾 ロイズ チョコレートクッキー", 1000, 550, "ロイズ チョコレートクッキー"], ["北海道牛奶布丁6入", "新千歲機場 牛奶布丁 布丁 北海道牛乳プリン 6個入", 1800, 900, "北海道牛乳プリン 6個入"], ["夕張哈密瓜果凍6入", "新千歲機場 夕張 哈密瓜 果凍 夕張メロンゼリー 6個入", 1500, 800, "夕張メロンゼリー 6個入"], ["北海道海鮮零食包", "新千歲機場 海鮮零食 零食 北海道海鮮おつまみセット", 1200, 650, "北海道海鮮おつまみセット"]];
 var suggestEl=document.getElementById('fxSuggest');
 function fxNorm(t){return String(t||'').toLowerCase().replace(/[\s　・·\-_/]/g,'');}
+var itemZhEl=document.getElementById('fxItemZh');
+function fxShowTranslation(it){
+  if(!itemZhEl)return;
+  itemZhEl.textContent=it?('日文：'+(it[4]||it[0])+'　·　中文：'+it[0]):'';
+}
 function fxMatch(q){
   var n=fxNorm(q); if(!n)return [];
   return FX_DB.map(function(it){
-    var name=fxNorm(it[0]),keys=fxNorm(it[1]),score=0;
-    if(name===n)score=100; else if(name.indexOf(n)===0)score=90; else if(name.indexOf(n)>=0)score=80; else if(keys.indexOf(n)>=0)score=60;
-    else if(n.length>=2&&name.indexOf(n.slice(0,2))>=0)score=30;
+    var name=fxNorm(it[0]),jp=fxNorm(it[4]||''),keys=fxNorm(it[1]),score=0;
+    if(name===n||jp===n)score=100;
+    else if(name.indexOf(n)===0||jp.indexOf(n)===0)score=92;
+    else if(name.indexOf(n)>=0||jp.indexOf(n)>=0)score=85;
+    else if(keys.indexOf(n)>=0)score=65;
+    else if(n.length>=2&&(name.indexOf(n.slice(0,2))>=0||jp.indexOf(n.slice(0,2))>=0))score=30;
+    /* 短品名（如草莓／いちご）優先對應基本品項，避免被衍生商品搶走 */
+    if(score>=65&&/一盒|1パック|一顆|1玉|一串|1房/.test(it[0]+' '+(it[4]||'')))score+=12;
     return {it:it,score:score};
   }).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,8);
 }
 function fxApply(it){
-  if(customName)customName.value=it[0];
+  if(customName)customName.value=it[4]||it[0];
+  fxShowTranslation(it);
   if(refJpy)refJpy.value=fmt(it[2],0);
   twPrice.value=it[3]>0?fmt(it[3],0):'';
   savePrefs();renderSearchLinks();update();
@@ -2176,14 +2192,21 @@ function renderSuggest(){
   var ms=fxMatch(q); suggestEl.innerHTML='';
   ms.forEach(function(x){
     var b=document.createElement('button');b.type='button';
-    b.textContent=x.it[0]+' · 好價 ¥'+fmt(x.it[2],0);
+    var jpSpan=document.createElement('span');jpSpan.className='fx-jp-name';
+    jpSpan.textContent=(x.it[4]||x.it[0])+' · 好價 ¥'+fmt(x.it[2],0);
+    var zhSpan=document.createElement('span');zhSpan.className='fx-zh-name';
+    zhSpan.textContent='中文：'+x.it[0];
+    b.appendChild(jpSpan);b.appendChild(zhSpan);
     b.addEventListener('click',function(){fxApply(x.it);suggestEl.innerHTML='';});
     suggestEl.appendChild(b);
   });
   if(ms.length&&ms[0].score>=80&&fxNorm(q).length>=2){
     var it=ms[0].it;
+    fxShowTranslation(it);
     if(refJpy)refJpy.value=fmt(it[2],0);
     twPrice.value=it[3]>0?fmt(it[3],0):'';
+  }else if(q){
+    fxShowTranslation(null);
   }
 }
 function renderSearchLinks(){
@@ -2197,7 +2220,7 @@ function renderSearchLinks(){
   a.href='https://www.google.com/search?q='+encodeURIComponent(q+' 価格 日本 台灣 價格');a.textContent='🔍 Google 搜尋';
   searchLinks.appendChild(a);
 }
-if(customName)customName.addEventListener('input',function(){if(!customName.value.trim()){if(refJpy)refJpy.value='';twPrice.value='';}renderSuggest();savePrefs();renderSearchLinks();update();});
+if(customName)customName.addEventListener('input',function(){if(!customName.value.trim()){if(refJpy)refJpy.value='';twPrice.value='';fxShowTranslation(null);}renderSuggest();savePrefs();renderSearchLinks();update();});
 if(refJpy){refJpy.addEventListener('input',function(){savePrefs();update();});refJpy.addEventListener('blur',function(){reformat(refJpy,0);savePrefs();});}
 function syncClear(){document.querySelectorAll('.fx-clear').forEach(function(b){var el=document.getElementById(b.dataset.clear);b.classList.toggle('show',!!(el&&el.value));});}
 document.querySelectorAll('.fx-clear').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var el=document.getElementById(b.dataset.clear);if(!el)return;var priceIds=['fxJpy','fxTwd','fxRefJpy','fxTwPrice'];if(priceIds.indexOf(b.dataset.clear)>=0){priceIds.forEach(function(id){var p=document.getElementById(id);if(p)p.value='';});savePrefs();update('jpy');}else{el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));}syncClear();el.focus();});});
@@ -2266,12 +2289,12 @@ function fetchRate(force){
       fetching=false;refreshBtn.disabled=false;setStatus();
     });
 }
-/* 相機 OCR 辨識價格：Tesseract.js 首次使用才載入（需網路下載引擎，之後由瀏覽器／SW 快取） */
+/* 相機 OCR 辨識品名＋價格：Tesseract.js 首次使用才載入（需網路下載引擎與日文語言包，之後由瀏覽器／SW 快取） */
 var ocrCameraBtn=document.getElementById('fxOcrCamera'),ocrPickBtn=document.getElementById('fxOcrPick'),
     ocrCameraInput=document.getElementById('fxOcrCameraInput'),ocrPickInput=document.getElementById('fxOcrPickInput'),
     ocrStatus=document.getElementById('fxOcrStatus'),ocrPreview=document.getElementById('fxOcrPreview'),
     ocrCands=document.getElementById('fxOcrCands');
-var ocrBusy=false,ocrWorkerPromise=null,ocrPreviewUrl='';
+var ocrBusy=false,ocrWorkerPromise=null,ocrPreviewUrl='',ocrWorkers={};
 
 function parsePriceCandidates(text){
   if(!text)return [];
@@ -2334,26 +2357,110 @@ function loadTesseract(){
   lib.catch(function(){ocrWorkerPromise=null;});
   return lib;
 }
-function getOcrWorker(){
-  return loadTesseract().then(function(T){
-    if(ocrWorkerPromise.worker)return ocrWorkerPromise.worker;
-    var lastPct=-1;
-    ocrWorkerPromise.worker=T.createWorker('eng',1,{
-      logger:function(msg){
-        if(msg&&msg.status==='recognizing text'&&isFinite(msg.progress)){
-          var pct=Math.round(msg.progress*100);
-          if(pct!==lastPct){lastPct=pct;setOcrStatus('辨識中… '+pct+'%');}
-        }
-      }
-    }).then(function(worker){
-      return worker.setParameters({
-        tessedit_char_whitelist:'0123456789,.',
-        tessedit_pageseg_mode:(T.PSM&&T.PSM.SPARSE_TEXT)||'11'
-      }).then(function(){return worker;});
-    });
-    ocrWorkerPromise.worker.catch(function(){if(ocrWorkerPromise)ocrWorkerPromise.worker=null;});
-    return ocrWorkerPromise.worker;
-  });
+function getOcrWorker(kind){
+kind=(kind==='name')?'name':'price';
+return loadTesseract().then(function(T){
+if(ocrWorkers[kind])return ocrWorkers[kind];
+var lastPct=-1;
+var langs=(kind==='name')?'jpn+eng':'eng';
+ocrWorkers[kind]=T.createWorker(langs,1,{
+logger:function(msg){
+if(msg&&msg.status==='recognizing text'&&isFinite(msg.progress)){
+var pct=Math.round(msg.progress*100);
+if(pct!==lastPct){lastPct=pct;setOcrStatus((kind==='name'?'辨識品名中… ':'辨識價格中… ')+pct+'%');}
+}
+}
+}).then(function(worker){
+var params=(kind==='name')
+?{tessedit_pageseg_mode:(T.PSM&&T.PSM.AUTO)||'3',preserve_interword_spaces:'1'}
+:{tessedit_char_whitelist:'0123456789,.',tessedit_pageseg_mode:(T.PSM&&T.PSM.SPARSE_TEXT)||'11'};
+return worker.setParameters(params).then(function(){return worker;});
+});
+ocrWorkers[kind].catch(function(){ocrWorkers[kind]=null;});
+return ocrWorkers[kind];
+});
+}
+function ocrNormText(t){
+return String(t||'').toLowerCase()
+.replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+.replace(/[\s　・·\-_/\\|()（）\[\]「」『』:：;；,，.。!！?？¥￥円%％+＋~〜]/g,'');
+}
+function ocrBigrams(t){
+var set={},i;
+for(i=0;i<t.length-1;i++)set[t.slice(i,i+2)]=1;
+return set;
+}
+function ocrDice(a,b){
+if(!a||!b||a.length<2||b.length<2)return 0;
+var A=ocrBigrams(a),B=ocrBigrams(b),hit=0,ka=Object.keys(A),kb=Object.keys(B),i;
+for(i=0;i<ka.length;i++)if(B[ka[i]])hit++;
+return (2*hit)/(ka.length+kb.length);
+}
+/* 用 OCR 全文比對價格庫的日文／中文品名與關鍵字，找最可能的品項 */
+function ocrMatchProduct(text){
+var full=ocrNormText(text);
+if(full.length<2)return null;
+var lines=String(text||'').split(/\n+/).map(ocrNormText).filter(function(x){return x.length>=2;});
+var best=null,bestScore=0;
+FX_DB.forEach(function(it){
+var jp=ocrNormText(it[4]||''),zh=ocrNormText(it[0]),score=0;
+[jp,zh].forEach(function(name){
+if(name.length>=2&&full.indexOf(name)>=0)score=Math.max(score,100+Math.min(name.length,20));
+else if(name.length>=4){
+/* 容忍 OCR 漏字：品名去掉規格數字後仍完整出現也算命中 */
+var core=name.replace(/[0-9]+(枚入|個入|枚|個|玉|房|パック|ml|kg|入)?/g,'');
+if(core.length>=3&&full.indexOf(core)>=0)score=Math.max(score,88+Math.min(core.length,16));
+}
+});
+if(score<88){
+String(it[1]||'').split(/\s+/).forEach(function(kw){
+var k=ocrNormText(kw);
+if(k.length>=3&&full.indexOf(k)>=0)score=Math.max(score,55+Math.min(k.length,12));
+});
+}
+if(score<88){
+lines.forEach(function(line){
+var d=Math.max(ocrDice(jp,line),ocrDice(zh,line));
+if(d>=0.55)score=Math.max(score,Math.round(d*80));
+});
+}
+if(score>bestScore){bestScore=score;best=it;}
+});
+return bestScore>=62?{it:best,score:bestScore}:null;
+}
+/* 庫外品項：挑最像品名的一行（有日文／中文、不是價格或說明字） */
+function ocrExtractNameLine(text){
+var lines=String(text||'').split(/\n+/).map(function(x){return x.replace(/\s+/g,' ').trim();})
+.filter(function(x){
+if(x.length<2||x.length>36)return false;
+if(!/[\u3040-\u30ff\u4e00-\u9fff]/.test(x))return false;
+if(/税込|税別|本体価格|値段|価格|割引|セール|円|¥|￥|%|％/.test(x)&&/[0-9０-９]/.test(x))return false;
+if(/^(税込|税別|本体|価格|値段|お買い得|おすすめ)$/.test(x))return false;
+return true;
+});
+if(!lines.length)return '';
+lines.sort(function(a,b){
+var sa=a.replace(/[^\u3040-\u30ff\u4e00-\u9fff]/g,'').length;
+var sb=b.replace(/[^\u3040-\u30ff\u4e00-\u9fff]/g,'').length;
+return sb-sa;
+});
+return lines[0].replace(/[0-9０-９,，.．¥￥円%％]+$/,'').trim().slice(0,30);
+}
+function applyOcrProduct(text){
+var hit=ocrMatchProduct(text);
+if(hit){
+fxApply(hit.it);
+if(suggestEl)suggestEl.innerHTML='';
+return hit.it;
+}
+var name=ocrExtractNameLine(text);
+if(name&&customName){
+customName.value=name;
+fxShowTranslation(null);
+renderSuggest();savePrefs();renderSearchLinks();update();
+return {outside:name};
+}
+return null;
 }
 function preprocessImage(file){
   return new Promise(function(resolve){
@@ -2412,37 +2519,51 @@ function renderOcrCandidates(cands){
   });
 }
 function runOcr(file){
-  if(!file||ocrBusy)return;
-  if(file.type&&file.type.indexOf('image/')!==0){
-    setOcrStatus('請選取圖片檔案');
-    return;
-  }
-  setOcrBusy(true);
-  renderOcrCandidates([]);
-  if(ocrPreview){
-    if(ocrPreviewUrl)URL.revokeObjectURL(ocrPreviewUrl);
-    ocrPreviewUrl=URL.createObjectURL(file);
-    ocrPreview.src=ocrPreviewUrl;
-    ocrPreview.classList.add('show');
-  }
-  setOcrStatus(window.Tesseract?'辨識中…':'首次使用需下載辨識引擎，請稍候…');
-  preprocessImage(file).then(function(image){
-    return getOcrWorker().then(function(worker){return worker.recognize(image);});
-  }).then(function(result){
-    var text=result&&result.data?result.data.text:'';
-    var cands=parsePriceCandidates(text);
-    if(!cands.length){
-      setOcrStatus('未辨識到價格，請靠近價籤、避免反光重拍，或手動輸入');
-      return;
-    }
-    renderOcrCandidates(cands);
-    applyOcrPrice(cands[0].value);
-    setOcrStatus('已辨識 ¥'+fmt(cands[0].value,0)+' 並填入，請確認金額');
-  }).catch(function(){
-    setOcrStatus(navigator.onLine
-      ?'辨識失敗，請重拍或手動輸入'
-      :'目前離線且辨識引擎尚未下載，請連網後再試或手動輸入');
-  }).then(function(){setOcrBusy(false);});
+if(!file||ocrBusy)return;
+if(file.type&&file.type.indexOf('image/')!==0){
+setOcrStatus('請選取圖片檔案');
+return;
+}
+setOcrBusy(true);
+renderOcrCandidates([]);
+if(ocrPreview){
+if(ocrPreviewUrl)URL.revokeObjectURL(ocrPreviewUrl);
+ocrPreviewUrl=URL.createObjectURL(file);
+ocrPreview.src=ocrPreviewUrl;
+ocrPreview.classList.add('show');
+}
+setOcrStatus(window.Tesseract?'辨識品名與價格中…':'首次使用需下載辨識引擎與日文語言包，請稍候…');
+preprocessImage(file).then(function(image){
+return getOcrWorker('price').then(function(worker){return worker.recognize(image);})
+.then(function(priceResult){
+setOcrStatus('辨識品名中…');
+return getOcrWorker('name').then(function(worker){return worker.recognize(image);})
+.then(function(nameResult){return {priceResult:priceResult,nameResult:nameResult};})
+.catch(function(){return {priceResult:priceResult,nameResult:null};});
+});
+}).then(function(r){
+var priceText=r.priceResult&&r.priceResult.data?r.priceResult.data.text:'';
+var nameText=r.nameResult&&r.nameResult.data?r.nameResult.data.text:'';
+var cands=parsePriceCandidates(priceText);
+/* 品名比對同時看日文辨識結果與價格辨識的殘留文字 */
+var product=applyOcrProduct(nameText+'\n'+priceText);
+var productText='';
+if(product&&product[0])productText=' · 品名：'+(product[4]||product[0])+'（'+product[0]+'）';
+else if(product&&product.outside)productText=' · 品名：'+product.outside+'（系統無資料，請選 Google 搜尋）';
+if(!cands.length){
+setOcrStatus(product
+?'已辨識品名'+productText.replace(/^ · /,'：')+'，但未辨識到價格，請靠近價籤重拍或手動輸入'
+:'未辨識到品名與價格，請靠近商品與價籤、避免反光重拍，或手動輸入');
+return;
+}
+renderOcrCandidates(cands);
+applyOcrPrice(cands[0].value);
+setOcrStatus('已辨識 ¥'+fmt(cands[0].value,0)+productText+'，請確認金額與品名');
+}).catch(function(){
+setOcrStatus(navigator.onLine
+?'辨識失敗，請重拍或手動輸入'
+:'目前離線且辨識引擎尚未下載，請連網後再試或手動輸入');
+}).then(function(){setOcrBusy(false);});
 }
 if(ocrCameraBtn&&ocrCameraInput){
   ocrCameraBtn.addEventListener('click',function(){ocrCameraInput.click();});
