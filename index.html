@@ -453,7 +453,12 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main .event-detail .detail-list>div{margin:0 0 7px!important}
     main .event-detail .detail-list>div:last-child{margin-bottom:0!important}
     main .event-detail:has(.egg-pet){padding-bottom:16px!important}
+    /* 行李額度橫幅：低調淡色，不搶眼 */
+    .baggage-banner{background:#f4efe4!important;color:#7a7263!important;border-bottom:1px solid rgba(200,164,93,.25)!important;font-weight:500!important}
+    .baggage-banner svg{color:#a89a7d!important}
     @media (prefers-color-scheme:dark){
+      .baggage-banner{background:#0a1c30!important;color:#93a5b1!important;border-bottom-color:rgba(200,164,93,.2)!important}
+      .baggage-banner svg{color:#7d8b96!important}
       main .event-detail{background:rgba(10,37,64,.45)!important;color:#d8e2e8!important}
       main .event-detail .detail-transport{background:#1e2a52!important;border-color:rgba(129,140,248,.45)!important}
       main .event-detail .detail-logistics{background:#3d2230!important;border-color:rgba(251,113,133,.4)!important}
@@ -1354,8 +1359,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             </header>
 
             {/* 頂部行李超重防呆橫幅 */}
-            <div className="bg-sky-100 text-sky-900 border-b border-sky-200 px-3 py-2 text-xs font-bold flex items-center justify-center gap-1.5 sticky top-0 z-40">
-              <AlertCircleIcon className="w-3.5 h-3.5 shrink-0 text-sky-700" />
+            <div className="baggage-banner px-3 py-2 text-xs flex items-center justify-center gap-1.5 sticky top-0 z-40">
+              <AlertCircleIcon className="w-3.5 h-3.5 shrink-0" />
               <span>行李額度：去程 35kg / 回程 65kg</span>
             </div>
 
