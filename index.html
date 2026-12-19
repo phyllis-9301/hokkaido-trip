@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>北海道冬日聖誕之旅 - 手機互動旅行手冊</title>
   
   <!-- iOS / Android Web App 支援 (加入主畫面體驗如同原生 App) -->
@@ -21,7 +21,7 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Noto Sans TC', sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -282,6 +282,85 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
 @keyframes eggPrint{to{opacity:.55}}
 @media (prefers-reduced-motion:reduce){.egg-sleep button,.egg-peek button,.egg-foot button,.egg-zzz{animation:none}}
 @media (prefers-reduced-motion:reduce){.mascot-btn,.mascot-btn.bounce{animation:none}.mascot-tip{transition:none}.mascot-spark{display:none}}
+
+    /* ===== v6：UI/UX 檢查修正（對齊/觸控/溢出/focus/reduced-motion） ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+    body{user-select:text}
+    /* 全黑體：清除歷代 serif fallback（含時間 font-mono、標題） */
+    h1,h2,h3,header h1,main h2,main [class~="font-mono"],[class~="text-xl"][class~="font-black"]{
+      font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif!important}
+    #root>div,#root>div>div{min-height:100dvh}
+    #root>div>div{width:100%;max-width:448px;margin-inline:auto}
+    /* 頁首：兩顆膠囊不擠爆窄螢幕、標題不孤字跨行、字距置中補償 */
+    header{padding-left:max(16px,env(safe-area-inset-left,0px))!important;
+      padding-right:max(16px,env(safe-area-inset-right,0px))!important}
+    header>div:nth-child(2){flex-wrap:nowrap;min-width:0}
+    header a[href="packing.html"]{min-height:44px;min-width:44px;justify-content:center;white-space:nowrap}
+    header span{letter-spacing:.08em!important;white-space:nowrap}
+    header h1{white-space:nowrap;text-indent:.08em}
+    header p{white-space:nowrap}
+    header+div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:12px}
+    @media (max-width:360px){
+      header{padding-left:12px!important;padding-right:12px!important}
+      header>div:nth-child(2){gap:6px!important}
+      header a[href="packing.html"]{padding-inline:10px!important;font-size:12px!important}
+      header span{font-size:10px!important;letter-spacing:.04em!important}
+    }
+    /* 主欄：安全區內距、底部留白避開導航＋小精靈 */
+    main{padding-left:max(16px,env(safe-area-inset-left,0px))!important;
+      padding-right:max(16px,env(safe-area-inset-right,0px))!important;
+      padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+    main>div:first-child{padding:16px!important}
+    main h2{text-wrap:balance;overflow-wrap:anywhere}
+    main h3>span{min-width:0;overflow-wrap:anywhere}
+    main h3>span[title]{min-height:24px;align-items:center}
+    main div[class~="flex-wrap"]{gap:8px}
+    main [class~="text-[11px]"]{max-width:100%;margin-top:0!important;text-align:center;overflow-wrap:anywhere}
+    main [class~="text-[11px]"]>span{min-width:0}
+    /* 打卡鈕：視覺圓圈不變，觸控區 24→44px，中心仍對齊時間軸 (left:11px, top:24px) */
+    main .pl-7>button[aria-label="標記完成"]{width:44px!important;height:44px!important;
+      min-width:44px;min-height:44px!important;top:2px!important;background:transparent!important}
+    /* 卡片展開區：≥44px 且內容滿寬對齊 */
+    main [class~="cursor-pointer"]{min-height:44px;display:flex;align-items:center}
+    main [class~="cursor-pointer"]>div{width:100%;min-width:0}
+    /* 詳細：統一 14px（彩蛋 zzz/msg 為疊加裝飾除外）、連結觸控區 ≥44px、長字串不溢出 */
+    main .event-detail{overflow-wrap:anywhere}
+    main .event-detail a{min-height:44px;align-items:center}
+    /* 頁尾：置中、單行不跨行、窄螢幕自動縮字級、底部避開小精靈 */
+    main .footer-tip{font-size:clamp(9.5px,3.1vw,11px)!important;line-height:1.7!important;
+      letter-spacing:-.01em;padding:12px 8px!important;max-width:100%;overflow:hidden;
+      margin-bottom:88px!important;color:#52606d!important}
+    /* 底部導航：fixed 不受祖先 transform/filter 破壞、五欄等寬對齊、取消 scale-105 位移 */
+    #root,#root>div,#root>div>div{transform:none!important;filter:none!important;will-change:auto!important}
+    nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important}
+    nav>div{width:100%;max-width:448px;margin-inline:auto;gap:4px;
+      padding-left:max(8px,env(safe-area-inset-left,0px))!important;
+      padding-right:max(8px,env(safe-area-inset-right,0px))!important}
+    nav button{flex:1 1 0;min-width:44px!important;min-height:52px;padding:8px 4px!important;transform:none!important;white-space:nowrap}
+    nav button:active{transform:scale(.97)!important}
+    nav button:not([class~="bg-blue-600"]) span:last-child{color:#5b6b7a!important}
+    /* focus：金色系、深底用淺金、淺底用深金確保可見 */
+    a:focus-visible,button:focus-visible,[role="button"]:focus-visible{
+      outline:3px solid #8a6d35;outline-offset:2px}
+    header a[href="packing.html"]:focus-visible{outline-color:#e8cf9a}
+    main [role="button"]:focus-visible{outline-offset:-3px} /* 卡片 overflow:hidden 內不被裁切 */
+    .egg-pet button:focus-visible{outline-offset:0}
+    main .pl-7>button[aria-label="標記完成"]:focus-visible{outline-offset:-3px}
+    /* 小精靈：72px 不變；寬螢幕對齊 448px 欄位右下；容器不擋字、僅按鈕可點；提示不溢出 */
+    .mascot-nav{right:max(16px,env(safe-area-inset-right,0px),calc((100vw - 448px)/2 + 16px));pointer-events:none}
+    .mascot-btn{pointer-events:auto}
+    .mascot-btn:focus-visible{outline:3px solid #8a6d35;outline-offset:2px}
+    .mascot-tip{max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.45}
+    /* 28px 彩蛋：視覺/欄位不變，隱形觸控區擴至 44px */
+    .egg-pet button{position:relative}
+    .egg-pet button::after{content:"";position:absolute;inset:-8px}
+    .egg-msg{max-width:calc(100vw - 64px);white-space:normal;text-align:center}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+      a:active,button:active,nav button:active{transform:none!important}
+      header .animate-snow-particle{display:none}
+    }
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -876,6 +955,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           <button 
             type="button"
             aria-label="標記完成"
+            aria-pressed={isDone}
             onClick={handleToggleDone}
             className="absolute left-[11px] top-3 z-10 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-slate-50 p-0 active:scale-95 transition-transform" style={{minHeight:0}}
           >
@@ -892,8 +972,12 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
               isDone ? 'border-emerald-200 bg-emerald-50/20' : 'border-slate-100 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)]'
             } overflow-hidden`}
           >
-            <div 
+            <div
+              role="button"
+              tabIndex={0}
+              aria-expanded={isExpanded}
               onClick={() => setIsExpanded(!isExpanded)}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsExpanded(!isExpanded); } }}
               className="p-3 active:bg-slate-50 transition-colors cursor-pointer select-none"
             >
               <div className="flex items-center justify-between gap-2">
@@ -1213,7 +1297,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
                       type="button"
                       onClick={() => {
                         setActiveDay(d.day);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
                       }}
                       className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all ${
                         isActive 
