@@ -531,6 +531,32 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main .footer-tip{margin-top:24px!important;padding:16px 8px!important}
     nav>div{gap:4px!important;padding-top:8px!important}
     .mascot-tip{padding:8px 16px!important}
+
+    /* ===== v8 全面間距/行距統一：8px系統(4半階/12區段) 標題1.35 內文/詳細1.65 ===== */
+    body{line-height:1.65!important}
+    h1,h2,h3,h4{line-height:1.35!important;margin-top:0!important}
+    p,li,dt,dd,small,label{line-height:1.65!important}
+    p{margin-top:0!important;margin-bottom:0!important}
+    p+p{margin-top:8px!important}
+    ul,ol{margin-top:0!important;margin-bottom:0!important}
+    li{margin-top:0!important;margin-bottom:0!important}
+    li+li{margin-top:8px!important}
+    button,a{line-height:1.35!important}
+
+    header p,header+div,.baggage-banner{line-height:1.65!important}
+    main h2,main h3{line-height:1.35!important}
+    main p,main li,main small,main .event-detail,main .event-detail p,main .event-detail li,
+    main .event-detail span,main .event-detail div{line-height:1.65!important}
+    main .event-detail .detail-head{line-height:1.35!important}
+    main .footer-tip{line-height:1.65!important}
+    nav button{line-height:1.35!important;padding:8px!important}
+    header a[href="packing.html"]{padding:8px 12px!important}
+    .mascot-tip{line-height:1.35!important;padding:8px 16px!important}
+    .egg-msg{line-height:1.35!important;padding:4px 8px!important}
+    /* 清除 Tailwind space-y/leading 疊加，間距只由 v7/v8 規則控制 */
+    main [class~="space-y-2"]>*+*,main [class~="space-y-1"]>*+*{margin-top:8px!important}
+    main .event-detail [class~="space-y-2"]>*+*{margin-top:12px!important}
+
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
