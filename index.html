@@ -255,7 +255,7 @@
 .mascot-btn.bounce{animation:mascotBounce .55s ease}
 @keyframes mascotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes mascotBounce{0%{transform:scale(1)}35%{transform:scale(1.14) translateY(-8px)}65%{transform:scale(.95)}100%{transform:scale(1)}}
-.mascot-tip{position:absolute;right:2px;bottom:calc(100% + 12px);white-space:nowrap;padding:9px 13px;background:linear-gradient(160deg,#0a2540,#07182b);border:1px solid #c8a45d;border-radius:999px;box-shadow:0 10px 26px rgba(7,24,43,.5);color:#f4e3bb;font-size:13px;font-weight:500;letter-spacing:.03em;opacity:0;visibility:hidden;transform:translateY(6px) scale(.94);transform-origin:bottom right;transition:opacity .22s ease,transform .22s ease,visibility .22s;pointer-events:none}
+.mascot-tip{position:absolute;right:2px;bottom:calc(100% + 12px);width:max-content;max-width:80vw;white-space:nowrap;writing-mode:horizontal-tb;padding:9px 13px;background:linear-gradient(160deg,#0a2540,#07182b);border:1px solid #c8a45d;border-radius:999px;box-shadow:0 10px 26px rgba(7,24,43,.5);color:#f4e3bb;font-size:13px;font-weight:500;letter-spacing:.03em;opacity:0;visibility:hidden;transform:translateY(6px) scale(.94);transform-origin:bottom right;transition:opacity .22s ease,transform .22s ease,visibility .22s;pointer-events:none}
 .mascot-tip::after{content:'';position:absolute;right:24px;bottom:-6px;width:10px;height:10px;background:#07182b;border-right:1px solid #c8a45d;border-bottom:1px solid #c8a45d;transform:rotate(45deg)}
 .mascot-nav.show-tip .mascot-tip{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 .mascot-sparks{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
@@ -351,7 +351,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     .mascot-nav{right:max(16px,env(safe-area-inset-right,0px),calc((100vw - 448px)/2 + 16px));pointer-events:none}
     .mascot-btn{pointer-events:auto}
     .mascot-btn:focus-visible{outline:3px solid #8a6d35;outline-offset:2px}
-    .mascot-tip{max-width:calc(100vw - 32px);white-space:normal;text-align:center;line-height:1.45}
+    .mascot-tip{width:max-content!important;max-width:80vw!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;text-align:center;line-height:1.45}
     /* 28px 彩蛋：視覺/欄位不變，隱形觸控區擴至 44px */
     .egg-pet button{position:relative}
     .egg-pet button::after{content:"";position:absolute;inset:-8px}
