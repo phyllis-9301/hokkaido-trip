@@ -791,6 +791,10 @@ header p{text-align:center!important}
 .fx-swap{display:flex;align-items:center;justify-content:center;height:26px;color:#b08d4f;font-size:16px;line-height:1}
 .fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .fx-chip{flex:1 1 0;min-height:44px;padding:8px 4px;border:1px solid rgba(200,164,93,.55);border-radius:999px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-prod-label{margin:0 0 8px!important;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8a6d35;line-height:1.4!important}
+.fx-products{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.fx-prod{min-height:36px;padding:7px 10px;border:1px solid rgba(200,164,93,.55);border-radius:999px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.35;cursor:pointer;white-space:nowrap}
+.fx-prod[aria-pressed="true"]{background:linear-gradient(160deg,#0a2540,#07182b);color:#f4e3bb;border-color:#0a2540}
 .fx-divider{height:1px;margin:16px 0;background:linear-gradient(90deg,transparent,rgba(200,164,93,.55),transparent)}
 .fx-verdict{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(200,164,93,.45);border-radius:14px;background:#fbf8f1;text-align:center}
 .fx-verdict.good{background:#f6eeda;border-color:rgba(200,164,93,.7)}
@@ -828,6 +832,9 @@ header p{text-align:center!important}
  .fx-verdict.bad .fx-verdict-label{color:#fda4af}
  .fx-verdict-detail{color:#b8c4cc}
  .fx-note{color:#93a5b1}
+ .fx-prod-label{color:#e8cf9a}
+ .fx-prod{background:#f6eeda;color:#7a5c2e}
+ .fx-prod[aria-pressed="true"]{background:linear-gradient(160deg,#e8cf9a,#c8a45d);color:#07182b}
 }
 @media (prefers-reduced-motion:reduce){.fx-card{animation:none}}
 </style>
@@ -1968,6 +1975,8 @@ setInterval(maybeXmas,600);maybeXmas();
       <button type="button" class="fx-chip" data-jpy="50000">¥50,000</button>
     </div>
     <div class="fx-divider" aria-hidden="true"></div>
+    <p class="fx-prod-label">常見商品（選了自動評估好價）</p>
+    <div class="fx-products" id="fxProducts" role="group" aria-label="常見商品參考價"></div>
     <label class="fx-field tw" for="fxTwPrice">
       <span class="fx-label">台灣售價（選填，評估 CP 值）</span>
       <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入台灣價格" aria-label="台灣售價台幣"></span>
@@ -1993,7 +2002,19 @@ var fab=document.getElementById('fxFab'),overlay=document.getElementById('fxOver
     verdictLabel=document.getElementById('fxVerdictLabel'),verdictDetail=document.getElementById('fxVerdictDetail'),
     rateEl=document.getElementById('fxRate'),statusEl=document.getElementById('fxStatus'),refreshBtn=document.getElementById('fxRefresh');
 if(!fab||!overlay||!jpy||!twd||!twPrice)return;
-var rate=FALLBACK_RATE,source='fallback',rateTime=null,lastFetch=0,fetching=false,lastEdited='jpy',taxMode='none',prevOverflow='';
+var rate=FALLBACK_RATE,source='fallback',rateTime=null,lastFetch=0,fetching=false,lastEdited='jpy',taxMode='none',prevOverflow='',productId='';
+/* 日本好價區間（日圓，約略參考）：great=非常划算上限, good=划算上限, fair=普通上限，超過=fair以上偏貴 */
+var PRODUCTS=[
+ {id:'strawberry',name:'🍓 草莓一盒',unit:'一盒約250–300g',great:698,good:998,fair:1298},
+ {id:'melon',name:'🍈 哈密瓜一顆',unit:'一顆',great:2980,good:4980,fair:6980},
+ {id:'royce',name:'🍫 生巧克力一盒',unit:'一盒',great:864,good:1080,fair:1296},
+ {id:'shiroi',name:'🍪 白色戀人12枚',unit:'12枚入',great:972,good:1188,fair:1404},
+ {id:'mask',name:'🧖 面膜一盒',unit:'一盒',great:990,good:1490,fair:1990},
+ {id:'eyedrops',name:'👁 眼藥水',unit:'一瓶',great:498,good:798,fair:1098},
+ {id:'sunscreen',name:'☀️ 防曬乳',unit:'一條',great:798,good:1198,fair:1598},
+ {id:'heattech',name:'👕 發熱衣',unit:'一件',great:990,good:1490,fair:1990},
+ {id:'tote',name:'👜 帆布袋',unit:'一個',great:990,good:1490,fair:2490}
+];
 
 try{
   var saved=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
@@ -2004,6 +2025,7 @@ try{
   if(prefs){
     if(prefs.taxMode==='10'||prefs.taxMode==='8'||prefs.taxMode==='none')taxMode=prefs.taxMode;
     if(prefs.twPrice)twPrice.value=prefs.twPrice;
+    if(prefs.productId)productId=prefs.productId;
   }
 }catch(e){}
 
@@ -2021,7 +2043,7 @@ function effectiveJpy(){
   return j===null?null:j/taxFactor();
 }
 function savePrefs(){
-  try{localStorage.setItem(PREF_KEY,JSON.stringify({taxMode:taxMode,twPrice:twPrice.value}));}catch(e){}
+  try{localStorage.setItem(PREF_KEY,JSON.stringify({taxMode:taxMode,twPrice:twPrice.value,productId:productId}));}catch(e){}
 }
 function renderVerdict(effJpy,effTwd){
   verdictEl.className='fx-verdict';
@@ -2031,10 +2053,24 @@ function renderVerdict(effJpy,effTwd){
     verdictDetail.textContent='';
     return;
   }
+  var prod=null;
+  for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].id===productId)prod=PRODUCTS[i];
   var tw=parseVal(twPrice);
+  if(prod&&!(tw>0)){
+    var j=Math.round(effJpy),stars2,label2,cls2;
+    if(j<=prod.great){stars2=5;label2='好價，值得買';cls2='good';}
+    else if(j<=prod.good){stars2=4;label2='划算，可以買';cls2='good';}
+    else if(j<=prod.fair){stars2=3;label2='普通價，想吃／需要再買';cls2='';}
+    else{stars2=1;label2='偏貴，再看看';cls2='bad';}
+    verdictEl.className='fx-verdict'+(cls2?' '+cls2:'');
+    starsEl.textContent='★★★★★'.slice(0,stars2)+'☆☆☆☆☆'.slice(0,5-stars2);
+    verdictLabel.textContent=label2;
+    verdictDetail.textContent=prod.name.replace(/^\S+\s/,'')+'（'+prod.unit+'）好價約 ¥'+fmt(prod.great,0)+' 以內、普通到 ¥'+fmt(prod.fair,0)+' · 現在 ¥'+fmt(j,0)+'（約 NT$'+fmt(effTwd,0)+'）';
+    return;
+  }
   if(tw===null||tw<=0){
     starsEl.textContent='☆☆☆☆☆';
-    verdictLabel.textContent='輸入台灣售價，評估 CP 值';
+    verdictLabel.textContent='選商品或輸入台灣售價，評估 CP 值';
     verdictDetail.textContent='日本價約 NT$'+fmt(effTwd,0)+'，填台灣價就能比';
     return;
   }
@@ -2105,7 +2141,21 @@ function syncTaxBtns(){
 taxBtns.forEach(function(btn){
   btn.addEventListener('click',function(){
     taxMode=btn.getAttribute('data-tax');
-    syncTaxBtns();savePrefs();update('jpy');
+    var prodBox=document.getElementById('fxProducts');
+function syncProds(){
+  if(!prodBox)return;
+  prodBox.querySelectorAll('.fx-prod').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-prod')===productId?'true':'false');});
+}
+if(prodBox){
+  PRODUCTS.forEach(function(prod){
+    var b=document.createElement('button');b.type='button';b.className='fx-prod';
+    b.setAttribute('data-prod',prod.id);b.setAttribute('aria-pressed','false');b.textContent=prod.name;
+    b.addEventListener('click',function(){productId=(productId===prod.id)?'':prod.id;syncProds();savePrefs();update();});
+    prodBox.appendChild(b);
+  });
+  syncProds();
+}
+syncTaxBtns();savePrefs();update('jpy');
   });
 });
 syncTaxBtns();
