@@ -802,7 +802,8 @@ header p{text-align:center!important}
 .fx-verdict.bad{background:rgba(255,241,242,.9);border-color:rgba(254,205,211,.9)}
 .fx-stars{font-size:18px;letter-spacing:.18em;text-indent:.18em;color:#c8a45d;line-height:1.4}
 .fx-verdict.bad .fx-stars{color:#e11d48}
-.fx-verdict-label{margin:2px 0 0!important;text-align:center!important;font-size:16px;font-weight:700;color:#10283c;line-height:1.45!important}
+.fx-verdict-label{margin:2px 0 0!important;text-align:center!important;font-size:16px;font-weight:700;color:#10283c;line-height:1.45!important;white-space:nowrap}
+.fx-verdict-label.fx-long{font-size:13.5px;letter-spacing:-.01em}
 .fx-verdict.bad .fx-verdict-label{color:#9f1239}
 .fx-verdict-detail{margin:2px 0 0!important;text-align:center!important;font-size:13px;color:#52606d;line-height:1.6!important;font-variant-numeric:tabular-nums}
 .fx-rate{margin:14px 0 0!important;text-align:center!important;font-size:14px;font-weight:600;color:#10283c;line-height:1.6!important;font-variant-numeric:tabular-nums}
@@ -2074,7 +2075,7 @@ function renderVerdict(effJpy,effTwd){
   verdictEl.className='fx-verdict';
   if(effJpy===null||effTwd===null){
     starsEl.textContent='☆☆☆☆☆';
-    verdictLabel.textContent='輸入日本價格，評估 CP 值';
+    verdictLabel.classList.remove('fx-long');verdictLabel.textContent='輸入日本價格，評估 CP 值';
     verdictDetail.textContent='';
     return;
   }
@@ -2088,13 +2089,13 @@ function renderVerdict(effJpy,effTwd){
     else{stars3=1;label3='偏貴，再看看';cls3='bad';}
     verdictEl.className='fx-verdict'+(cls3?' '+cls3:'');
     starsEl.textContent='★★★★★'.slice(0,stars3)+'☆☆☆☆☆'.slice(0,5-stars3);
-    verdictLabel.textContent=label3;
+    verdictLabel.classList.remove('fx-long');verdictLabel.textContent=label3;
     verdictDetail.textContent=(customName&&customName.value.trim()?customName.value.trim()+' · ':'')+'合理價約 ¥'+fmt(ref,0)+' · 現在 ¥'+fmt(effJpy,0)+'（約 NT$'+fmt(effTwd,0)+'）';
     return;
   }
   if(tw===null||tw<=0){
     starsEl.textContent='☆☆☆☆☆';
-    verdictLabel.textContent='搜尋品項後填合理價或台灣售價，評估 CP 值';
+    verdictLabel.classList.add('fx-long');verdictLabel.textContent='搜尋品項後填合理價或台灣售價，評估 CP 值';
     verdictDetail.textContent='日本價約 NT$'+fmt(effTwd,0)+'，填台灣價就能比';
     return;
   }
@@ -2106,7 +2107,7 @@ function renderVerdict(effJpy,effTwd){
   else{stars=1;label='台灣買就好';cls='bad';}
   verdictEl.className='fx-verdict'+(cls?' '+cls:'');
   starsEl.textContent='★★★★★'.slice(0,stars)+'☆☆☆☆☆'.slice(0,5-stars);
-  verdictLabel.textContent=label;
+  verdictLabel.classList.remove('fx-long');verdictLabel.textContent=label;
   var pctText=fmt(Math.abs(pct),Math.abs(pct)<10?1:0)+'%';
   verdictDetail.textContent=(diff>=0
     ?'比台灣便宜 NT$'+fmt(diff,0)+'（'+pctText+'）'
