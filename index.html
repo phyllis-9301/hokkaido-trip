@@ -265,7 +265,7 @@
 .egg-pet button{width:28px;height:28px;min-height:28px;padding:0;border:none;background:transparent;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 .egg-pet img{width:28px;height:28px;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(7,24,43,.3))}
 .egg-zzz{position:absolute;right:22px;bottom:22px;color:#b8860b;font-weight:700;font-size:11px;pointer-events:none;animation:eggZ 2.4s ease-in-out infinite}
-.egg-msg{position:absolute;right:32px;bottom:6px;white-space:nowrap;background:rgba(7,24,43,.88);color:#f4e3bb;font-size:12px;padding:4px 9px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s}
+.egg-msg{position:absolute;right:32px;bottom:6px;width:max-content;max-width:70vw;white-space:nowrap;background:rgba(7,24,43,.88);color:#f4e3bb;font-size:12px;padding:4px 9px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s}
 .egg-msg.show{opacity:1}
 main .event-detail .egg-zzz{font-size:11px!important;line-height:1!important}
 main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
@@ -355,7 +355,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     /* 28px 彩蛋：視覺/欄位不變，隱形觸控區擴至 44px */
     .egg-pet button{position:relative}
     .egg-pet button::after{content:"";position:absolute;inset:-8px}
-    .egg-msg{max-width:calc(100vw - 64px);white-space:normal;text-align:center}
+    .egg-msg{max-width:70vw;white-space:nowrap}
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
       a:active,button:active,nav button:active{transform:none!important}
