@@ -976,6 +976,11 @@
     footer{font-size:12.5px!important;line-height:1.65!important;margin-top:20px!important}
     .back-link{font-size:13.5px!important;margin:12px 12px 0!important;padding:8px 14px!important}
 
+
+    /* v12 子句分行：換行只發生在子句/詞組之間，不在詞中間斷行 */
+    .clause{display:inline-block;max-width:100%;vertical-align:top;
+      white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+    .clause-line{display:block;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 </style>
 </head>
 <body>
@@ -985,7 +990,7 @@
   <div class="wrap">
     <p class="kicker">HOKKAIDO · 雪地行李</p>
     <h1>北海道行李分配<br>和打包清單</h1>
-    <p class="lede">去程 3 箱輕裝、重的集中一箱；回程伴手禮<span class="keep">照額度分放</span>。</p>
+    <p class="lede"><span class="clause">去程 3 箱輕裝、</span><span class="clause">重的集中一箱；</span><span class="clause">回程伴手禮<span class="keep">照額度分放</span>。</span></p>
     <ul class="chips">
       <li>2026/12/23 – 12/27</li>
       <li>5 天 4 夜</li>
@@ -998,7 +1003,7 @@
 
   <div class="alert" role="note">
     <b>注意</b>
-    <p>不同訂位代號<strong>不能合併</strong>託運額度，箱子須掛在<span class="keep">有額度的人</span>名下。</p>
+    <p><span class="clause">不同訂位代號<strong>不能合併</strong>託運額度，</span><span class="clause">箱子須掛在<span class="keep">有額度的人</span>名下。</span></p>
   </div>
 
   <!-- 出發前提醒 -->
@@ -1012,7 +1017,7 @@
         <div class="big">填好 <span class="keep">Visit Japan Web</span></div>
         <span class="vjw-tag">免費 · 只有網頁版</span>
       </div>
-      <p class="vjw-lede">出發前填好，<b>每人要有自己的 <span class="keep">QR Code</span></b>；截圖存好，<span class="keep">入境直接出示</span>。</p>
+      <p class="vjw-lede"><span class="clause">出發前填好，</span><span class="clause"><b>每人要有自己的 <span class="keep">QR Code</span></b>；</span><span class="clause">截圖存好，</span><span class="clause"><span class="keep">入境直接出示</span>。</span></p>
       <a class="vjw-link" id="vjw-open" href="https://www.vjw.digital.go.jp/" target="_blank" rel="noopener noreferrer">開啟 Visit Japan Web <span class="ext" aria-hidden="true">↗</span></a>
       <dl class="vjw-fields">
         <div class="vjw-field">
@@ -1028,14 +1033,14 @@
           <dd>
             <div class="copy-line"><span><span class="keep">OTARU FURUKAWA</span><span class="keep">（小樽古川旅館）</span></span><button type="button" class="copy-btn" data-copy="OTARU FURUKAWA" aria-label="複製住宿名稱 OTARU FURUKAWA">複製</button></div>
             <div class="copy-line"><span>〒0470031</span><button type="button" class="copy-btn" data-copy="0470031" aria-label="複製郵遞區號 0470031">複製</button></div>
-            <small>填郵遞區號自動帶出地址，再補 <span class="keep">1丁目2番15号</span></small>
+            <small><span class="clause">填郵遞區號自動帶出地址，</span><span class="clause">再補 <span class="keep">1丁目2番15号</span></span></small>
           </dd>
         </div>
         <div class="vjw-field wide">
           <dt>住宿電話</dt>
           <dd>
             <div class="copy-line"><span>0134292345</span><button type="button" class="copy-btn" data-copy="0134292345" aria-label="複製住宿電話 0134292345">複製</button></div>
-            <small>填數字、不加連字號</small>
+            <small><span class="clause">填數字、</span><span class="clause">不加連字號</span></small>
           </dd>
         </div>
       </dl>
@@ -1091,23 +1096,23 @@
           <div class="p-count">1 件</div>
           <h3 class="p-name">手提行李</h3>
           <p class="p-size">尺寸小於 <span class="keep">54×38×23 公分</span></p>
-          <p class="p-desc">含輪子、把手等<span class="keep">外部突出物。</span></p>
+          <p class="p-desc"><span class="clause">含輪子、</span><span class="clause">把手等<span class="keep">外部突出物。</span></span></p>
         </article>
         <div class="carryon-plus" aria-hidden="true">＋</div>
         <article class="carryon-piece">
           <div class="p-count">1 件</div>
           <h3 class="p-name">個人隨身物品</h3>
           <p class="p-size">官網未公布固定尺寸</p>
-          <p class="p-desc">如手提包、電腦包或<b class="keep">免稅商品</b>。工作人員會量大小、數量與重量並貼<b class="keep">黃色標籤</b>；以能放進<span class="keep">前方座椅下方</span>的小包為準。</p>
+          <p class="p-desc"><span class="clause">如手提包、</span><span class="clause">電腦包或<b class="keep">免稅商品</b>。</span><span class="clause">工作人員會量大小、</span><span class="clause">數量與重量</span><span class="clause">並貼<b class="keep">黃色標籤</b>；</span><span class="clause">以能放進<span class="keep">前方座椅下方</span></span><span class="clause">的小包為準。</span></p>
         </article>
       </div>
       <ul class="carryon-rules">
-        <li><b>背包算一件</b>，不能背包＋登機箱＋小包<span class="keep">共三件</span>。</li>
-        <li><b>免稅商品也算一件</b>，計入合計 <span class="keep">10 公斤</span>。</li>
-        <li><b>20 吋登機箱要量含輪尺寸</b>，不是每款都符合 <span class="keep">54×38×23 公分</span>。</li>
-        <li class="fee"><b>超件或超重</b>未在櫃台託運，登機門託運每件 <b class="keep">NT$2,000</b>。</li>
+        <li><span class="clause"><b>背包算一件</b>，</span><span class="clause">不能背包＋登機箱＋小包</span><span class="clause"><span class="keep">共三件</span>。</span></li>
+        <li><span class="clause"><b>免稅商品也算一件</b>，</span><span class="clause">計入合計 <span class="keep">10 公斤</span>。</span></li>
+        <li><span class="clause"><b>20 吋登機箱要量含輪尺寸</b>，</span><span class="clause">不是每款都符合 </span><span class="clause"><span class="keep">54×38×23 公分</span>。</span></li>
+        <li class="fee"><span class="clause"><b>超件或超重</b>未在櫃台託運，</span><span class="clause">登機門託運每件 </span><span class="clause"><b class="keep">NT$2,000</b>。</span></li>
       </ul>
-      <p class="carryon-note">大外套<b>穿身上</b>，不佔託運重量。雪靴放背包或登機箱，<b>不要穿著過安檢</b>；穿好穿脫的鞋，<span class="keep">接機包車上再換雪靴</span>。</p>
+      <p class="carryon-note"><span class="clause">大外套<b>穿身上</b>，</span><span class="clause">不佔託運重量。</span><span class="clause">雪靴放背包或登機箱，</span><span class="clause"><b>不要穿著過安檢</b>；</span><span class="clause">穿好穿脫的鞋，</span><span class="clause"><span class="keep">接機包車上再換雪靴</span>。</span></p>
     </div>
   </section>
 
@@ -1125,7 +1130,7 @@
         <div class="bar split" aria-hidden="true"><i style="width:69%"></i><i style="width:31%"></i></div>
         <div class="kg">合計 ≤ 29 <small>kg</small></div>
         <div class="what">
-          重伴手禮、藥妝放這組，拆兩件託運，<span class="keep">勿全塞一箱</span>
+          <span class="clause">重伴手禮、</span><span class="clause">藥妝放這組，</span><span class="clause">拆兩件託運，</span><span class="clause"><span class="keep">勿全塞一箱</span></span>
           <div class="split-cases">
             <div class="split-case">
               <div class="s-name">28 吋行李箱</div>
@@ -1138,7 +1143,7 @@
               <div class="s-note">回程改託運</div>
             </div>
           </div>
-          <p class="split-note">去程 20 吋可當<b>隨身登機箱</b>，但含輪、把手須小於 <span class="keep">54×38×23 公分</span>（不是每款都符合），隨身 2 件合計 <span class="keep">≤ 10 kg</span>。回程裝伴手禮後改託運，計入 <span class="keep">30 kg 額度</span>。</p>
+          <p class="split-note"><span class="clause">去程 20 吋可當<b>隨身登機箱</b>，</span><span class="clause">但含輪、</span><span class="clause">把手須小於 </span><span class="clause"><span class="keep">54×38×23 公分</span></span><span class="clause">（不是每款都符合），</span><span class="clause">隨身 2 件合計 </span><span class="clause"><span class="keep">≤ 10 kg</span>。</span><span class="clause">回程裝伴手禮後改託運，</span><span class="clause">計入 <span class="keep">30 kg 額度</span>。</span></p>
         </div>
       </div>
       <div class="rrow">
@@ -1152,7 +1157,7 @@
         <div class="kg">≤ 14 <small>kg</small></div>
         <div class="what">只放輕的</div>
       </div>
-      <p class="return-note">單件行李不超過 <span class="keep">30 kg</span>；液體、酒類包好，放<span class="keep">託運箱中間</span>。</p>
+      <p class="return-note"><span class="clause">單件行李不超過 <span class="keep">30 kg</span>；</span><span class="clause">液體、</span><span class="clause">酒類包好，</span><span class="clause">放<span class="keep">託運箱中間</span>。</span></p>
     </div>
   </section>
 
@@ -1175,13 +1180,13 @@
       <div class="track" role="progressbar" aria-label="打包進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track">
         <i id="track-fill"></i>
       </div>
-      <p class="done-msg" id="done-msg">全部打包完成，北海道見！</p>
+      <p class="done-msg" id="done-msg"><span class="clause">全部打包完成，</span><span class="clause">北海道見！</span></p>
     </div>
 
     <div class="group" data-group>
       <div class="group-head">
         <h3>穿身上</h3>
-        <span class="g-sub">不佔行李重量 · <span class="keep">包車上換雪靴</span></span>
+        <span class="g-sub"><span class="clause">不佔行李重量 · </span><span class="clause"><span class="keep">包車上換雪靴</span></span></span>
         <span class="g-count" data-count></span>
       </div>
       <ul class="items">
@@ -1196,21 +1201,21 @@
     <div class="group" data-group>
       <div class="group-head">
         <h3>隨身包／登機箱</h3>
-        <span class="g-sub">2 件合計 <span class="keep">≤ 10 kg</span> · <span class="keep">背包、免稅商品各算一件</span></span>
+        <span class="g-sub"><span class="clause">2 件合計 <span class="keep">≤ 10 kg</span> · </span><span class="clause"><span class="keep">背包、免稅商品各算一件</span></span></span>
         <span class="g-count" data-count></span>
       </div>
-      <p class="item-note">出發日穿便鞋搭機，雪靴放隨身行李，<span class="keep">接機包車上換雪靴</span>。</p>
+      <p class="item-note"><span class="clause">出發日穿便鞋搭機，</span><span class="clause">雪靴放隨身行李，</span><span class="clause"><span class="keep">接機包車上換雪靴</span>。</span></p>
       <ul class="items">
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">雪靴（放背包或登機箱，不要穿著過安檢）</span><span class="detail">接機包車上換上</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name"><span class="clause">雪靴（放背包或登機箱，</span><span class="clause">不要穿著過安檢）</span></span><span class="detail">接機包車上換上</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">護照</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">錢包</span><span class="detail">含日圓現鈔，隨身不要託運</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">錢包</span><span class="detail"><span class="clause">含日圓現鈔，</span><span class="clause">隨身不要託運</span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">手機</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">行動電源</span><span class="detail">不能託運，一定要隨身</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">行動電源</span><span class="detail"><span class="clause">不能託運，</span><span class="clause">一定要隨身</span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">充電線</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">藥品</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">眼鏡／隱形眼鏡</span><span class="detail">有需要的人再帶</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">發熱衣一套</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗小包</span><span class="detail">液體每瓶 <span class="keep">≤ 100 ml</span>；超過只能託運</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗小包</span><span class="detail"><span class="clause">液體每瓶 <span class="keep">≤ 100 ml</span>；</span><span class="clause">超過只能託運</span></span></span></label></li>
       </ul>
       <p class="group-done">這組都好了 ✓</p>
     </div>
@@ -1224,10 +1229,10 @@
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">發熱衣褲 2 套</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">毛衣或刷毛 2 件</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">長褲 1–2 件</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">內衣褲襪子 5 套</span><span class="detail">帶滿 5 套，沒時間洗，<span class="keep">不要少帶</span></span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">睡衣 1 套</span><span class="detail">古川旅館有浴衣，第一晚可不帶</span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">內衣褲襪子 5 套</span><span class="detail"><span class="clause">帶滿 5 套，</span><span class="clause">沒時間洗，</span><span class="clause"><span class="keep">不要少帶</span></span></span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">睡衣 1 套</span><span class="detail"><span class="clause">古川旅館有浴衣，</span><span class="clause">第一晚可不帶</span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">盥洗用品小瓶</span></span></label></li>
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">保養品</span><span class="detail">日本冬天乾，乳液、<span class="keep">護手霜必帶</span></span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">保養品</span><span class="detail"><span class="clause">日本冬天乾，</span><span class="clause">乳液、</span><span class="clause"><span class="keep">護手霜必帶</span></span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">暖暖包</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">冰爪或防滑鞋套</span><span class="detail">小樽和動物園路面結冰</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">壓縮袋</span></span></label></li>
@@ -1240,11 +1245,11 @@
     <div class="group" data-group>
       <div class="group-head">
         <h3>共用物品</h3>
-        <span class="g-sub">充電組每房一份，其餘先講好誰帶</span>
+        <span class="g-sub"><span class="clause">充電組每房一份，</span><span class="clause">其餘先講好誰帶</span></span>
         <span class="g-count" data-count></span>
       </div>
       <ul class="items">
-        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">每房一份，共 3 份</span><span class="detail">台日同為兩孔，手機充電器可直接用；<span class="keep">三孔才需轉接頭</span></span></span></label></li>
+        <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name"><span class="clause">每房一份，</span><span class="clause">共 3 份</span></span><span class="detail"><span class="clause">台日同為兩孔，</span><span class="clause">手機充電器可直接用；</span><span class="clause"><span class="keep">三孔才需轉接頭</span></span></span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">行李秤</span><span class="detail">回程秤重用</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">感冒藥</span></span></label></li>
         <li><label class="item"><input type="checkbox"><span class="item-text"><span class="name">腸胃藥</span></span></label></li>
@@ -1264,15 +1269,15 @@
     </div>
     <div class="card">
       <ol class="steps">
-        <li><p>先決定 A、B、C 箱各歸誰，箱子貼上<span class="keep">持有人的名字。</span></p></li>
-        <li><p>重的進 <b>A 箱</b>，B、C 箱只放衣服這種輕的。</p></li>
-        <li><p>出發前秤好三箱，留 <b class="keep">0.5 kg</b> 緩衝；超重先<span class="keep">線上加購</span>，機場每公斤 <span class="keep">NT$500</span>。</p></li>
-        <li><p>回程前一晚在飯店秤重，重的往 <b class="keep">30 kg</b> 那組挪。</p></li>
+        <li><p><span class="clause">先決定 A、B、C 箱各歸誰，</span><span class="clause">箱子貼上<span class="keep">持有人的名字。</span></span></p></li>
+        <li><p><span class="clause">重的進 <b>A 箱</b>，</span><span class="clause">B、C 箱只放衣服這種輕的。</span></p></li>
+        <li><p><span class="clause">出發前秤好三箱，</span><span class="clause">留 <b class="keep">0.5 kg</b> 緩衝；</span><span class="clause">超重先<span class="keep">線上加購</span>，</span><span class="clause">機場每公斤 <span class="keep">NT$500</span>。</span></p></li>
+        <li><p><span class="clause">回程前一晚在飯店秤重，</span><span class="clause">重的往 <b class="keep">30 kg</b> 那組挪。</span></p></li>
       </ol>
     </div>
   </section>
 
-  <footer>2026/12/23 – 12/27 · 北海道 5 天 4 夜 · 6 位大人</footer>
+  <footer><span class="clause">2026/12/23 – 12/27 · </span><span class="clause">北海道 5 天 4 夜 · </span><span class="clause">6 位大人</span></footer>
 </div>
 
 <script>
