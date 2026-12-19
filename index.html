@@ -481,6 +481,13 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
       main .event-detail a.detail-link svg{color:#8a6d35!important}
       main .event-detail a.detail-link:active{background:#efe3c8!important;background-image:none!important}
     }
+    /* 連結按鈕間距加大；彩蛋出現時底部留專屬空間，不壓按鈕邊框 */
+    main .event-detail>div:has(>a.detail-link){margin-top:12px!important;padding-top:0!important}
+    main .event-detail>div:has(>a.detail-link)+div:has(>a.detail-link){margin-top:14px!important}
+    main .event-detail:has(.egg-pet){padding-bottom:54px!important}
+    main .event-detail .egg-pet{bottom:10px!important;right:10px!important}
+    main .event-detail .egg-print{bottom:14px!important}
+    main .event-detail .egg-msg{bottom:14px!important}
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
