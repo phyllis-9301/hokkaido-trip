@@ -234,7 +234,8 @@
     nav button span:last-child{font-size:11px!important;font-weight:500!important}
     /* 展開詳細內容：設計與字級（不依賴 Tailwind 即時生成） */
     main .event-detail{position:relative;padding:10px 12px 12px!important;border-top:1px solid #e7dfd2!important;background:rgba(251,248,241,.65)!important;color:#475569!important}
-    main .event-detail.has-egg{padding-right:42px!important;padding-bottom:36px!important}
+    main .event-detail.has-egg{padding-bottom:38px!important}
+    main .event-detail,main .event-detail .detail-box{box-sizing:border-box!important;width:100%!important}
     main .event-detail .detail-box{padding:10px 12px!important;border-radius:10px!important;border:1px solid #e2e8f0!important;margin:0 0 8px!important;background:#fff!important}
     main .event-detail .detail-transport{background:rgba(238,242,255,.85)!important;border-color:rgba(199,210,254,.8)!important}
     main .event-detail .detail-logistics{background:rgba(255,241,242,.85)!important;border-color:rgba(254,205,211,.8)!important}
@@ -244,6 +245,7 @@
     main .event-detail .detail-head{font-weight:600!important;margin:0 0 2px!important}
     main .event-detail .detail-list>div{margin:0 0 6px!important}
     main .event-detail .detail-list>div:last-child{margin-bottom:0!important}
+    main .footer-tip{padding-right:88px!important;text-align:left!important}
 
 
 /* ===== 導航小精靈 ===== */
@@ -330,7 +332,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
         departure: '06:20 桃園起飛',
         date: '12/23 (三)',
         shortDate: '12/23 三',
-        title: '降落・包車直達與小樽堺町',
+        title: '包車直達小樽堺町',
         theme: '小樽 Otaru',
         events: [
           {
@@ -370,7 +372,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           {
             id: 'd1-4',
             time: '14:30',
-            title: '午餐：自然派拉麵，堺町通逛街攻略',
+            title: '堺町通逛街＋拉麵午餐',
             icon: UtensilsIcon,
             color: 'text-amber-600',
             bg: 'bg-amber-50 border-amber-200',
@@ -444,15 +446,14 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           {
             id: 'd2-3',
             time: '12:00',
-            title: '午餐：三角市場海鮮大餐 (惠比壽櫻)',
+            title: '三角市場海鮮午餐',
             icon: UtensilsIcon,
             color: 'text-rose-500',
             bg: 'bg-rose-50 border-rose-200',
             transport: '纜車下山約 4 分鐘 → 巴士 9 系統 11:37 天狗山發車，約 17 分鐘至小樽站前，¥240/人 → 步行 1 分鐘至三角市場',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A9%E7%8B%97%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A8%E3%82%A4&destination=%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4%20%E5%B0%8F%E6%A8%BD&travelmode=transit',
             details: [
-              '現烤鱈場蟹、海膽丼、活扇貝。',
-              ''
+              '惠比壽櫻：現烤鱈場蟹、海膽丼、活扇貝。'
             ]
           },
           {
@@ -549,13 +550,13 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
         departure: '07:20 從飯店出發（07:40 大通集合）',
         date: '12/25 (五)',
         shortDate: '12/25 五',
-        title: '旭山動物園・青池・精靈露台一日遊',
+        title: '旭山・青池・精靈露台',
         theme: 'KKday #155327 人氣線',
         events: [
           {
             id: 'd3-1',
             time: '07:40',
-            title: '集合出發 (雙集合點任選)',
+            title: '集合出發',
             icon: BusIcon,
             color: 'text-purple-600',
             bg: 'bg-purple-50 border-purple-200',
@@ -570,7 +571,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           {
             id: 'd3-2',
             time: '10:15',
-            title: '旭山動物園 (停留 2 小時)',
+            title: '旭山動物園',
             icon: CameraIcon,
             color: 'text-blue-500',
             bg: 'bg-blue-50 border-blue-200',
@@ -578,6 +579,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
             menuLink: 'https://phyllis-9301.github.io/hokkaido-trip/zoo.html',
             linkLabel: '看動物園路線指引（含吃什麼）',
             details: [
+              '停留約 2 小時。',
               '🐧 國王企鵝雪地散步。',
               '北極熊館、海豹館，園內有熱食。'
             ]
@@ -585,46 +587,46 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           {
             id: 'd3-3',
             time: '12:50',
-            title: '美瑛：Ken & Mary 之木 (車覽 10 分)',
+            title: 'Ken & Mary 之木',
             icon: TreesIcon,
             color: 'text-emerald-600',
             bg: 'bg-emerald-50 border-emerald-200',
             transport: 'KKday 專車：旭山動物園 → 美瑛，約 35 分鐘',
-            details: ['汽車廣告名木，雪原中的孤樹。']
+            details: ['美瑛車覽約 10 分鐘，汽車廣告名木，雪原中的孤樹。']
           },
           {
             id: 'd3-4',
             time: '13:10',
-            title: '白須瀑布 (停留 20 分鐘)',
+            title: '白須瀑布',
             icon: WavesIcon,
             color: 'text-teal-600',
             bg: 'bg-teal-50 border-teal-200',
             transport: 'KKday 專車：美瑛 → 白須瀑布，約 20 分鐘',
             details: [
-              '湧泉瀑布與藍色溪谷。',
+              '停留約 20 分鐘，湧泉瀑布與藍色溪谷。',
               '冰柱與霧凇。'
             ]
           },
           {
             id: 'd3-5',
             time: '13:40',
-            title: '白金青池 (停留 20 分鐘)',
+            title: '白金青池',
             icon: SparklesIcon,
             color: 'text-sky-600',
             bg: 'bg-sky-50 border-sky-200',
             transport: 'KKday 專車：白須瀑布 → 白金青池，約 10 分鐘',
-            details: ['枯木倒映在藍色池面。']
+            details: ['停留約 20 分鐘，枯木倒映在藍色池面。']
           },
           {
             id: 'd3-6',
             time: '15:00',
-            title: '富良野：森林精靈露台 (停留 30 分)',
+            title: '森林精靈露台',
             icon: LandmarkIcon,
             color: 'text-amber-500',
             bg: 'bg-amber-50 border-amber-200',
             transport: 'KKday 專車：青池 → 富良野森林精靈露台，約 1 小時',
             logistics: '💡 若未開放，改去拓真館 30 分鐘。',
-            details: ['雪林中的原木小屋與點燈木棧道。']
+            details: ['富良野停留約 30 分鐘，雪林中的原木小屋與點燈木棧道。']
           },
           {
             id: 'd3-7',
@@ -639,14 +641,14 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           {
             id: 'd3-8',
             time: '19:30',
-            title: '晚餐：炭焼ジンギスカン 北の風',
+            title: '晚餐：北の風成吉思汗',
             icon: UtensilsIcon,
             color: 'text-orange-600',
             bg: 'bg-orange-50 border-orange-200',
             transport: '步行約 10 分鐘（可走地下街避雪）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%A4%A7%E9%80%9A%E9%A7%85%20%E6%9C%AD%E5%B9%8C&destination=%E7%82%AD%E7%84%BC%E3%82%B8%E3%83%B3%E3%82%AE%E3%82%B9%E3%82%AB%E3%83%B3%E5%8C%97%E3%81%AE%E9%A2%A8%20%E7%8B%B8%E5%B0%8F%E8%B7%AF&travelmode=walking',
             logistics: '狸小路 4 丁目。',
-            details: ['肉質極為細緻軟嫩、完全沒有羊羶味，聖誕夜最佳暖身美食！']
+            details: ['炭焼ジンギスカン 北の風，肉質極為細緻軟嫩、完全沒有羊羶味，聖誕夜最佳暖身美食！']
           }
         ]
       },
@@ -688,14 +690,14 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           {
             id: 'd4-4',
             time: '12:15',
-            title: '午餐：湯咖喱 円山ピカンティ',
+            title: '午餐：円山ピカンティ',
             icon: UtensilsIcon,
             color: 'text-blue-600',
             bg: 'bg-blue-50 border-blue-200',
             transport: '步行：北海道神宮 → 円山ピカンティ，約 15 分鐘（圓山公園站 3 號出口旁）',
             mapLink: 'https://www.google.com/maps/dir/?api=1&origin=%E5%8C%97%E6%B5%B7%E9%81%93%E7%A5%9E%E5%AE%AE&destination=%E5%86%86%E5%B1%B1%E3%83%94%E3%82%AB%E3%83%B3%E3%83%86%E3%82%A3&travelmode=walking',
             menuLink: 'https://phyllis-9301.github.io/hokkaido-trip/menu.html',
-            details: ['札幌湯咖喱名店ピカンティ分店，招牌雞腿湯咖喱。',
+            details: ['湯咖喱名店ピカンティ円山分店，招牌雞腿湯咖喱。',
               '⏰ 現做 30–45 分鐘，先看菜單，入座直接點。',
               '湯底 5 種：38億年の風、曼陀羅、藥膳、番茄曼陀羅、蝦曼陀羅。']
           },
@@ -753,7 +755,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
         departure: '08:00 從飯店出發',
         date: '12/27 (日)',
         shortDate: '12/27 日',
-        title: 'JR 機場快線返程與最終補給',
+        title: 'JR 機場快線返程',
         theme: '再見雪國 ➔ 賦歸台灣',
         events: [
           {
@@ -804,11 +806,11 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
           {
             id: 'd5-5',
             time: '10:15',
-            title: '過安檢後：免稅店掃貨與候機室美食',
+            title: '免稅店與候機美食',
             icon: ShoppingBagIcon,
             color: 'text-rose-500',
             bg: 'bg-rose-50 border-rose-200',
-            logistics: '🛍️ 免稅店伴手禮不佔託運額度。',
+            logistics: '🛍️ 過安檢後逛，免稅店伴手禮不佔託運額度。',
             details: [
               'Royce、白色戀人、薯條三兄弟、LeTAO。',
               'Food Court：拉麵、烏龍麵、輕食。'
@@ -1195,7 +1197,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
                 <div className="absolute left-[11px] -bottom-1 w-2 h-2 -translate-x-1/2 rounded-full bg-slate-300"></div>
               </div>
 
-              <div className="mt-6 mb-2 p-3 bg-blue-50/70 border border-blue-100 rounded-xl text-center text-xs text-slate-500 leading-relaxed">
+              <div className="footer-tip mt-6 mb-2 p-3 bg-blue-50/70 border border-blue-100 rounded-xl text-center text-xs text-slate-500 leading-relaxed">
                 ❄️ 戶外嚴寒積雪，請隨身攜帶手套防滑帽。<br/>
                 📱 點擊左側圈圈可打卡，記錄會自動儲存於手機！<br/>🌦️ 天氣列：日本氣象廳；每小時預報：MET Norway
               </div>
