@@ -221,7 +221,7 @@
     main .event-detail .detail-box{padding:10px 12px!important;border-radius:10px!important;border:1px solid #e2e8f0!important;margin:0 0 8px!important;background:#fff!important}
     main .event-detail .detail-transport{background:rgba(238,242,255,.85)!important;border-color:rgba(199,210,254,.8)!important}
     main .event-detail .detail-logistics{background:rgba(255,241,242,.85)!important;border-color:rgba(254,205,211,.8)!important}
-    main .event-detail .detail-list{background:#fff!important;border-color:#f1f5f9!important}
+    main .event-detail .detail-list{background:#fbf6ea!important;border-color:rgba(200,164,93,.45)!important}
     main .event-detail,.event-detail p,.event-detail li,.event-detail a,.event-detail span,.event-detail div{font-size:14px!important;line-height:1.6!important}
     main .event-detail p{margin:0!important;padding-left:18px!important}
     main .event-detail .detail-head{font-weight:600!important;margin:0 0 2px!important}
@@ -383,7 +383,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main .event-detail .detail-box{background:#fff!important}
     main .event-detail .detail-transport{background:rgba(238,242,255,.85)!important;border-color:rgba(199,210,254,.8)!important}
     main .event-detail .detail-logistics{background:rgba(255,241,242,.85)!important;border-color:rgba(254,205,211,.8)!important}
-    main .event-detail .detail-head{color:#8a6d35!important}
+    main .event-detail .detail-list{background:#fbf6ea!important;border-color:rgba(200,164,93,.45)!important}
+    main .event-detail .detail-transport .detail-head{color:#3730a3!important}.detail-logistics .detail-head{color:#9f1239!important}
     main .event-detail span[class~="text-blue-400"]{color:var(--champagne)!important}
     /* 彩蛋出現時預留底部空間，不擋字 */
     main .event-detail:has(.egg-pet){padding-bottom:38px!important}
@@ -421,7 +422,8 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
       main .event-detail .detail-box{background:#0d2136!important;border-color:var(--gold-faint)!important;color:#e6edf2!important}
       main .event-detail .detail-transport{background:#1e2a52!important;border-color:rgba(129,140,248,.45)!important}
       main .event-detail .detail-logistics{background:#3d2230!important;border-color:rgba(251,113,133,.4)!important}
-      main .event-detail .detail-head{color:var(--champagne-2)!important}
+      main .event-detail .detail-list{background:#16283d!important;border-color:rgba(200,164,93,.5)!important}
+      main .event-detail .detail-transport .detail-head{color:#a5b4fc!important}.detail-logistics .detail-head{color:#fda4af!important}
       main .event-detail p,main .event-detail span,main .event-detail div{color:inherit}
       main .footer-tip{background:linear-gradient(180deg,#10283c,#0d2136)!important;
         color:#b8c4cc!important;border-color:var(--gold-line)!important}
@@ -435,6 +437,29 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
         border-color:rgba(200,164,93,.7)!important}
       main .event-detail a.map-nav-link span{color:#7a5c2e!important}
       main .event-detail a.map-nav-link svg{color:#8a6d35!important}
+    }
+
+    /* 詳細統一設計：交通/叮嚀保留色框，詳細條列不加框 */
+    main .event-detail{padding:14px 16px 16px!important;background:rgba(251,248,241,.55)!important;color:#334155!important}
+    main .event-detail,main .event-detail p,main .event-detail li,main .event-detail span,main .event-detail div{font-size:14px!important;line-height:1.65!important}
+    main .event-detail .detail-box{box-sizing:border-box!important;width:100%!important;border-radius:12px!important;padding:11px 13px!important;margin:0 0 10px!important;box-shadow:none!important}
+    main .event-detail .detail-transport{background:rgba(238,242,255,.9)!important;border:1px solid rgba(199,210,254,.9)!important}
+    main .event-detail .detail-logistics{background:rgba(255,241,242,.9)!important;border:1px solid rgba(254,205,211,.9)!important}
+    main .event-detail .detail-list{background:transparent!important;border:none!important;border-radius:0!important;padding:2px 2px 0!important;margin:0 0 6px!important}
+    main .event-detail .detail-head{font-size:13px!important;font-weight:700!important;letter-spacing:.05em;line-height:1.4!important;margin:0 0 4px!important}
+    main .event-detail .detail-transport .detail-head{color:#3730a3!important}
+    main .event-detail .detail-logistics .detail-head{color:#9f1239!important}
+    main .event-detail p{margin:0!important;padding-left:0!important}
+    main .event-detail .detail-list>div{margin:0 0 7px!important}
+    main .event-detail .detail-list>div:last-child{margin-bottom:0!important}
+    main .event-detail:has(.egg-pet){padding-bottom:16px!important}
+    @media (prefers-color-scheme:dark){
+      main .event-detail{background:rgba(10,37,64,.45)!important;color:#d8e2e8!important}
+      main .event-detail .detail-transport{background:#1e2a52!important;border-color:rgba(129,140,248,.45)!important}
+      main .event-detail .detail-logistics{background:#3d2230!important;border-color:rgba(251,113,133,.4)!important}
+      main .event-detail .detail-list{background:transparent!important;border:none!important}
+      main .event-detail .detail-transport .detail-head{color:#a5b4fc!important}
+      main .event-detail .detail-logistics .detail-head{color:#fda4af!important}
     }
 </style>
 </head>
