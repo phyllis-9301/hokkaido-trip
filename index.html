@@ -388,18 +388,12 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main .event-detail span[class~="text-blue-400"]{color:var(--champagne)!important}
     /* 彩蛋出現時預留底部空間，不擋字 */
     main .event-detail:has(.egg-pet){padding-bottom:38px!important}
-    /* 詳細連結按鈕：深藍金字（原淺藍/琥珀殘留） */
-    main .event-detail a{background:linear-gradient(180deg,var(--midnight-2),var(--midnight))!important;
-      color:var(--champagne-3)!important;border:1px solid var(--gold-line)!important;
-      box-shadow:0 6px 16px rgba(7,24,43,.22)}
-    main .event-detail a:active{box-shadow:0 0 0 1px var(--champagne),0 0 16px rgba(200,164,93,.45)}
-    main .event-detail a svg{color:var(--champagne)!important}
-    /* Google 地圖導航按鈕：恢復淺色底金棕字 */
-    main .event-detail a.map-nav-link{background:#fbf8f1!important;color:#8a6d35!important;
+    /* 詳細連結按鈕（地圖/菜單/動物園指引等）：統一淺色象牙底金棕字 */
+    main .event-detail a{background:#fbf8f1!important;color:#8a6d35!important;
       border:1px solid rgba(200,164,93,.55)!important;box-shadow:none!important}
-    main .event-detail a.map-nav-link span{color:#8a6d35!important}
-    main .event-detail a.map-nav-link svg{color:#b08d4f!important}
-    main .event-detail a.map-nav-link:active{background:#f6eeda!important;box-shadow:0 0 0 1px var(--champagne)!important}
+    main .event-detail a span{color:#8a6d35!important}
+    main .event-detail a svg{color:#b08d4f!important}
+    main .event-detail a:active{background:#f6eeda!important;box-shadow:0 0 0 1px var(--champagne)!important}
     /* 窄螢幕：小精靈泡泡橫向單行不溢出 */
     @media (max-width:380px){.mascot-tip{font-size:12px;padding:8px 10px;max-width:calc(100vw - 24px)!important}}
     /* ===== 深色模式（原缺失）：午夜藍底＋象牙字＋金線，卡片/導航同步 ===== */
@@ -433,10 +427,11 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
       nav button:not([class~="bg-blue-600"]) span:last-child{color:#93a5b1!important}
       a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline-color:#e8cf9a}
       .mascot-btn:focus-visible{outline-color:#e8cf9a}
-      main .event-detail a.map-nav-link{background:#f6eeda!important;color:#7a5c2e!important;
+      main .event-detail a{background:#f6eeda!important;color:#7a5c2e!important;
         border-color:rgba(200,164,93,.7)!important}
-      main .event-detail a.map-nav-link span{color:#7a5c2e!important}
-      main .event-detail a.map-nav-link svg{color:#8a6d35!important}
+      main .event-detail a span{color:#7a5c2e!important}
+      main .event-detail a svg{color:#8a6d35!important}
+      main .event-detail a:active{background:#efe3c8!important}
     }
 
     /* 詳細統一設計：交通/叮嚀保留色框，詳細條列不加框 */
