@@ -557,6 +557,33 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     main [class~="space-y-2"]>*+*,main [class~="space-y-1"]>*+*{margin-top:8px!important}
     main .event-detail [class~="space-y-2"]>*+*{margin-top:12px!important}
 
+    /* 12/25 聖誕祝福信彩蛋 */
+    .xmas-badge{position:fixed;right:16px;bottom:calc(176px + env(safe-area-inset-bottom,0px));z-index:1001;width:48px;height:48px;border-radius:50%;border:1px solid #c8a45d;background:linear-gradient(160deg,#0a2540,#07182b);color:#e8cf9a;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 8px 20px rgba(7,24,43,.4);display:none;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;animation:xmasPulse 2.4s ease-in-out infinite}
+    .xmas-badge.show{display:flex}
+    .xmas-badge:focus-visible{outline:3px solid #e8cf9a;outline-offset:2px}
+    @keyframes xmasPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .xmas-overlay{position:fixed;inset:0;z-index:2000;background:rgba(7,24,43,.74);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif}
+    .xmas-overlay.show{display:flex}
+    .xmas-card{position:relative;width:100%;max-width:360px;max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(170deg,#0a2540,#07182b 70%);border:1px solid #c8a45d;outline:1px solid rgba(200,164,93,.45);outline-offset:-7px;border-radius:20px;padding:32px 24px 24px;text-align:center;color:#fbf8f1;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:xmasPop .45s ease}
+    @keyframes xmasPop{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:none}}
+    .xmas-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;background:transparent;color:#e8cf9a;font-size:20px;cursor:pointer;border-radius:50%}
+    .xmas-close:focus-visible{outline:3px solid #e8cf9a;outline-offset:2px}
+    .xmas-kicker{letter-spacing:.35em;font-size:11px;color:#c8a45d;margin:0 0 8px}
+    .xmas-title{font-size:20px;font-weight:600;color:#f4e3bb;margin:0 0 16px;line-height:1.35}
+    .xmas-envelope{display:block;width:190px;height:118px;margin:8px auto 16px;padding:0;border:1px solid #c8a45d;border-radius:10px;background:linear-gradient(160deg,#fbf8f1,#f1ebdf);position:relative;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+    .xmas-envelope::before{content:'';position:absolute;inset:0;background:linear-gradient(155deg,#e8cf9a,#c8a45d);clip-path:polygon(0 0,100% 0,50% 58%);border-radius:10px 10px 0 0}
+    .xmas-seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b91c1c,#7f1d1d);color:#f4e3bb;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid #e8cf9a;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+    .xmas-hint{font-size:13px;color:#e8cf9a;margin:0}
+    .xmas-letter{display:none}
+    .xmas-card.opened .xmas-envelope,.xmas-card.opened .xmas-hint{display:none}
+    .xmas-card.opened .xmas-letter{display:block;animation:xmasPop .45s ease}
+    .xmas-letter img{width:104px;height:104px;object-fit:contain;display:block;margin:0 auto 8px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+    .xmas-body{font-size:15px;line-height:1.65;margin:0 0 16px;text-wrap:pretty}
+    .xmas-sign{font-size:14px;color:#e8cf9a;margin:0 0 20px}
+    .xmas-done{min-height:48px;padding:12px 28px;border:1px solid #e8cf9a;border-radius:999px;background:linear-gradient(160deg,#e8cf9a,#c8a45d);color:#07182b;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+    .xmas-done:focus-visible{outline:3px solid #fbf8f1;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){.xmas-badge,.xmas-card,.xmas-card.opened .xmas-letter{animation:none}}
+
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -1589,6 +1616,58 @@ function scanEggs(){
 }
 scanEggs();
 if(window.MutationObserver)new MutationObserver(scanEggs).observe(document.body,{childList:true,subtree:true});
+
+
+/* 12/25 聖誕祝福信：當天切到 Day 3 自動寄達一次，之後小信封可重看 */
+var XMAS_LETTERS=[
+ '聖誕快樂！雪地裡慢慢走，好吃的都吃到，今晚睡個好覺。',
+ '聖誕快樂！企鵝走路的樣子要看仔細，回來講給我聽。',
+ '聖誕快樂！我堆的雪人跟我一樣圓，祝你們笑得一樣開心。',
+ '聖誕快樂！天氣再冷，心裡也要暖暖的，記得喝熱的。',
+ '聖誕快樂！我在星星那邊陪你們看雪、看燈，平安回家。',
+ '聖誕快樂！慢慢來就好，美好的一天不用趕。',
+ '聖誕快樂！福氣跟著你們走，好運一整年。'];
+var xmasPreview=/[?&]xmas=1/.test(location.search);
+function isXmasDay(){var n=new Date();return xmasPreview||(n.getMonth()===11&&n.getDate()===25);}
+var xmasSender=null;
+try{xmasSender=parseInt(localStorage.getItem('hokkaido-xmas-sender-2026'),10);}catch(e){}
+if(!(xmasSender>=0&&xmasSender<IMGS.length)){xmasSender=Math.floor(Math.random()*IMGS.length);try{localStorage.setItem('hokkaido-xmas-sender-2026',String(xmasSender));}catch(e){}}
+if(xmasPreview)xmasSender=Math.floor(Math.random()*IMGS.length);
+var xmasBadge=document.createElement('button');xmasBadge.type='button';xmasBadge.className='xmas-badge';xmasBadge.textContent='✉️';
+xmasBadge.setAttribute('aria-label','打開聖誕祝福信');document.body.appendChild(xmasBadge);
+var xmasOverlay=document.createElement('div');xmasOverlay.className='xmas-overlay';
+xmasOverlay.innerHTML='<div class="xmas-card" role="dialog" aria-modal="true" aria-label="聖誕祝福信">'
+ +'<button type="button" class="xmas-close" aria-label="關閉">✕</button>'
+ +'<p class="xmas-kicker">MERRY CHRISTMAS</p><p class="xmas-title">有一封聖誕祝福信</p>'
+ +'<button type="button" class="xmas-envelope" aria-label="打開信封"><span class="xmas-seal">✦</span></button>'
+ +'<p class="xmas-hint">點信封打開</p>'
+ +'<div class="xmas-letter"><img alt=""><p class="xmas-body"></p><p class="xmas-sign"></p>'
+ +'<button type="button" class="xmas-done">收好祝福</button></div></div>';
+document.body.appendChild(xmasOverlay);
+var xmasCard=xmasOverlay.querySelector('.xmas-card');
+xmasOverlay.querySelector('.xmas-letter img').src=IMGS[xmasSender];
+xmasOverlay.querySelector('.xmas-letter img').alt=ALTS[xmasSender];
+xmasOverlay.querySelector('.xmas-body').textContent=XMAS_LETTERS[xmasSender];
+xmasOverlay.querySelector('.xmas-sign').textContent='—— 小精靈 '+NAMES[xmasSender]+' 敬上 🎄';
+function openXmas(){xmasCard.classList.remove('opened');xmasOverlay.classList.add('show');xmasOverlay.querySelector('.xmas-envelope').focus();}
+function closeXmas(){xmasOverlay.classList.remove('show');xmasBadge.focus();}
+xmasBadge.addEventListener('click',openXmas);
+xmasOverlay.querySelector('.xmas-envelope').addEventListener('click',function(){xmasCard.classList.add('opened');xmasOverlay.querySelector('.xmas-done').focus();});
+xmasOverlay.querySelector('.xmas-close').addEventListener('click',closeXmas);
+xmasOverlay.querySelector('.xmas-done').addEventListener('click',closeXmas);
+xmasOverlay.addEventListener('click',function(e){if(e.target===xmasOverlay)closeXmas();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&xmasOverlay.classList.contains('show'))closeXmas();});
+var xmasAutoDone=false;
+function maybeXmas(){
+ var active=isXmasDay()&&lastDay===3;
+ xmasBadge.classList.toggle('show',active);
+ if(!active||xmasAutoDone)return;
+ var shown=false;try{shown=localStorage.getItem('hokkaido-xmas-letter-2026')==='1';}catch(e){}
+ if(shown&&!xmasPreview){xmasAutoDone=true;return;}
+ xmasAutoDone=true;
+ setTimeout(function(){if(isXmasDay()&&lastDay===3){openXmas();if(!xmasPreview){try{localStorage.setItem('hokkaido-xmas-letter-2026','1');}catch(e){}}}},800);
+}
+setInterval(maybeXmas,600);maybeXmas();
 
 })();
 </script>
