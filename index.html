@@ -2006,6 +2006,15 @@ setInterval(maybeXmas,600);maybeXmas();
     <div class="fx-divider" aria-hidden="true"></div>
     <p class="fx-prod-label">常見商品（選了自動評估好價）</p>
     <div class="fx-products" id="fxProducts" role="group" aria-label="常見商品參考價"></div>
+    <label class="fx-field" for="fxCustomName">
+      <span class="fx-label">自訂品項（搜合理價格）</span>
+      <span class="fx-input-row"><input class="fx-input" id="fxCustomName" type="text" autocomplete="off" placeholder="例：草莓大福、UNIQLO 外套" aria-label="自訂品項名稱"></span>
+    </label>
+    <div class="fx-chips" id="fxSearchLinks" role="group" aria-label="搜尋合理價格"></div>
+    <label class="fx-field" for="fxRefJpy">
+      <span class="fx-label">查到的合理價 JPY（選填，評估好價）</span>
+      <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxRefJpy" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入搜尋到的參考價" aria-label="合理參考價日圓"></span>
+    </label>
     <label class="fx-field tw" for="fxTwPrice">
       <span class="fx-label">台灣售價（選填，評估 CP 值）</span>
       <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入台灣價格" aria-label="台灣售價台幣"></span>
@@ -2026,7 +2035,7 @@ setInterval(maybeXmas,600);maybeXmas();
 var FALLBACK_RATE=0.2047,FALLBACK_DATE='2026/12/19',STORE_KEY='hokkaido-fx-v1',PREF_KEY='hokkaido-fx-prefs-v1';
 var fab=document.getElementById('fxFab'),overlay=document.getElementById('fxOverlay'),
     closeBtn=document.getElementById('fxClose'),jpy=document.getElementById('fxJpy'),twd=document.getElementById('fxTwd'),
-    twPrice=document.getElementById('fxTwPrice'),effectiveEl=document.getElementById('fxEffective'),
+    twPrice=document.getElementById('fxTwPrice'),customName=document.getElementById('fxCustomName'),refJpy=document.getElementById('fxRefJpy'),searchLinks=document.getElementById('fxSearchLinks'),effectiveEl=document.getElementById('fxEffective'),
     verdictEl=document.getElementById('fxVerdict'),starsEl=document.getElementById('fxStars'),
     verdictLabel=document.getElementById('fxVerdictLabel'),verdictDetail=document.getElementById('fxVerdictDetail'),
     rateEl=document.getElementById('fxRate'),statusEl=document.getElementById('fxStatus'),refreshBtn=document.getElementById('fxRefresh');
@@ -2055,6 +2064,8 @@ try{
     if(prefs.taxMode==='10'||prefs.taxMode==='8'||prefs.taxMode==='none')taxMode=prefs.taxMode;
     if(prefs.twPrice)twPrice.value=prefs.twPrice;
     if(prefs.productId)productId=prefs.productId;
+    if(prefs.customName&&customName)customName.value=prefs.customName;
+    if(prefs.refJpy&&refJpy)refJpy.value=prefs.refJpy;
   }
 }catch(e){}
 
@@ -2072,7 +2083,7 @@ function effectiveJpy(){
   return j===null?null:j/taxFactor();
 }
 function savePrefs(){
-  try{localStorage.setItem(PREF_KEY,JSON.stringify({taxMode:taxMode,twPrice:twPrice.value,productId:productId}));}catch(e){}
+  try{localStorage.setItem(PREF_KEY,JSON.stringify({taxMode:taxMode,twPrice:twPrice.value,productId:productId,customName:customName?customName.value:'',refJpy:refJpy?refJpy.value:''}));}catch(e){}
 }
 function renderVerdict(effJpy,effTwd){
   verdictEl.className='fx-verdict';
@@ -2095,6 +2106,19 @@ function renderVerdict(effJpy,effTwd){
     starsEl.textContent='★★★★★'.slice(0,stars2)+'☆☆☆☆☆'.slice(0,5-stars2);
     verdictLabel.textContent=label2;
     verdictDetail.textContent=prod.name.replace(/^\S+\s/,'')+'（'+prod.unit+'）好價約 ¥'+fmt(prod.great,0)+' 以內、普通到 ¥'+fmt(prod.fair,0)+' · 現在 ¥'+fmt(j,0)+'（約 NT$'+fmt(effTwd,0)+'）';
+    return;
+  }
+  var ref=refJpy?parseVal(refJpy):null;
+  if(ref>0&&!(tw>0)){
+    var ratio=effJpy/ref,stars3,label3,cls3;
+    if(ratio<=0.85){stars3=5;label3='好價，值得買';cls3='good';}
+    else if(ratio<=1){stars3=4;label3='划算，可以買';cls3='good';}
+    else if(ratio<=1.15){stars3=3;label3='普通價';cls3='';}
+    else{stars3=1;label3='偏貴，再看看';cls3='bad';}
+    verdictEl.className='fx-verdict'+(cls3?' '+cls3:'');
+    starsEl.textContent='★★★★★'.slice(0,stars3)+'☆☆☆☆☆'.slice(0,5-stars3);
+    verdictLabel.textContent=label3;
+    verdictDetail.textContent=(customName&&customName.value.trim()?customName.value.trim()+' · ':'')+'合理價約 ¥'+fmt(ref,0)+' · 現在 ¥'+fmt(effJpy,0)+'（約 NT$'+fmt(effTwd,0)+'）';
     return;
   }
   if(tw===null||tw<=0){
@@ -2153,6 +2177,20 @@ function reformat(el,maxDec){
 jpy.addEventListener('input',function(){update('jpy');});
 twd.addEventListener('input',function(){update('twd');});
 twPrice.addEventListener('input',function(){savePrefs();update();});
+function renderSearchLinks(){
+  if(!searchLinks)return;
+  var q=customName?customName.value.trim():'';
+  searchLinks.innerHTML='';
+  if(!q){searchLinks.innerHTML='<span class="fx-note">輸入品項後，這裡會出現搜價連結</span>';return;}
+  [['Google 日本價格',q+' 価格 日本'],['Google 台灣價格',q+' 台灣 價格'],['價格.com',q+' site:kakaku.com']].forEach(function(item){
+    var a=document.createElement('a');a.className='fx-chip';a.target='_blank';a.rel='noopener noreferrer';
+    a.href='https://www.google.com/search?q='+encodeURIComponent(item[1]);a.textContent='🔍 '+item[0];
+    searchLinks.appendChild(a);
+  });
+}
+if(customName)customName.addEventListener('input',function(){savePrefs();renderSearchLinks();update();});
+if(refJpy){refJpy.addEventListener('input',function(){savePrefs();update();});refJpy.addEventListener('blur',function(){reformat(refJpy,0);savePrefs();});}
+renderSearchLinks();
 jpy.addEventListener('blur',function(){reformat(jpy,0);});
 twd.addEventListener('blur',function(){reformat(twd,2);});
 twPrice.addEventListener('blur',function(){reformat(twPrice,0);savePrefs();});
@@ -2178,7 +2216,8 @@ function syncProds(){
   if(!prodBox)return;
   prodBox.querySelectorAll('.fx-prod').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-prod')===productId?'true':'false');});
 }
-if(prodBox){
+if(prodBox&&!prodBox.dataset.built){
+  prodBox.dataset.built='1';prodBox.innerHTML='';
   PRODUCTS.forEach(function(prod){
     var b=document.createElement('button');b.type='button';b.className='fx-prod';
     b.setAttribute('data-prod',prod.id);b.setAttribute('aria-pressed','false');b.textContent=prod.name;
