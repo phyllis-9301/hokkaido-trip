@@ -729,6 +729,23 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
 p,li,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert p,.note,.soup-desc,.event-detail,.detail-box,.xmas-body{text-align:justify!important;text-justify:inter-ideograph!important;text-wrap:pretty}
 h1,h2,h3,h4,.soup-name,.t,button,a.detail-link,.map-nav-link{text-align:inherit}
 </style>
+
+<style id="transport-readability-v13">
+/* 交通動線易讀性：字距/行距/間隔/強調 */
+main .event-detail .detail-transport{padding:12px 14px!important}
+main .event-detail .detail-transport .detail-head{margin:0 0 6px!important;letter-spacing:.08em!important}
+main .event-detail .detail-transport p{font-size:14px!important;line-height:1.75!important;letter-spacing:.02em!important;text-align:left!important;color:#1e293b!important}
+main .event-detail .t-arrow{display:inline-block;margin:0 .35em;color:#6366f1;font-weight:700}
+main .event-detail .t-time{font-weight:700;color:#3730a3;font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+main .event-detail .t-fare{font-weight:700;color:#3730a3;white-space:nowrap;margin-left:.25em}
+main .event-detail .t-dur{font-weight:600;color:#4338ca;white-space:nowrap}
+@media (prefers-color-scheme:dark){
+ main .event-detail .detail-transport p{color:#e6edf2!important}
+ main .event-detail .t-time,main .event-detail .t-fare{color:#c7d2fe}
+ main .event-detail .t-dur{color:#a5b4fc}
+ main .event-detail .t-arrow{color:#a5b4fc}
+}
+</style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
 
@@ -1305,6 +1322,19 @@ h1,h2,h3,h4,.soup-name,.t,button,a.detail-link,.map-nav-link{text-align:inherit}
       return <>{parts.map((part, i) => <span key={i} className="clause">{part}</span>)}</>;
     };
 
+
+    // 交通文字強調：時間/票價/時長加粗，箭頭留間距
+    const TransportText = ({ text }) => {
+      const tokens = String(text).split(/(→|\d{1,2}:\d{2}|¥[\d,]+|\d+(?:–\d+)?分|\d+時\d+分|\d+小時)/g).filter(Boolean);
+      return <>{tokens.map((t,i)=>{
+        if(t==='→') return <span key={i} className="t-arrow">→</span>;
+        if(/^\d{1,2}:\d{2}$/.test(t)) return <span key={i} className="t-time">{t}</span>;
+        if(/^¥/.test(t)) return <span key={i} className="t-fare">{t}</span>;
+        if(/分$|小時$/.test(t)) return <span key={i} className="t-dur">{t}</span>;
+        return <span key={i}>{t}</span>;
+      })}</>;
+    };
+
     // --- 單一事件卡片元件 (支援觸控展開與打卡狀態保存) ---
     const MobileEventCard = ({ event, day }) => {
       const [isExpanded, setIsExpanded] = useState(false);
@@ -1388,7 +1418,7 @@ h1,h2,h3,h4,.soup-name,.t,button,a.detail-link,.map-nav-link{text-align:inherit}
                       <TrainIcon className="w-3.5 h-3.5 shrink-0" />
                       <span>交通動線</span>
                     </div>
-                    <p className="text-slate-700 leading-relaxed pl-4"><ClauseText text={event.transport} /></p>
+                    <p className="text-slate-700 leading-relaxed pl-4"><TransportText text={event.transport} /></p>
                   </div>
                 )}
 
