@@ -791,6 +791,9 @@ header p{text-align:center!important}
 .fx-effective.warn{color:#9f1239}
 .fx-swap{display:flex;align-items:center;justify-content:center;height:26px;color:#b08d4f;font-size:16px;line-height:1}
 .fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.fx-suggest{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.fx-suggest:empty{display:none}
+.fx-suggest button{flex:1 1 45%;min-height:44px;padding:8px;border:1px solid rgba(200,164,93,.55);border-radius:12px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
 .fx-chip{flex:1 1 0;text-align:center;text-decoration:none;box-sizing:border-box;min-height:44px;padding:8px 4px;border:1px solid rgba(200,164,93,.55);border-radius:999px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fx-divider{height:1px;margin:16px 0;background:linear-gradient(90deg,transparent,rgba(200,164,93,.55),transparent)}
 .fx-verdict{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(200,164,93,.45);border-radius:14px;background:#fbf8f1;text-align:center}
@@ -1999,12 +2002,13 @@ setInterval(maybeXmas,600);maybeXmas();
     </div>
     <div class="fx-divider" aria-hidden="true"></div>
     <label class="fx-field" for="fxCustomName">
-      <span class="fx-label">品項比價搜尋</span>
+      <span class="fx-label">品項比價（內建北海道熱買100商品）</span>
       <span class="fx-input-row"><input class="fx-input" id="fxCustomName" type="search" autocomplete="off" placeholder="輸入品項，例：草莓一盒、UNIQLO 外套" aria-label="輸入品項搜尋比價"></span>
     </label>
+    <div class="fx-suggest" id="fxSuggest" role="group" aria-label="商品建議"></div>
     <div class="fx-chips" id="fxSearchLinks" role="group" aria-label="搜尋合理價格"></div>
     <label class="fx-field" for="fxRefJpy">
-      <span class="fx-label">查到的合理價 JPY（選填，評估好價）</span>
+      <span class="fx-label">合理價 JPY（選品項自動填，評估好價）</span>
       <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxRefJpy" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入搜尋到的參考價" aria-label="合理參考價日圓"></span>
     </label>
     <label class="fx-field tw" for="fxTwPrice">
@@ -2019,7 +2023,7 @@ setInterval(maybeXmas,600);maybeXmas();
     <p class="fx-rate" id="fxRate"></p>
     <p class="fx-status" id="fxStatus" aria-live="polite"></p>
     <div class="fx-actions"><button type="button" class="fx-refresh" id="fxRefresh">↻ 更新匯率</button></div>
-    <p class="fx-note">免稅門檻：未稅 ¥5,000 起（同店同日）· 僅供估算，實際以刷卡／換匯匯率為準</p>
+    <p class="fx-note">內建100商品好價為約略參考（依品質/季節浮動）· 免稅門檻未稅 ¥5,000 起 · 僅供估算</p>
   </div>
 </div>
 <script>
@@ -2142,6 +2146,41 @@ function reformat(el,maxDec){
 jpy.addEventListener('input',function(){update('jpy');});
 twd.addEventListener('input',function(){update('twd');});
 twPrice.addEventListener('input',function(){savePrefs();update();});
+
+var FX_DB=[["白色戀人 12枚", "白色戀人 白い恋人 ishiya", 972, 450], ["白色戀人 18枚", "白色戀人 白い恋人", 1458, 650], ["白色戀人 36枚", "白色戀人 白い恋人", 2916, 1200], ["ROYCE 生巧克力", "royce 生巧克力 巧克力", 864, 550], ["ROYCE 洋芋片巧克力", "royce 洋芋片 巧克力", 864, 520], ["ROYCE 巧克力棒", "royce 巧克力", 648, 400], ["六花亭 草莓巧克力", "六花亭 草莓 巧克力", 700, 420], ["六花亭 奶油夾心餅乾 5入", "六花亭 夾心餅乾", 650, 400], ["六花亭 酒糖", "六花亭 酒糖", 600, 350], ["北菓樓 年輪蛋糕", "北菓樓 年輪蛋糕", 1200, 700], ["北菓樓 夢不思議泡芙", "北菓樓 泡芙", 250, 0], ["LeTAO 雙層乳酪蛋糕", "letao 乳酪蛋糕 起司蛋糕", 2160, 1100], ["LeTAO 起司餅乾", "letao 起司餅乾", 1080, 600], ["札幌農學校 牛奶餅乾 12枚", "札幌農學校 牛奶餅乾", 972, 500], ["札幌農學校 紅豆奶油夾心", "札幌農學校 紅豆 夾心", 300, 0], ["薯條三兄弟", "薯條三兄弟 jagapokkuru", 972, 550], ["Calbee 北海道薯條", "calbee 薯條", 600, 350], ["北海道玉米巧克力", "玉米巧克力", 600, 350], ["夕張哈密瓜果凍", "夕張 哈密瓜 果凍", 800, 450], ["夕張哈密瓜布丁", "夕張 哈密瓜 布丁", 600, 350], ["夕張哈密瓜一顆", "哈密瓜 夕張 メロン", 2980, 1500], ["草莓一盒", "草莓 いちご", 698, 350], ["櫻桃一盒", "櫻桃 櫻桃一盒 さくらんぼ", 1980, 900], ["葡萄一串", "葡萄 ぶどう", 1500, 700], ["水蜜桃一顆", "水蜜桃 桃", 800, 350], ["蘋果一顆", "蘋果 りんご", 300, 120], ["北海道牛奶 1L", "牛奶 牛乳", 280, 120], ["函館牛奶布丁", "牛奶布丁 布丁", 350, 0], ["十勝優格", "優格 ヨーグルト", 200, 90], ["北海道起司蛋糕", "起司蛋糕 乳酪蛋糕", 1800, 900], ["一幻拉麵禮盒", "一幻 拉麵", 1200, 650], ["札幌味噌拉麵禮盒", "味噌拉麵 拉麵", 1000, 550], ["湯咖哩調理包", "湯咖哩 咖哩", 600, 320], ["成吉思汗醬汁", "成吉思汗 醬汁", 500, 280], ["北海道昆布", "昆布", 1000, 550], ["乾干貝", "干貝 乾貝", 2500, 1400], ["鮭魚鬆", "鮭魚鬆 鮭魚", 800, 450], ["鮭魚卵醬油漬", "鮭魚卵", 3000, 1600], ["海膽一盒", "海膽 ウニ", 5000, 2600], ["帝王蟹腳", "帝王蟹 蟹", 8000, 4200], ["毛蟹", "毛蟹 蟹", 6000, 3200], ["扇貝一盒", "扇貝 干貝", 2000, 1100], ["北海道米 5kg", "米 北海道米", 3500, 900], ["十勝紅豆", "紅豆", 800, 400], ["北海道玉米罐頭", "玉米 罐頭", 300, 150], ["Sapporo Classic 350ml", "sapporo classic 啤酒", 250, 90], ["札幌啤酒 500ml", "札幌啤酒 啤酒", 300, 110], ["余市威士忌", "余市 威士忌", 3500, 1800], ["竹鶴威士忌", "竹鶴 威士忌", 4500, 2400], ["北海道葡萄酒", "葡萄酒 紅酒", 2000, 1100], ["哈密瓜酒", "哈密瓜酒", 1500, 800], ["梅酒 720ml", "梅酒", 1500, 750], ["清酒 720ml", "清酒 日本酒", 2000, 1100], ["LuLuLun 北海道面膜", "lululun 面膜", 1500, 750], ["雪肌精化妝水", "雪肌精 化妝水", 3500, 1800], ["肌研化妝水", "肌研 化妝水", 900, 450], ["專科洗面乳", "專科 洗面乳", 500, 250], ["Canmake 腮紅", "canmake 腮紅", 800, 380], ["KATE 眉筆", "kate 眉筆", 600, 300], ["KissMe 睫毛膏", "kissme 睫毛膏", 1200, 550], ["DHC 護唇膏", "dhc 護唇膏", 700, 320], ["休足時間", "休足時間", 600, 300], ["龍角散", "龍角散", 800, 420], ["EVE 止痛藥", "eve 止痛藥", 600, 300], ["合利他命", "合利他命", 3200, 1600], ["眼藥水", "眼藥水", 800, 380], ["Anessa 防曬乳", "anessa 防曬 防曬乳", 2500, 1200], ["雪肌粹洗面乳", "雪肌粹 洗面乳", 500, 260], ["馬油", "馬油", 1000, 520], ["薰衣草精油", "薰衣草 精油", 1500, 750], ["薰衣草香皂", "薰衣草 香皂 肥皂", 600, 300], ["北海道護手霜", "護手霜", 800, 400], ["UNIQLO 發熱衣", "uniqlo 發熱衣 heattech", 1290, 590], ["UNIQLO 輕羽絨外套", "uniqlo 羽絨 外套", 4990, 2490], ["GU 外套", "gu 外套", 2990, 1490], ["雪靴", "雪靴 靴子", 8000, 3500], ["保暖手套", "手套", 2000, 900], ["圍巾", "圍巾", 2500, 1100], ["毛帽", "毛帽 帽子", 2000, 900], ["羊毛襪", "羊毛襪 襪子", 1000, 450], ["帆布袋", "帆布袋", 1500, 700], ["UTme T恤", "utme t恤 uniqlo", 1990, 790], ["北一硝子玻璃杯", "北一硝子 玻璃杯", 2000, 1000], ["小樽音樂盒", "音樂盒 小樽", 3000, 1500], ["熊木雕", "熊 木雕", 2000, 1000], ["狐狸玩偶", "狐狸 玩偶", 1800, 900], ["雪人玩偶", "雪人 玩偶", 1500, 750], ["北海道限定 KitKat", "kitkat 巧克力", 800, 420], ["Pocky 夕張哈密瓜", "pocky 哈密瓜", 600, 320], ["Pretz 北海道玉米", "pretz 玉米", 600, 320], ["北海道牛奶糖", "牛奶糖", 500, 260], ["星巴克北海道杯", "星巴克 杯子 馬克杯", 2500, 1100], ["北海道限定帆布包", "帆布包", 2000, 900], ["旭山動物園玩偶", "旭山動物園 玩偶", 1800, 900], ["企鵝玩偶", "企鵝 玩偶", 1600, 800], ["北極熊玩偶", "北極熊 玩偶", 1800, 900], ["薰衣草乾燥花", "薰衣草 乾燥花", 1000, 500], ["富良野薰衣草枕", "薰衣草 枕頭", 2000, 1000], ["北海道起司", "起司 乳酪", 1200, 650], ["十勝起司蛋糕", "十勝 起司蛋糕", 1800, 900]];
+var suggestEl=document.getElementById('fxSuggest');
+function fxNorm(t){return String(t||'').toLowerCase().replace(/[\s　・·\-_/]/g,'');}
+function fxMatch(q){
+  var n=fxNorm(q); if(!n)return [];
+  return FX_DB.map(function(it){
+    var name=fxNorm(it[0]),keys=fxNorm(it[1]),score=0;
+    if(name===n)score=100; else if(name.indexOf(n)>=0)score=80; else if(keys.indexOf(n)>=0)score=60;
+    else if(n.length>=2&&name.indexOf(n.slice(0,2))>=0)score=30;
+    return {it:it,score:score};
+  }).filter(function(x){return x.score>0;}).sort(function(a,b){return b.score-a.score;}).slice(0,8);
+}
+function fxApply(it){
+  if(customName)customName.value=it[0];
+  if(refJpy)refJpy.value=fmt(it[2],0);
+  if(it[3]>0)twPrice.value=fmt(it[3],0);
+  savePrefs();renderSearchLinks();update();
+}
+function renderSuggest(){
+  if(!suggestEl)return;
+  var q=customName?customName.value.trim():'';
+  var ms=fxMatch(q); suggestEl.innerHTML='';
+  ms.forEach(function(x){
+    var b=document.createElement('button');b.type='button';
+    b.textContent=x.it[0]+' · 好價 ¥'+fmt(x.it[2],0);
+    b.addEventListener('click',function(){fxApply(x.it);suggestEl.innerHTML='';});
+    suggestEl.appendChild(b);
+  });
+  if(ms.length&&ms[0].score>=80){
+    var it=ms[0].it;
+    if(refJpy)refJpy.value=fmt(it[2],0);
+    if(it[3]>0)twPrice.value=fmt(it[3],0);
+  }
+}
 function renderSearchLinks(){
   if(!searchLinks)return;
   var q=customName?customName.value.trim():'';
@@ -2153,7 +2192,7 @@ function renderSearchLinks(){
     searchLinks.appendChild(a);
   });
 }
-if(customName)customName.addEventListener('input',function(){savePrefs();renderSearchLinks();update();});
+if(customName)customName.addEventListener('input',function(){renderSuggest();savePrefs();renderSearchLinks();update();});
 if(refJpy){refJpy.addEventListener('input',function(){savePrefs();update();});refJpy.addEventListener('blur',function(){reformat(refJpy,0);savePrefs();});}
 renderSearchLinks();
 jpy.addEventListener('blur',function(){reformat(jpy,0);});
