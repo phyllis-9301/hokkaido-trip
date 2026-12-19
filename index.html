@@ -234,7 +234,6 @@
     nav button span:last-child{font-size:11px!important;font-weight:500!important}
     /* 展開詳細內容：設計與字級（不依賴 Tailwind 即時生成） */
     main .event-detail{position:relative;padding:10px 12px 12px!important;border-top:1px solid #e7dfd2!important;background:rgba(251,248,241,.65)!important;color:#475569!important}
-    main .event-detail.has-egg{padding-bottom:38px!important}
     main .event-detail,main .event-detail .detail-box{box-sizing:border-box!important;width:100%!important}
     main .event-detail .detail-box{padding:10px 12px!important;border-radius:10px!important;border:1px solid #e2e8f0!important;margin:0 0 8px!important;background:#fff!important}
     main .event-detail .detail-transport{background:rgba(238,242,255,.85)!important;border-color:rgba(199,210,254,.8)!important}
@@ -1294,7 +1293,7 @@ function maybeEgg(box){
  b.appendChild(im);wrap.appendChild(msg);wrap.appendChild(b);
  if(kind==='sleep'){var z=document.createElement('span');z.className='egg-zzz';z.textContent='Z z';wrap.appendChild(z);}
  if(kind==='foot'){for(var k=0;k<4;k++){var p=document.createElement('span');p.className='egg-print';p.textContent='🐾';p.style.right=(44+k*26)+'px';p.style.animationDelay=(k*.45)+'s';box.appendChild(p);}}
- box.classList.add('has-egg');box.appendChild(wrap);
+ box.appendChild(wrap);
  b.addEventListener('click',function(e){
   e.stopPropagation();
   if(kind==='peek'){msg.textContent=NAMES[i]+'：被發現了！';msg.classList.add('show');setTimeout(function(){wrap.classList.add('gone');},650);return;}
