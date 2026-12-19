@@ -724,7 +724,9 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
 
 <style id="natural-fill-v10">
 /* Sun: text should naturally fill the full column width; no clause blocks jumping early */
-.clause,.clause-line{display:inline!important;max-width:none!important;vertical-align:baseline!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-break:strict!important}
+.clause{display:inline!important;max-width:none!important;vertical-align:baseline!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-break:strict!important}
+/* manual clause lines: break after punctuation as authored, natural letter-spacing */
+.clause-line{display:block!important;max-width:100%!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-break:strict!important;text-align:left!important;letter-spacing:.01em}
 .clause-line+.clause-line{margin-top:0!important}
 p,li,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert p,.note,.soup-desc,.event-detail,.detail-box,.xmas-body{text-align:left!important;text-justify:auto!important;letter-spacing:.01em;line-height:1.7!important;text-wrap:pretty}
 /* 例外：頁首小標/膠囊/頁尾維持原設計 */
