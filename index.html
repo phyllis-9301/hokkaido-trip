@@ -784,6 +784,7 @@ header p{text-align:center!important}
 .fx-input::placeholder{color:#c9bda3;font-weight:500}
 .fx-input:focus{outline:none}
 .fx-field:focus-within{border-color:#c8a45d;box-shadow:0 0 0 3px rgba(200,164,93,.22)}
+.fx-card>.fx-field{margin-top:12px}.fx-card>.fx-field:first-of-type{margin-top:0}.fx-input-row{align-items:center}.fx-clear{flex:0 0 auto;width:28px;height:28px;padding:0;border:none;border-radius:50%;background:rgba(200,164,93,.18);color:#8a6d35;font-family:inherit;font-size:14px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}.fx-clear.show{display:inline-flex}.fx-clear:focus-visible{outline:3px solid #e8cf9a;outline-offset:1px}
 .fx-tax{display:flex;gap:4px;margin:10px 0 0;padding:4px;border:1px solid rgba(200,164,93,.4);border-radius:999px;background:#f4efe4}
 .fx-tax-btn{flex:1 1 0;min-height:40px;padding:8px 2px;border:none;border-radius:999px;background:transparent;color:#7a7263;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;white-space:nowrap}
 .fx-tax-btn[aria-pressed="true"]{background:linear-gradient(160deg,#0a2540,#07182b);color:#f4e3bb;box-shadow:0 4px 12px rgba(7,24,43,.28)}
@@ -838,6 +839,7 @@ header p{text-align:center!important}
  .fx-tax{background:#0a1c30;border-color:rgba(200,164,93,.4)}
  .fx-tax-btn{color:#b8c4cc}
  .fx-tax-btn[aria-pressed="true"]{background:linear-gradient(160deg,#e8cf9a,#c8a45d);color:#07182b}
+ .fx-clear{background:rgba(200,164,93,.25);color:#e8cf9a}
  .fx-status{color:#b8c4cc}
  .fx-status a{color:#e8cf9a}
  .fx-chip{background:#f6eeda;color:#7a5c2e;border-color:rgba(200,164,93,.7)}
@@ -1972,7 +1974,7 @@ setInterval(maybeXmas,600);maybeXmas();
     <h2 class="fx-title" id="fxTitle">匯率換算 · CP 值</h2>
     <label class="fx-field" for="fxJpy">
       <span class="fx-label">日本標價（含稅）JPY</span>
-      <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxJpy" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-label="日本標價日圓"></span>
+      <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxJpy" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-label="日本標價日圓"><button type="button" class="fx-clear" data-clear="fxJpy" aria-label="清除日本價格">✕</button></span>
     </label>
     <div class="fx-ocr" role="group" aria-label="拍照辨識價格">
       <button type="button" class="fx-ocr-btn" id="fxOcrCamera">📷 拍照辨識價格</button>
@@ -1992,7 +1994,7 @@ setInterval(maybeXmas,600);maybeXmas();
     <div class="fx-swap" aria-hidden="true">⇅</div>
     <label class="fx-field twd" for="fxTwd">
       <span class="fx-label">換算台幣 TWD</span>
-      <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwd" type="text" inputmode="decimal" autocomplete="off" aria-label="換算台幣金額"></span>
+      <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwd" type="text" inputmode="decimal" autocomplete="off" aria-label="換算台幣金額"><button type="button" class="fx-clear" data-clear="fxTwd" aria-label="清除台幣金額">✕</button></span>
     </label>
     <div class="fx-chips" role="group" aria-label="常用日圓金額">
       <button type="button" class="fx-chip" data-jpy="1000">¥1,000</button>
@@ -2003,17 +2005,17 @@ setInterval(maybeXmas,600);maybeXmas();
     <div class="fx-divider" aria-hidden="true"></div>
     <label class="fx-field" for="fxCustomName">
       <span class="fx-label">品項比價（內建200+商品·依行程景點）</span>
-      <span class="fx-input-row"><input class="fx-input" id="fxCustomName" type="search" autocomplete="off" placeholder="輸入品項，例：草莓一盒、UNIQLO 外套" aria-label="輸入品項搜尋比價"></span>
+      <span class="fx-input-row"><input class="fx-input" id="fxCustomName" type="search" autocomplete="off" placeholder="輸入品項，例：草莓一盒、UNIQLO 外套" aria-label="輸入品項搜尋比價"><button type="button" class="fx-clear" data-clear="fxCustomName" aria-label="清除品項">✕</button></span>
     </label>
     <div class="fx-suggest" id="fxSuggest" role="group" aria-label="商品建議"></div>
     <div class="fx-chips" id="fxSearchLinks" role="group" aria-label="搜尋合理價格"></div>
     <label class="fx-field" for="fxRefJpy">
       <span class="fx-label">合理價 JPY（選品項自動填，評估好價）</span>
-      <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxRefJpy" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入搜尋到的參考價" aria-label="合理參考價日圓"></span>
+      <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxRefJpy" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入搜尋到的參考價" aria-label="合理參考價日圓"><button type="button" class="fx-clear" data-clear="fxRefJpy" aria-label="清除合理價">✕</button></span>
     </label>
     <label class="fx-field tw" for="fxTwPrice">
       <span class="fx-label">台灣售價（選填，評估 CP 值）</span>
-      <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入台灣價格" aria-label="台灣售價台幣"></span>
+      <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入台灣價格" aria-label="台灣售價台幣"><button type="button" class="fx-clear" data-clear="fxTwPrice" aria-label="清除台灣售價">✕</button></span>
     </label>
     <div class="fx-verdict" id="fxVerdict" aria-live="polite">
       <div class="fx-stars" id="fxStars">☆☆☆☆☆</div>
@@ -2138,6 +2140,7 @@ function update(from){
     effectiveEl.textContent='免稅後 ¥'+fmt(effJpy,0)+' · 已達免稅門檻';
   }
   renderVerdict(effJpy,effTwd);
+  if(window.__fxSyncClear)window.__fxSyncClear();
 }
 function reformat(el,maxDec){
   var n=parseVal(el);
@@ -2195,6 +2198,10 @@ function renderSearchLinks(){
 }
 if(customName)customName.addEventListener('input',function(){renderSuggest();savePrefs();renderSearchLinks();update();});
 if(refJpy){refJpy.addEventListener('input',function(){savePrefs();update();});refJpy.addEventListener('blur',function(){reformat(refJpy,0);savePrefs();});}
+function syncClear(){document.querySelectorAll('.fx-clear').forEach(function(b){var el=document.getElementById(b.dataset.clear);b.classList.toggle('show',!!(el&&el.value));});}
+document.querySelectorAll('.fx-clear').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var el=document.getElementById(b.dataset.clear);if(!el)return;el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));syncClear();el.focus();});});
+['fxJpy','fxTwd','fxCustomName','fxRefJpy','fxTwPrice'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',syncClear);});
+window.__fxSyncClear=syncClear;syncClear();
 renderSearchLinks();
 jpy.addEventListener('blur',function(){reformat(jpy,0);});
 twd.addEventListener('blur',function(){reformat(twd,2);});
