@@ -367,7 +367,15 @@ a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid 
     .clause{display:inline-block;max-width:100%;vertical-align:top;
       white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
     .clause-line{display:block;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
-</style></head><body><a class="back-link" href="index.html">← 返回行程表</a>
+</style>
+<style id="natural-fill-v10">
+/* Sun: text should naturally fill the full column width; no clause blocks jumping early */
+.clause,.clause-line{display:inline!important;max-width:none!important;vertical-align:baseline!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-break:strict!important}
+.clause-line+.clause-line{margin-top:0!important}
+p,li,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert p,.note,.soup-desc,.event-detail,.detail-box,.xmas-body{text-align:justify!important;text-justify:inter-ideograph!important;text-wrap:pretty}
+h1,h2,h3,h4,.soup-name,.t,button,a.detail-link,.map-nav-link{text-align:inherit}
+</style>
+</head><body><a class="back-link" href="index.html">← 返回行程表</a>
 <h1><span class="nb">円山ピカンティ</span> <span class="nb">湯咖喱菜單</span></h1>
 <main>
 <p class="note"><span class="clause"><span class="nb">先想好湯底・辣度・主菜</span>，</span><span class="clause"><span class="nb">入座直接點</span>。</span><span class="sub"><span class="clause">現做約 <span class="nb">30–45 分鐘</span>。</span></span></p>
