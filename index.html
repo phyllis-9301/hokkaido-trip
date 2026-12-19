@@ -2185,7 +2185,8 @@ function renderSearchLinks(){
   if(!searchLinks)return;
   var q=customName?customName.value.trim():'';
   searchLinks.innerHTML='';
-  if(!q){searchLinks.innerHTML='<span class="fx-note">輸入品項後，這裡會出現搜價連結</span>';return;}
+  if(!q||fxMatch(q).length){searchLinks.style.display='none';searchLinks.setAttribute('aria-hidden','true');return;}
+  searchLinks.style.display='';searchLinks.removeAttribute('aria-hidden');
   [['Google 日本價格',q+' 価格 日本'],['Google 台灣價格',q+' 台灣 價格'],['價格.com',q+' site:kakaku.com']].forEach(function(item){
     var a=document.createElement('a');a.className='fx-chip';a.target='_blank';a.rel='noopener noreferrer';
     a.href='https://www.google.com/search?q='+encodeURIComponent(item[1]);a.textContent='🔍 '+item[0];
