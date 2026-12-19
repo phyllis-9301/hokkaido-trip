@@ -1454,7 +1454,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     }
 
     function App() {
-      const [activeDay, setActiveDay] = useState(1);
+      const [activeDay, setActiveDay] = useState(/[?&]xmas=1/.test(window.location.search) ? 3 : 1);
       const currentDayData = itineraryData.find(d => d.day === activeDay) || itineraryData[0];
 
       return (
@@ -1568,7 +1568,7 @@ function byDay(){var btns=document.querySelectorAll('nav button'),day=1;
  if(day!==lastDay){lastDay=day;hidden=false;}setMascot([0,1,2,3,4][day-1]);}
 if(MODE==='index'){byDay();
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('nav button'))setTimeout(byDay,60);});
- if(window.MutationObserver)new MutationObserver(function(){byDay();}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+ if(window.MutationObserver)new MutationObserver(function(){byDay();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 }else byDate();
 btn.addEventListener('click',function(){
  if(hidden){hidden=false;showMascot(duty);}else if(Math.random()<0.25){hidden=true;showMascot(Math.random()<0.5?5:6);}
@@ -1631,7 +1631,7 @@ var xmasPreview=/[?&]xmas=1/.test(location.search);
 function isXmasDay(){var n=new Date();return xmasPreview||(n.getMonth()===11&&n.getDate()===25);}
 var xmasSender=null;
 try{xmasSender=parseInt(localStorage.getItem('hokkaido-xmas-sender-2026'),10);}catch(e){}
-if(!(xmasSender>=0&&xmasSender<IMGS.length)){xmasSender=Math.floor(Math.random()*IMGS.length);try{localStorage.setItem('hokkaido-xmas-sender-2026',String(xmasSender));}catch(e){}}
+if(!(xmasSender>=0&&xmasSender<IMGS.length)){xmasSender=Math.floor(Math.random()*IMGS.length);if(!xmasPreview){try{localStorage.setItem('hokkaido-xmas-sender-2026',String(xmasSender));}catch(e){}}}
 if(xmasPreview)xmasSender=Math.floor(Math.random()*IMGS.length);
 var xmasBadge=document.createElement('button');xmasBadge.type='button';xmasBadge.className='xmas-badge';xmasBadge.textContent='✉️';
 xmasBadge.setAttribute('aria-label','打開聖誕祝福信');document.body.appendChild(xmasBadge);
@@ -1659,6 +1659,7 @@ xmasOverlay.addEventListener('click',function(e){if(e.target===xmasOverlay)close
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&xmasOverlay.classList.contains('show'))closeXmas();});
 var xmasAutoDone=false;
 function maybeXmas(){
+ if(MODE==='index')byDay();
  var active=isXmasDay()&&lastDay===3;
  xmasBadge.classList.toggle('show',active);
  if(!active||xmasAutoDone)return;
