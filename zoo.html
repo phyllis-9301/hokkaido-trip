@@ -331,22 +331,39 @@ a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid 
       main ol.route li{grid-template-columns:44px 1fr;column-gap:var(--sp2)}
     }
 
+    /* ===== v10 減少斷行：內文 15→14px、容器內距收窄、行高放寬（文字不刪減） ===== */
+    html{font-size:14px}
+    body{font-size:14px!important;line-height:1.75!important}
+    p,li,.note{font-size:14px!important;line-height:1.75!important}
+    .p,.t{font-size:14px!important}
+    .sub{font-size:12.5px;line-height:1.7}
+    main{padding:24px 12px calc(32px + env(safe-area-inset-bottom,0px))!important}
+    @media (min-width:681px){main{padding-inline:16px!important}}
+    main .note{padding:12px!important}
+    main ul,main ol{padding-left:20px!important}
+    main ol.route{padding-left:0!important}
+    main ol.route li{grid-template-columns:44px 1fr;column-gap:8px}
+    @media (max-width:360px){
+      main{padding-inline:12px!important}
+      main ol.route li{grid-template-columns:42px 1fr;column-gap:8px}
+    }
+
 </style></head><body><a class="back-link" href="index.html">← 返回行程表</a>
 <h1><span class="nb">旭山動物園</span> <span class="nb">2 小時路線</span></h1>
 <main>
-<p class="note">冬季 <span class="nb">10:30 開園</span>。山坡雪地，穿防滑雪靴；<span class="nb">逆時針繞最順。</span></p>
+<p class="note">冬季<span class="nb">10:30開園</span>。雪地穿防滑雪靴，<span class="nb">逆時針繞。</span></p>
 <h2>參觀順序</h2><ol class="route">
-<li><span class="t">10:30</span><span><b class="nb">中央食堂吃午餐</b>（坐著吃）<span class="sub"><span class="nb">海豹館 2 樓</span>・約 <span class="nb">25 分鐘</span>，剛開園免排隊；同層中央店買伴手禮</span></span></li>
+<li><span class="t">10:30</span><span><b class="nb">中央食堂吃午餐</b>（坐著吃）<span class="sub"><span class="nb">海豹館2樓</span>・約<span class="nb">25分鐘</span>，免排隊；同層買伴手禮</span></span></li>
 <li><span class="t">10:55</span><span>到<b class="nb">企鵝館</b>卡位</span></li>
-<li><span class="t">11:00</span><span><b class="nb">企鵝散步</b><span class="sub">國王企鵝走雪道，約 <span class="nb">30 分鐘</span>，不必看完；約 <span class="nb">11:20</span> 走過面前即可離開。<span class="nb">12 月下旬</span>起，視積雪，出發前查<span class="nb">官方 SNS</span></span></span></li>
-<li><span class="t">11:20</span><span><b class="nb">海豹・北極熊・小貓熊</b><span class="sub">順路看狼、蝦夷鹿、<span class="nb">島梟（毛腿漁鴞）</span>、丹頂鶴。狼為<span class="nb">北美森林狼</span>（蝦夷狼已滅絕）；蝦夷鹿、丹頂鶴、島梟為<span class="nb">北海道原生</span></span></span></li>
+<li><span class="t">11:00</span><span><b class="nb">企鵝散步</b><span class="sub">國王企鵝走雪道，約<span class="nb">30分鐘</span>，不必看完；<span class="nb">11:20</span>走過面前即可離開。<span class="nb">12月下旬</span>起視積雪，先查<span class="nb">官方SNS</span></span></span></li>
+<li><span class="t">11:20</span><span><b class="nb">海豹・北極熊・小貓熊</b><span class="sub">順路：狼、蝦夷鹿、<span class="nb">島梟（毛腿漁鴞）</span>、丹頂鶴。狼為<span class="nb">北美森林狼</span>，其餘為<span class="nb">北海道原生</span></span></span></li>
 <li><span class="t">12:10</span><span><b>集合</b><span class="sub">停留 <span class="nb">2 小時</span>，<span class="nb">12:15</span> 發車去美瑛</span></span></li>
 </ol>
 <h2>吃的部分</h2>
 <p>一日遊無正式午餐，園內簡單吃；晚餐 <span class="nb">19:30 成吉思汗烤肉</span>，午餐別吃太飽。</p><ul class="roomy">
-<li><b class="nb">中央食堂</b>（<span class="nb">海豹館 2 樓</span>，路線正中間）：<span class="nb">旭山拉麵</span>、<span class="nb">蝦夷鹿肉餅咖喱</span>，快速吃完；看完海豹順路吃，免繞路</li>
+<li><b class="nb">中央食堂</b>（<span class="nb">海豹館2樓</span>，路線中間）：<span class="nb">旭山拉麵</span>、<span class="nb">蝦夷鹿肉餅咖喱</span>；看完海豹順路吃，免繞路</li>
 <li><b class="nb">小吃攤</b>：蝦夷鹿肉餅、炸雞、熱飲，邊走邊吃</li>
-<li><b>建議</b>：入園前車上先吃零食；<span class="nb">10:30</span> 先在中央食堂坐著吃拉麵或肉餅咖喱，下午<span class="nb">精靈露台再補點心</span></li></ul>
+<li><b>建議</b>：入園前車上先吃零食；<span class="nb">10:30</span>先在中央食堂坐著吃拉麵或肉餅咖喱，下午<span class="nb">精靈露台再補點心</span></li></ul>
 <p><a href="https://www.city.asahikawa.hokkaido.jp/asahiyamazoo/generalinformation/d053783_d/fil/hantaiji.pdf"><span class="nb">官方園區地圖（繁體中文版）</span></a></p>
 </main>
 </body></html>

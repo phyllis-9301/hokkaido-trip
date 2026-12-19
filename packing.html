@@ -903,6 +903,79 @@
       .case{padding:var(--s4) var(--s3)!important}
     }
 
+    /* ===== v10 版面調整（390px 手機）：字級適度縮小、內距收窄增加文字寬度、
+       行高舒適；文字內容不刪減。內容寬 358→366px，卡片內寬約 +12px。 ===== */
+    .wrap{padding-inline:12px!important}
+    body{font-size:14.5px!important;line-height:1.7!important}
+    p,li{font-size:14.5px!important;line-height:1.7!important}
+    h1{font-size:23px!important}
+    h2{font-size:19px!important}
+    h3,.case h3,.group-head h3{font-size:15px!important}
+    .carryon .big,.vjw-head .big{font-size:16px!important}
+    header{padding:28px 0!important;margin-bottom:20px!important}
+    header .lede{font-size:14.5px!important;line-height:1.7!important;margin-bottom:12px!important}
+    section{margin-bottom:28px!important}
+    .sec-head{margin-bottom:12px!important}
+    .sec-head .sub,.group-head .g-sub{font-size:13.5px!important;line-height:1.65!important}
+    .total,.carryon-tag,.vjw-tag{font-size:11.5px!important;padding:4px 10px!important}
+    .alert{font-size:13.5px!important;line-height:1.65!important;padding:12px 14px!important;margin-bottom:20px!important}
+    .alert p{font-size:13.5px!important}
+    .card,.case,.carryon,.vjw,.progress-bar,.return-card{padding:14px!important}
+    .case{padding:14px 12px!important}
+    .cases{gap:8px!important}
+    .case .owner,.case .note{font-size:13.5px!important;line-height:1.65!important}
+    .target{font-size:22px!important}
+    .target small{font-size:12.5px!important}
+    .target-label,.vjw-field dt,.carryon-piece .p-count{font-size:11.5px!important}
+    .bc-note{font-size:13.5px!important;padding:8px 10px!important}
+    .carryon-head,.vjw-head{margin-bottom:12px!important}
+    .carryon-pieces{gap:6px!important}
+    .carryon-piece,.split-case,.vjw-field{padding:10px!important}
+    .carryon-piece .p-name,.split-case .s-name{font-size:14.5px!important}
+    .carryon-piece .p-size{font-size:14px!important}
+    .carryon-piece .p-desc{font-size:13.5px!important;line-height:1.65!important}
+    .carryon-plus{font-size:16px!important}
+    .carryon-rules{margin-top:12px!important}
+    .carryon-rules li{font-size:13px!important;line-height:1.65!important;padding:7px 0 7px 16px!important}
+    .carryon-note,.return-note,.vjw-lede{font-size:13.5px!important;line-height:1.65!important}
+    .vjw-lede{margin-bottom:12px!important}
+    .vjw-link{font-size:14.5px!important;padding:11px 20px!important;margin-bottom:12px!important}
+    .vjw-fields,.split-cases{gap:8px!important}
+    .vjw-field dd{font-size:14.5px!important;line-height:1.6!important}
+    .vjw-field dd small{font-size:12.5px!important;line-height:1.6!important}
+    .copy-btn{font-size:13px!important;padding:8px 12px!important}
+    .rrow{grid-template-columns:68px minmax(0,1fr) auto;gap:8px!important;padding:10px 0!important}
+    .rrow .who,.rrow .kg{font-size:14.5px!important}
+    .rrow .who small{font-size:12.5px!important;line-height:1.6!important}
+    .rrow .what{font-size:13.5px!important;line-height:1.65!important}
+    .split-case .s-kg{font-size:18px!important}
+    .split-case .s-note{font-size:12.5px!important;line-height:1.6!important}
+    .split-note{font-size:13px!important;line-height:1.65!important}
+    .progress-bar{padding:12px 14px!important;margin-bottom:12px!important}
+    .progress-top .count{font-size:16px!important}
+    .progress-top .hint{font-size:12.5px!important}
+    button,.progress-actions button{font-size:13.5px!important;padding:8px 14px!important}
+    .track{margin-top:10px!important}
+    .group{margin-bottom:12px!important}
+    .group-head{padding:12px 14px!important}
+    .group-head .g-count{font-size:14px!important}
+    ul.items{padding:6px!important}
+    label.item{gap:10px!important;padding:10px 6px!important;min-height:48px}
+    label.item input[type="checkbox"]{width:26px;height:26px}
+    label.item input[type="checkbox"]:checked::after{left:8px;top:3px}
+    .item-text .name{font-size:14.5px!important;line-height:1.6!important}
+    .item-text .detail{font-size:13.5px!important;line-height:1.65!important}
+    .item-note{font-size:13.5px!important;line-height:1.65!important;margin:12px 12px 6px!important;padding:10px 12px!important}
+    .done-msg,.group-done{font-size:13.5px!important}
+    .group-done{padding:10px 14px!important}
+    .card:has(>ol.steps){padding:14px 12px!important}
+    ol.steps{padding:4px 0!important}
+    ol.steps li{gap:10px!important;padding:12px 0!important}
+    ol.steps li::before{width:28px;height:28px;font-size:14px}
+    ol.steps p{font-size:14.5px!important;line-height:1.7!important}
+    footer{font-size:12.5px!important;line-height:1.65!important;margin-top:20px!important}
+    .back-link{font-size:13.5px!important;margin:12px 12px 0!important;padding:8px 14px!important}
+
 </style>
 </head>
 <body>
@@ -1018,14 +1091,14 @@
           <div class="p-count">1 件</div>
           <h3 class="p-name">手提行李</h3>
           <p class="p-size">尺寸小於 <span class="keep">54×38×23 公分</span></p>
-          <p class="p-desc">含輪子、把手等外部突出物。</p>
+          <p class="p-desc">含輪子、把手等<span class="keep">外部突出物。</span></p>
         </article>
         <div class="carryon-plus" aria-hidden="true">＋</div>
         <article class="carryon-piece">
           <div class="p-count">1 件</div>
           <h3 class="p-name">個人隨身物品</h3>
           <p class="p-size">官網未公布固定尺寸</p>
-          <p class="p-desc">如手提包、電腦包或<b>免稅商品</b>。工作人員會量大小、數量與重量並貼<b>黃色標籤</b>；以能放進<span class="keep">前方座椅下方</span>的小包為準。</p>
+          <p class="p-desc">如手提包、電腦包或<b class="keep">免稅商品</b>。工作人員會量大小、數量與重量並貼<b class="keep">黃色標籤</b>；以能放進<span class="keep">前方座椅下方</span>的小包為準。</p>
         </article>
       </div>
       <ul class="carryon-rules">
@@ -1048,7 +1121,7 @@
 
     <div class="card return-card">
       <div class="rrow">
-        <div class="who">30 kg<small>的人 · 拆兩件託運</small></div>
+        <div class="who">30 kg<small>的人 · <span class="keep">拆兩件託運</span></small></div>
         <div class="bar split" aria-hidden="true"><i style="width:69%"></i><i style="width:31%"></i></div>
         <div class="kg">合計 ≤ 29 <small>kg</small></div>
         <div class="what">
@@ -1123,7 +1196,7 @@
     <div class="group" data-group>
       <div class="group-head">
         <h3>隨身包／登機箱</h3>
-        <span class="g-sub">2 件合計 <span class="keep">≤ 10 kg</span> · 背包、免稅商品<span class="keep">各算一件</span></span>
+        <span class="g-sub">2 件合計 <span class="keep">≤ 10 kg</span> · <span class="keep">背包、免稅商品各算一件</span></span>
         <span class="g-count" data-count></span>
       </div>
       <p class="item-note">出發日穿便鞋搭機，雪靴放隨身行李，<span class="keep">接機包車上換雪靴</span>。</p>
@@ -1191,9 +1264,9 @@
     </div>
     <div class="card">
       <ol class="steps">
-        <li><p>先決定 A、B、C 箱各歸誰，箱子貼上持有人的名字。</p></li>
+        <li><p>先決定 A、B、C 箱各歸誰，箱子貼上<span class="keep">持有人的名字。</span></p></li>
         <li><p>重的進 <b>A 箱</b>，B、C 箱只放衣服這種輕的。</p></li>
-        <li><p>出發前秤好三箱，留 <b class="keep">0.5 kg</b> 緩衝；超重先線上加購，機場每公斤 <span class="keep">NT$500</span>。</p></li>
+        <li><p>出發前秤好三箱，留 <b class="keep">0.5 kg</b> 緩衝；超重先<span class="keep">線上加購</span>，機場每公斤 <span class="keep">NT$500</span>。</p></li>
         <li><p>回程前一晚在飯店秤重，重的往 <b class="keep">30 kg</b> 那組挪。</p></li>
       </ol>
     </div>

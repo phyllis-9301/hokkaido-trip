@@ -331,6 +331,27 @@ a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid 
       main ol.route li{grid-template-columns:44px 1fr;column-gap:var(--sp2)}
     }
 
+    /* ===== v10 斷行優化：內文15→14px、容器內距收窄加寬文字、行高舒適（文字不精簡） ===== */
+    html{font-size:14px!important}
+    body{font-size:14px!important;line-height:1.7!important}
+    p,li,.note{font-size:14px!important;line-height:1.7!important}
+    h1{font-size:clamp(21px,6vw,23px)!important;line-height:1.4!important}
+    h2{font-size:18px!important;line-height:1.45!important}
+    h3{font-size:15px!important}
+    small,.sub,.tag{font-size:12px!important;line-height:1.6!important}
+    .p,.t{font-size:14px!important}
+    .back-link{font-size:13px!important;
+      margin:var(--sp4) 0 0 max(12px,calc(50% - 308px))!important}
+    body>h1{padding:var(--sp6) 12px!important}
+    main{padding:20px 12px calc(28px + env(safe-area-inset-bottom,0px))!important}
+    @media (min-width:681px){main{padding-inline:var(--sp4)!important}}
+    main .note{padding:12px!important}
+    main ul,main ol{padding-left:20px!important}
+    main ul.spice{gap:var(--sp2)}
+    main ul.spice li{grid-template-columns:24px 1fr;column-gap:6px}
+    main ul.dishes li{gap:12px}
+    @media (max-width:360px){main{padding-inline:12px!important}}
+
 </style></head><body><a class="back-link" href="index.html">← 返回行程表</a>
 <h1><span class="nb">円山ピカンティ</span> <span class="nb">湯咖喱菜單</span></h1>
 <main>
@@ -362,6 +383,6 @@ a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid 
 <li><span class="nb">成吉思汗咖喱</span><span class="p">¥1,820</span></li>
 <li><span class="nb">基本雞腿</span><span class="p">¥1,150</span></li>
 <li><span class="nb">基本蔬菜</span><span class="p">¥1,150</span></li></ul>
-<p class="note addr"><b>地址</b>　<span class="nb">札幌市中央区大通西28丁目1-2</span> <span class="nb">円山公園ビル1F</span><span class="sub">圓山公園站步行約 <span class="nb">3 分鐘</span></span></p>
+<p class="note addr"><b>地址</b>　<span class="nb">札幌市中央区大通西28丁目1-2</span><span class="sub"><span class="nb">円山公園ビル1F</span>・圓山公園站步行約 <span class="nb">3 分鐘</span></span></p>
 </main>
 </body></html>
