@@ -759,6 +759,78 @@ header .wrap,.wrap{width:100%!important;box-sizing:border-box!important}
 .lede,.alert{width:100%!important;box-sizing:border-box!important}
 header p{text-align:center!important}
 </style>
+
+<style id="fx-converter-v2">
+/* 匯率換算器＋CP值評估：午夜藍＋香檳金＋象牙白，與全站設計統一 */
+.fx-fab{position:fixed;left:max(16px,env(safe-area-inset-left,0px),calc((100vw - 448px)/2 + 16px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:1000;min-width:44px;min-height:44px;padding:10px 14px;border:1px solid #c8a45d;border-radius:999px;background:linear-gradient(160deg,#0a2540,#07182b);color:#f4e3bb;font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1.35;cursor:pointer;box-shadow:0 8px 22px rgba(7,24,43,.35),inset 0 0 0 1px rgba(200,164,93,.18);-webkit-tap-highlight-color:transparent}
+.fx-fab:focus-visible{outline:3px solid #e8cf9a;outline-offset:2px}
+.fx-overlay{position:fixed;inset:0;z-index:2100;background:rgba(7,24,43,.74);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;font-family:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;box-sizing:border-box}
+.fx-overlay.show{display:flex}
+.fx-card{position:relative;width:100%;max-width:360px;max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:linear-gradient(180deg,#fffdf8,#fbf8f1);border:1px solid rgba(200,164,93,.65);outline:1px solid rgba(200,164,93,.28);outline-offset:-7px;border-radius:20px;padding:22px 20px 16px;color:#10283c;box-shadow:0 18px 44px rgba(7,24,43,.4);animation:fxPop .3s ease}
+@keyframes fxPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.fx-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;background:transparent;color:#8a6d35;font-size:20px;line-height:1;cursor:pointer;border-radius:50%;font-family:inherit}
+.fx-close:focus-visible,.fx-chip:focus-visible,.fx-refresh:focus-visible,.fx-tax-btn:focus-visible{outline:3px solid #e8cf9a;outline-offset:2px}
+.fx-kicker{margin:0 0 4px!important;text-align:center!important;font-size:11px;font-weight:600;letter-spacing:.35em;text-indent:.35em;color:#b08d4f;line-height:1.35!important}
+.fx-title{margin:0 0 14px!important;text-align:center;font-size:20px;font-weight:700;letter-spacing:.08em;color:#10283c;line-height:1.35!important}
+.fx-field{display:block;box-sizing:border-box;width:100%;padding:9px 14px 11px;border:1px solid rgba(200,164,93,.4);border-radius:14px;background:#fffdf8}
+.fx-field.twd{background:#f6eeda}
+.fx-field.tw{padding:8px 14px 10px}
+.fx-label{display:block;margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8a6d35;line-height:1.4}
+.fx-input-row{display:flex;align-items:baseline;gap:6px}
+.fx-symbol{font-size:15px;font-weight:700;color:#8a6d35;white-space:nowrap}
+.fx-input{flex:1 1 auto;min-width:0;width:100%;border:none;background:transparent;padding:0;margin:0;font-family:inherit;font-size:23px;font-weight:700;line-height:1.35;color:#10283c;font-variant-numeric:tabular-nums;letter-spacing:.01em;user-select:text;-webkit-user-select:text}
+.fx-field.tw .fx-input{font-size:19px}
+.fx-input::placeholder{color:#c9bda3;font-weight:500}
+.fx-input:focus{outline:none}
+.fx-field:focus-within{border-color:#c8a45d;box-shadow:0 0 0 3px rgba(200,164,93,.22)}
+.fx-tax{display:flex;gap:4px;margin:10px 0 0;padding:4px;border:1px solid rgba(200,164,93,.4);border-radius:999px;background:#f4efe4}
+.fx-tax-btn{flex:1 1 0;min-height:40px;padding:8px 2px;border:none;border-radius:999px;background:transparent;color:#7a7263;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;white-space:nowrap}
+.fx-tax-btn[aria-pressed="true"]{background:linear-gradient(160deg,#0a2540,#07182b);color:#f4e3bb;box-shadow:0 4px 12px rgba(7,24,43,.28)}
+.fx-effective{margin:8px 0 0!important;text-align:center!important;font-size:13px;font-weight:600;color:#8a6d35;line-height:1.6!important;font-variant-numeric:tabular-nums}
+.fx-effective.warn{color:#9f1239}
+.fx-swap{display:flex;align-items:center;justify-content:center;height:26px;color:#b08d4f;font-size:16px;line-height:1}
+.fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.fx-chip{flex:1 1 0;min-height:44px;padding:8px 4px;border:1px solid rgba(200,164,93,.55);border-radius:999px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-divider{height:1px;margin:16px 0;background:linear-gradient(90deg,transparent,rgba(200,164,93,.55),transparent)}
+.fx-verdict{margin:12px 0 0;padding:12px 14px;border:1px solid rgba(200,164,93,.45);border-radius:14px;background:#fbf8f1;text-align:center}
+.fx-verdict.good{background:#f6eeda;border-color:rgba(200,164,93,.7)}
+.fx-verdict.bad{background:rgba(255,241,242,.9);border-color:rgba(254,205,211,.9)}
+.fx-stars{font-size:18px;letter-spacing:.18em;text-indent:.18em;color:#c8a45d;line-height:1.4}
+.fx-verdict.bad .fx-stars{color:#e11d48}
+.fx-verdict-label{margin:2px 0 0!important;text-align:center!important;font-size:16px;font-weight:700;color:#10283c;line-height:1.45!important}
+.fx-verdict.bad .fx-verdict-label{color:#9f1239}
+.fx-verdict-detail{margin:2px 0 0!important;text-align:center!important;font-size:13px;color:#52606d;line-height:1.6!important;font-variant-numeric:tabular-nums}
+.fx-rate{margin:14px 0 0!important;text-align:center!important;font-size:14px;font-weight:600;color:#10283c;line-height:1.6!important;font-variant-numeric:tabular-nums}
+.fx-status{margin:2px 0 0!important;text-align:center!important;font-size:12px;color:#7a7263;line-height:1.6!important}
+.fx-status a{color:#8a6d35;text-decoration:underline;text-underline-offset:2px}
+.fx-actions{display:flex;justify-content:center;margin:12px 0 0}
+.fx-refresh{min-height:44px;padding:10px 20px;border:1px solid #c8a45d;border-radius:999px;background:linear-gradient(160deg,#0a2540,#07182b);color:#f4e3bb;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.05em;line-height:1.35;cursor:pointer}
+.fx-refresh[disabled]{opacity:.55;cursor:default}
+.fx-note{margin:10px 0 0!important;text-align:center!important;font-size:11px;color:#93a5b1;line-height:1.6!important}
+@media (prefers-color-scheme:dark){
+ .fx-card{background:linear-gradient(170deg,#10283c,#0d2136);border-color:#c8a45d;color:#f1e9d8}
+ .fx-title,.fx-rate,.fx-verdict-label{color:#f1e9d8}
+ .fx-close{color:#e8cf9a}
+ .fx-field{background:#0d2136;border-color:rgba(200,164,93,.5)}
+ .fx-field.twd{background:#162f47}
+ .fx-input{color:#f1e9d8}
+ .fx-label,.fx-symbol,.fx-effective{color:#e8cf9a}
+ .fx-effective.warn{color:#fda4af}
+ .fx-tax{background:#0a1c30;border-color:rgba(200,164,93,.4)}
+ .fx-tax-btn{color:#b8c4cc}
+ .fx-tax-btn[aria-pressed="true"]{background:linear-gradient(160deg,#e8cf9a,#c8a45d);color:#07182b}
+ .fx-status{color:#b8c4cc}
+ .fx-status a{color:#e8cf9a}
+ .fx-chip{background:#f6eeda;color:#7a5c2e;border-color:rgba(200,164,93,.7)}
+ .fx-verdict{background:#0d2136;border-color:rgba(200,164,93,.45)}
+ .fx-verdict.good{background:#162f47;border-color:rgba(200,164,93,.7)}
+ .fx-verdict.bad{background:#3d2230;border-color:rgba(251,113,133,.4)}
+ .fx-verdict.bad .fx-verdict-label{color:#fda4af}
+ .fx-verdict-detail{color:#b8c4cc}
+ .fx-note{color:#93a5b1}
+}
+@media (prefers-reduced-motion:reduce){.fx-card{animation:none}}
+</style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
 
@@ -1864,6 +1936,251 @@ function maybeXmas(){
 }
 setInterval(maybeXmas,600);maybeXmas();
 
+})();
+</script>
+
+<!-- 匯率換算器 -->
+<button type="button" class="fx-fab" id="fxFab" aria-haspopup="dialog" aria-controls="fxOverlay">¥ 匯率</button>
+<div class="fx-overlay" id="fxOverlay">
+  <div class="fx-card" role="dialog" aria-modal="true" aria-labelledby="fxTitle">
+    <button type="button" class="fx-close" id="fxClose" aria-label="關閉匯率換算">✕</button>
+    <p class="fx-kicker">EXCHANGE</p>
+    <h2 class="fx-title" id="fxTitle">匯率換算 · CP 值</h2>
+    <label class="fx-field" for="fxJpy">
+      <span class="fx-label">日本標價（含稅）JPY</span>
+      <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxJpy" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-label="日本標價日圓"></span>
+    </label>
+    <div class="fx-tax" role="group" aria-label="免稅方式">
+      <button type="button" class="fx-tax-btn" data-tax="none" aria-pressed="true">原價</button>
+      <button type="button" class="fx-tax-btn" data-tax="10" aria-pressed="false">免稅 10%</button>
+      <button type="button" class="fx-tax-btn" data-tax="8" aria-pressed="false">免稅 8%</button>
+    </div>
+    <p class="fx-effective" id="fxEffective"></p>
+    <div class="fx-swap" aria-hidden="true">⇅</div>
+    <label class="fx-field twd" for="fxTwd">
+      <span class="fx-label">換算台幣 TWD</span>
+      <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwd" type="text" inputmode="decimal" autocomplete="off" aria-label="換算台幣金額"></span>
+    </label>
+    <div class="fx-chips" role="group" aria-label="常用日圓金額">
+      <button type="button" class="fx-chip" data-jpy="1000">¥1,000</button>
+      <button type="button" class="fx-chip" data-jpy="5000">¥5,000</button>
+      <button type="button" class="fx-chip" data-jpy="10000">¥10,000</button>
+      <button type="button" class="fx-chip" data-jpy="50000">¥50,000</button>
+    </div>
+    <div class="fx-divider" aria-hidden="true"></div>
+    <label class="fx-field tw" for="fxTwPrice">
+      <span class="fx-label">台灣售價（選填，評估 CP 值）</span>
+      <span class="fx-input-row"><span class="fx-symbol">NT$</span><input class="fx-input" id="fxTwPrice" type="text" inputmode="decimal" autocomplete="off" placeholder="輸入台灣價格" aria-label="台灣售價台幣"></span>
+    </label>
+    <div class="fx-verdict" id="fxVerdict" aria-live="polite">
+      <div class="fx-stars" id="fxStars">☆☆☆☆☆</div>
+      <p class="fx-verdict-label" id="fxVerdictLabel">輸入台灣售價，評估 CP 值</p>
+      <p class="fx-verdict-detail" id="fxVerdictDetail"></p>
+    </div>
+    <p class="fx-rate" id="fxRate"></p>
+    <p class="fx-status" id="fxStatus" aria-live="polite"></p>
+    <div class="fx-actions"><button type="button" class="fx-refresh" id="fxRefresh">↻ 更新匯率</button></div>
+    <p class="fx-note">免稅門檻：未稅 ¥5,000 起（同店同日）· 僅供估算，實際以刷卡／換匯匯率為準</p>
+  </div>
+</div>
+<script>
+(function(){
+var FALLBACK_RATE=0.2047,FALLBACK_DATE='2026/12/19',STORE_KEY='hokkaido-fx-v1',PREF_KEY='hokkaido-fx-prefs-v1';
+var fab=document.getElementById('fxFab'),overlay=document.getElementById('fxOverlay'),
+    closeBtn=document.getElementById('fxClose'),jpy=document.getElementById('fxJpy'),twd=document.getElementById('fxTwd'),
+    twPrice=document.getElementById('fxTwPrice'),effectiveEl=document.getElementById('fxEffective'),
+    verdictEl=document.getElementById('fxVerdict'),starsEl=document.getElementById('fxStars'),
+    verdictLabel=document.getElementById('fxVerdictLabel'),verdictDetail=document.getElementById('fxVerdictDetail'),
+    rateEl=document.getElementById('fxRate'),statusEl=document.getElementById('fxStatus'),refreshBtn=document.getElementById('fxRefresh');
+if(!fab||!overlay||!jpy||!twd||!twPrice)return;
+var rate=FALLBACK_RATE,source='fallback',rateTime=null,lastFetch=0,fetching=false,lastEdited='jpy',taxMode='none',prevOverflow='';
+
+try{
+  var saved=JSON.parse(localStorage.getItem(STORE_KEY)||'null');
+  if(saved&&isFinite(saved.rate)&&saved.rate>0.05&&saved.rate<1){
+    rate=saved.rate;source='cache';rateTime=saved.rateTime||null;lastFetch=saved.fetchedAt||0;
+  }
+  var prefs=JSON.parse(localStorage.getItem(PREF_KEY)||'null');
+  if(prefs){
+    if(prefs.taxMode==='10'||prefs.taxMode==='8'||prefs.taxMode==='none')taxMode=prefs.taxMode;
+    if(prefs.twPrice)twPrice.value=prefs.twPrice;
+  }
+}catch(e){}
+
+function taxFactor(){return taxMode==='10'?1.10:(taxMode==='8'?1.08:1);}
+function fmt(n,maxDec){return n.toLocaleString('zh-TW',{minimumFractionDigits:0,maximumFractionDigits:maxDec});}
+function parseVal(el){
+  var v=String(el.value).replace(/[^0-9.]/g,'');
+  var parts=v.split('.');
+  if(parts.length>2)v=parts[0]+'.'+parts.slice(1).join('');
+  var n=parseFloat(v);
+  return isFinite(n)?n:null;
+}
+function effectiveJpy(){
+  var j=parseVal(jpy);
+  return j===null?null:j/taxFactor();
+}
+function savePrefs(){
+  try{localStorage.setItem(PREF_KEY,JSON.stringify({taxMode:taxMode,twPrice:twPrice.value}));}catch(e){}
+}
+function renderVerdict(effJpy,effTwd){
+  verdictEl.className='fx-verdict';
+  if(effJpy===null||effTwd===null){
+    starsEl.textContent='☆☆☆☆☆';
+    verdictLabel.textContent='輸入日本價格，評估 CP 值';
+    verdictDetail.textContent='';
+    return;
+  }
+  var tw=parseVal(twPrice);
+  if(tw===null||tw<=0){
+    starsEl.textContent='☆☆☆☆☆';
+    verdictLabel.textContent='輸入台灣售價，評估 CP 值';
+    verdictDetail.textContent='日本價約 NT$'+fmt(effTwd,0)+'，填台灣價就能比';
+    return;
+  }
+  var diff=tw-effTwd,pct=diff/tw*100,stars,label,cls;
+  if(pct>=30){stars=5;label='非常划算';cls='good';}
+  else if(pct>=15){stars=4;label='很划算';cls='good';}
+  else if(pct>=5){stars=3;label='還不錯';cls='good';}
+  else if(pct>-5){stars=2;label='差不多';cls='';}
+  else{stars=1;label='台灣買就好';cls='bad';}
+  verdictEl.className='fx-verdict'+(cls?' '+cls:'');
+  starsEl.textContent='★★★★★'.slice(0,stars)+'☆☆☆☆☆'.slice(0,5-stars);
+  verdictLabel.textContent=label;
+  var pctText=fmt(Math.abs(pct),Math.abs(pct)<10?1:0)+'%';
+  verdictDetail.textContent=(diff>=0
+    ?'比台灣便宜 NT$'+fmt(diff,0)+'（'+pctText+'）'
+    :'比台灣貴 NT$'+fmt(-diff,0)+'（'+pctText+'）')
+    +' · 日本 NT$'+fmt(effTwd,0)+' vs 台灣 NT$'+fmt(tw,0);
+}
+function update(from){
+  if(from)lastEdited=from;
+  var effJpy,effTwd;
+  if(lastEdited==='twd'){
+    var t=parseVal(twd);
+    effTwd=t;
+    effJpy=(t===null)?null:t/rate;
+    jpy.value=(t===null)?'':fmt(effJpy*taxFactor(),0);
+  }else{
+    effJpy=effectiveJpy();
+    effTwd=(effJpy===null)?null:effJpy*rate;
+    twd.value=(effTwd===null)?'':fmt(effTwd,2);
+  }
+  if(taxMode==='none'){
+    effectiveEl.className='fx-effective';
+    effectiveEl.textContent=(effJpy===null)?'含稅價直接換算':'含稅價 ¥'+fmt(effJpy,0)+' 直接換算';
+  }else if(effJpy===null){
+    effectiveEl.className='fx-effective';
+    effectiveEl.textContent='免稅後價格將顯示在這裡';
+  }else if(effJpy<5000){
+    effectiveEl.className='fx-effective warn';
+    effectiveEl.textContent='免稅後 ¥'+fmt(effJpy,0)+' · 未達門檻 ¥5,000，需湊滿';
+  }else{
+    effectiveEl.className='fx-effective';
+    effectiveEl.textContent='免稅後 ¥'+fmt(effJpy,0)+' · 已達免稅門檻';
+  }
+  renderVerdict(effJpy,effTwd);
+}
+function reformat(el,maxDec){
+  var n=parseVal(el);
+  if(n!==null)el.value=fmt(n,maxDec);
+}
+jpy.addEventListener('input',function(){update('jpy');});
+twd.addEventListener('input',function(){update('twd');});
+twPrice.addEventListener('input',function(){savePrefs();update();});
+jpy.addEventListener('blur',function(){reformat(jpy,0);});
+twd.addEventListener('blur',function(){reformat(twd,2);});
+twPrice.addEventListener('blur',function(){reformat(twPrice,0);savePrefs();});
+[jpy,twd,twPrice].forEach(function(el){el.addEventListener('focus',function(){el.select();});});
+overlay.querySelectorAll('.fx-chip').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    jpy.value=fmt(parseFloat(chip.getAttribute('data-jpy')),0);
+    update('jpy');
+  });
+});
+var taxBtns=overlay.querySelectorAll('.fx-tax-btn');
+function syncTaxBtns(){
+  taxBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-tax')===taxMode?'true':'false');});
+}
+taxBtns.forEach(function(btn){
+  btn.addEventListener('click',function(){
+    taxMode=btn.getAttribute('data-tax');
+    syncTaxBtns();savePrefs();update('jpy');
+  });
+});
+syncTaxBtns();
+
+function rateText(){
+  var r=rate.toFixed(5).replace(/0+$/,'').replace(/\.$/,'');
+  return '¥1 = NT$'+r+'　·　NT$1 = ¥'+(1/rate).toFixed(2);
+}
+function dateText(ts){
+  if(!ts)return '';
+  var d=new Date(ts);
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function setStatus(){
+  rateEl.textContent=rateText();
+  var credit=' · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>';
+  if(fetching){statusEl.textContent='匯率更新中…';return;}
+  if(source==='live')statusEl.innerHTML='已更新 '+(dateText(rateTime)||dateText(lastFetch))+credit;
+  else if(source==='cache')statusEl.innerHTML=(navigator.onLine?'上次匯率 ':'離線 · 上次匯率 ')+(dateText(rateTime)||dateText(lastFetch))+credit;
+  else statusEl.textContent=(navigator.onLine?'備用匯率（':'離線備用匯率（')+FALLBACK_DATE+' 參考）';
+}
+function fetchRate(force){
+  if(fetching)return;
+  if(!navigator.onLine){setStatus();return;}
+  if(!force&&source==='live'&&Date.now()-lastFetch<10*60*1000)return;
+  fetching=true;refreshBtn.disabled=true;setStatus();
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},6000):null;
+  fetch('https://open.er-api.com/v6/latest/JPY',ctrl?{signal:ctrl.signal}:undefined)
+    .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+    .then(function(data){
+      var twdRate=data&&data.rates?data.rates.TWD:null;
+      if(!data||data.result!=='success'||!isFinite(twdRate)||twdRate<=0.05||twdRate>=1)throw new Error('bad rate');
+      rate=twdRate;source='live';lastFetch=Date.now();
+      rateTime=data.time_last_update_unix?data.time_last_update_unix*1000:lastFetch;
+      try{localStorage.setItem(STORE_KEY,JSON.stringify({rate:rate,rateTime:rateTime,fetchedAt:lastFetch}));}catch(e){}
+      update();
+    })
+    .catch(function(){/* 離線或 API 失敗：保留上次／備用匯率 */})
+    .then(function(){
+      if(timer)clearTimeout(timer);
+      fetching=false;refreshBtn.disabled=false;setStatus();
+    });
+}
+refreshBtn.addEventListener('click',function(){fetchRate(true);});
+window.addEventListener('online',function(){if(overlay.classList.contains('show'))fetchRate(true);});
+
+function openFx(){
+  prevOverflow=document.body.style.overflow;
+  document.body.style.overflow='hidden';
+  overlay.classList.add('show');
+  update();setStatus();fetchRate(false);
+  setTimeout(function(){jpy.focus();jpy.select();},50);
+}
+function closeFx(){
+  overlay.classList.remove('show');
+  document.body.style.overflow=prevOverflow;
+  fab.focus();
+}
+fab.addEventListener('click',openFx);
+closeBtn.addEventListener('click',closeFx);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closeFx();});
+document.addEventListener('keydown',function(e){
+  if(!overlay.classList.contains('show'))return;
+  if(e.key==='Escape'){closeFx();return;}
+  if(e.key==='Tab'){
+    var items=overlay.querySelectorAll('button,input,a[href]');
+    var list=Array.prototype.filter.call(items,function(el){return !el.disabled&&el.offsetParent!==null;});
+    if(!list.length)return;
+    var first=list[0],last=list[list.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+update('jpy');setStatus();
 })();
 </script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>

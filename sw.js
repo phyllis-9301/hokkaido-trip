@@ -1,4 +1,4 @@
-const CACHE='hokkaido-v1';
+const CACHE='hokkaido-v2';
 const PAGES=['./','index.html','packing.html','menu.html','zoo.html'];
 const CDN=[
  'https://cdn.tailwindcss.com',
@@ -19,8 +19,8 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
  if(e.request.method!=='GET')return;
- // Weather APIs: network only, never serve stale forecast
- if(u.hostname.includes('jma.go.jp')||u.hostname.includes('api.met.no'))return;
+ // Weather + exchange-rate APIs: network only, never serve stale data
+ if(u.hostname.includes('jma.go.jp')||u.hostname.includes('api.met.no')||u.hostname.includes('open.er-api.com'))return;
  // Pages: network-first so updates show immediately, cache fallback offline
  if(e.request.mode==='navigate'||u.pathname.endsWith('.html')||u.pathname.endsWith('/')){
   e.respondWith(fetch(e.request).then(r=>{
