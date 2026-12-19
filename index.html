@@ -355,7 +355,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     /* 28px 彩蛋：視覺/欄位不變，隱形觸控區擴至 44px */
     .egg-pet button{position:relative}
     .egg-pet button::after{content:"";position:absolute;inset:-8px}
-    .egg-msg{max-width:70vw;white-space:nowrap}
+    .egg-msg{width:max-content!important;max-width:70vw!important;white-space:nowrap!important;writing-mode:horizontal-tb!important}
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
       a:active,button:active,nav button:active{transform:none!important}
