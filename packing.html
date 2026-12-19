@@ -665,6 +665,35 @@
       .progress-bar{position:static}
     }
 
+    /* ===== v7 設計完整性修補：飄雪／舊色清除／金邊加強／深色補齊 ===== */
+    @keyframes snowFall7{from{background-position:12px 18px,38px 54px,80px 8px,6px 40px}
+      to{background-position:12px 238px,38px 276px,80px 176px,6px 248px}}
+    header::before{animation:starTwinkle 5.5s ease-in-out infinite,snowFall7 26s linear infinite}
+    :root{--accent:#97742f;--accent-soft:#f6eeda;--good:#8a6d35;--good-soft:#f6eeda;
+      --warn-bg:#fbf3dd;--warn-ink:#6d5518;--warn-line:rgba(200,164,93,.55)}
+    @media (prefers-color-scheme:dark){:root{--accent:#e8cf9a;--accent-soft:#162f47;
+      --good:#e8cf9a;--good-soft:#162f47;--warn-bg:#2a2110;--warn-ink:#f2d488;
+      --warn-line:rgba(200,164,93,.5);--ink-deep:#f1e9d8}}
+    .card,.case,.group,.carryon,.progress-bar{border-color:rgba(200,164,93,.38)}
+    .case-letter{background:linear-gradient(180deg,var(--champagne-2),var(--champagne));
+      color:var(--midnight);border:1px solid var(--gold-line);font-weight:700}
+    .case-b .case-letter,.case-c .case-letter{
+      background:linear-gradient(180deg,var(--midnight-2),var(--midnight));color:var(--champagne-3)}
+    .rrow:first-child .bar i,.bar.split i:first-child{
+      background:linear-gradient(90deg,#97742f,var(--champagne),var(--champagne-2))}
+    .total,.carryon-tag,.vjw-tag{border:1px solid var(--gold-line)}
+    label.item input[type="checkbox"]:checked{
+      background:linear-gradient(180deg,var(--champagne-2),var(--champagne));border-color:#97742f}
+    label.item input[type="checkbox"]:checked::after{border-color:var(--midnight)}
+    ol.steps li::before{background:linear-gradient(180deg,var(--midnight-2),var(--midnight));
+      color:var(--champagne-3);border:1px solid var(--gold-line)}
+    .track{border:1px solid var(--gold-faint)}
+    @keyframes goldSheen{from{background-position:0 0}to{background-position:200% 0}}
+    .track i{background:linear-gradient(90deg,var(--champagne),var(--champagne-3),var(--champagne-2),var(--champagne))!important;
+      background-size:200% 100%!important;animation:goldSheen 3.2s linear infinite}
+    .carryon-plus{font-weight:700;color:#97742f}
+    @media (prefers-color-scheme:dark){.carryon-plus{color:var(--champagne-2)}h2{color:var(--ink)}}
+
 </style>
 </head>
 <body>

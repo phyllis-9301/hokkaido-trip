@@ -34,13 +34,6 @@
     .animate-snow-particle {
       animation: snowFall linear infinite;
     }
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
 
     /* 統一 UI：與 packing/menu/zoo 共用設計系統 */
     :root{--bg:#e9f1f5;--ink:#12303f;--line:#d3e0e6;--navy:#0f2f42;--sky:#2b7ea6;--sky-soft:#dceef5}
@@ -96,16 +89,7 @@
   
     /* ===== 設計系統 v2：字級階梯/間距/金色點綴/聖誕特效 ===== */
     :root{--gold:#c9a45c;--gold-soft:rgba(201,164,92,.35);--shadow-soft:0 8px 24px rgba(15,47,66,.08),0 2px 8px rgba(15,47,66,.05)}
-    @keyframes snowDrift{from{background-position:0 -120px,40px -60px,90px -180px}to{background-position:24px 240px,64px 300px,114px 180px}}
     @keyframes lightsBreath{0%,100%{opacity:.55}50%{opacity:1}}
-    .xmas-snow{position:relative;overflow:hidden}
-    .xmas-snow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-      background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.75) 1.5px,transparent 2.2px);
-      background-size:120px 120px,90px 90px,160px 160px;animation:snowDrift 22s linear infinite}
-    .xmas-lights::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;pointer-events:none;
-      background-image:radial-gradient(circle at 4px 4px,#f3d492 2.2px,rgba(243,212,146,.25) 4px,transparent 6px);
-      background-size:36px 8px;background-repeat:repeat-x;animation:lightsBreath 4.5s ease-in-out infinite}
-    @media (prefers-reduced-motion: reduce){.xmas-snow::before,.xmas-lights::after{animation:none!important}}
 
     header{position:relative;overflow:hidden;padding:20px 16px 24px!important}
     header .opacity-30{opacity:.16!important}
@@ -131,7 +115,6 @@
     /* ===== Dior 聖誕 v3：午夜藍＋香檳金＋星辰天體 ===== */
     :root{--midnight:#07182b;--midnight-2:#0a2540;--champagne:#c8a45d;--champagne-2:#e8cf9a;--champagne-3:#f4e3bb;--gold-line:rgba(200,164,93,.45);--gold-faint:rgba(200,164,93,.22);--ivory:#fbf8f1;--ink-deep:#10283c}
     @keyframes starTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
-    @keyframes snowSlow{from{background-position:0 -160px,60px -80px,120px -220px}to{background-position:18px 280px,78px 340px,138px 200px}}
     @keyframes goldBreath{0%,100%{opacity:.5}50%{opacity:1}}
 
     body{background:#ece5d8!important}
@@ -287,7 +270,7 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
     *,*::before,*::after{box-sizing:border-box}
     html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
     body{user-select:text}
-    /* 全黑體：清除歷代 serif fallback（含時間 font-mono、標題） */
+    /* 全黑體：清除歷代襯線 fallback（含時間 font-mono、標題） */
     h1,h2,h3,header h1,main h2,main [class~="font-mono"],[class~="text-xl"][class~="font-black"]{
       font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif!important}
     #root>div,#root>div>div{min-height:100dvh}
@@ -360,6 +343,88 @@ main .event-detail .egg-msg{font-size:12px!important;line-height:1.4!important}
       *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
       a:active,button:active,nav button:active{transform:none!important}
       header .animate-snow-particle{display:none}
+    }
+
+    /* ===== v7：Dior 完整性修正（事件卡/按鈕/橫幅/頁尾/舊留白/深色模式） ===== */
+    :root{color-scheme:light}
+    ::selection{background:rgba(200,164,93,.35);color:var(--midnight)}
+    /* 全黑體：蓋掉 Tailwind font-sans 預設堆疊，含小精靈 */
+    #root,#root *,.mascot-nav,.mascot-nav *{
+      font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif!important}
+    /* 舊留白：外層 pb-24 移除；頁尾 margin 88→48（與 main 120 合計 168，剛好避開導航＋小精靈） */
+    #root>div{padding-bottom:0!important}
+    main .footer-tip{margin-bottom:48px!important;text-align:center!important;
+      background:linear-gradient(180deg,#fffdf8,var(--ivory))!important;
+      border:1px solid var(--gold-faint)!important;color:#5d6b74!important}
+    /* 頁首：欄位內全寬、無圓角；HOKKAIDO 膠囊改深藍金邊（原白/藍殘留） */
+    header{width:100%;border-radius:0!important}
+    header [class~="bg-white/15"]{background:rgba(7,24,43,.55)!important;
+      border-color:var(--gold-line)!important;color:var(--champagne-3)!important}
+    header svg{color:var(--champagne)}
+    /* 飄雪可見度：原 opacity .10 過淡，星光層仍在 */
+    header .opacity-30{opacity:.35!important}
+    /* 行李橫幅：午夜藍＋金字（原 sky 藍殘留） */
+    header+div{background:linear-gradient(90deg,var(--midnight),var(--midnight-2),var(--midnight))!important;
+      color:var(--champagne-3)!important;border-bottom:1px solid var(--gold-line)!important}
+    header+div svg{color:var(--champagne)!important}
+    /* 事件卡：象牙白＋金邊（原 rounded-xl 白底灰邊未被 v3 覆蓋） */
+    main .pl-7>div[class~="rounded-xl"]{background:linear-gradient(180deg,#fffdf8,var(--ivory))!important;
+      border:1px solid var(--gold-faint)!important;box-shadow:0 8px 22px rgba(16,40,60,.07)!important}
+    main [class~="cursor-pointer"]:active{background:#f6eeda!important}
+    /* icon chip 統一金色系（原多色 pastel）、時間軸金線、端點與指示點香檳金 */
+    main [class~="rounded-lg"][class~="shrink-0"]{background:#f6eeda!important;border-color:var(--gold-faint)!important}
+    main .pl-7>div[class~="bg-blue-200"]{background:linear-gradient(180deg,var(--gold-line),var(--gold-faint))!important}
+    main div[class~="bg-slate-300"],main span[class~="bg-blue-500"]{background:var(--champagne)!important}
+    /* 打卡圈：金色系＋完成 pop 回饋（原藍/綠殘留） */
+    main .pl-7>button[aria-label="標記完成"] svg{color:#b08d4f}
+    main .pl-7>button[aria-pressed="true"] svg{color:#8a6d35;fill:rgba(200,164,93,.18);animation:popIn .35s ease}
+    /* 詳細三框：象牙/金配色（原 indigo/rose/灰殘留）；三框同寬同內距、字級 14px 沿用 v5 */
+    main .event-detail{background:rgba(246,238,218,.55)!important;border-top:1px solid var(--gold-faint)!important}
+    main .event-detail .detail-box{border-color:var(--gold-faint)!important;background:#fffdf8!important}
+    main .event-detail .detail-transport{background:#f6eeda!important}
+    main .event-detail .detail-logistics{background:#f9efe3!important}
+    main .event-detail .detail-head{color:#8a6d35!important}
+    main .event-detail span[class~="text-blue-400"]{color:var(--champagne)!important}
+    /* 彩蛋出現時預留底部空間，不擋字 */
+    main .event-detail:has(.egg-pet){padding-bottom:38px!important}
+    /* 詳細連結按鈕：深藍金字（原淺藍/琥珀殘留） */
+    main .event-detail a{background:linear-gradient(180deg,var(--midnight-2),var(--midnight))!important;
+      color:var(--champagne-3)!important;border:1px solid var(--gold-line)!important;
+      box-shadow:0 6px 16px rgba(7,24,43,.22)}
+    main .event-detail a:active{box-shadow:0 0 0 1px var(--champagne),0 0 16px rgba(200,164,93,.45)}
+    main .event-detail a svg{color:var(--champagne)!important}
+    /* 窄螢幕：小精靈泡泡橫向單行不溢出 */
+    @media (max-width:380px){.mascot-tip{font-size:12px;padding:8px 10px;max-width:calc(100vw - 24px)!important}}
+    /* ===== 深色模式（原缺失）：午夜藍底＋象牙字＋金線，卡片/導航同步 ===== */
+    @media (prefers-color-scheme:dark){
+      :root{color-scheme:dark}
+      body{background:#050f1d!important;color:#f1e9d8}
+      [class~="bg-slate-100"]{background:#050f1d!important}
+      [class~="bg-slate-50"]{background:var(--midnight)!important}
+      main [class~="rounded-2xl"],main .pl-7>div[class~="rounded-xl"]{
+        background:linear-gradient(180deg,#10283c,#0d2136)!important;
+        border-color:var(--gold-line)!important;box-shadow:0 10px 28px rgba(0,0,0,.35)!important}
+      main h2,main h3,main [class~="font-mono"],main [class~="text-slate-800"]{color:#f1e9d8!important}
+      main [class~="text-slate-400"],main [class~="text-slate-500"],
+      main [class~="text-slate-600"],main [class~="text-slate-700"]{color:#b8c4cc!important}
+      main [class~="bg-blue-50"],main [class~="bg-sky-50"]{background:#162f47!important}
+      main [class~="text-blue-700"],main [class~="text-sky-800"]{color:var(--champagne-2)!important}
+      main [class~="rounded-lg"][class~="shrink-0"]{background:#162f47!important;border-color:var(--gold-line)!important}
+      main [class~="cursor-pointer"]:active{background:#162f47!important}
+      main .event-detail{background:rgba(10,37,64,.55)!important;color:#d8e2e8!important}
+      main .event-detail .detail-box{background:#0d2136!important;border-color:var(--gold-faint)!important;color:#e6edf2!important}
+      main .event-detail .detail-transport{background:#122c46!important}
+      main .event-detail .detail-logistics{background:#1a2a3a!important}
+      main .event-detail .detail-head{color:var(--champagne-2)!important}
+      main .event-detail p,main .event-detail span,main .event-detail div{color:inherit}
+      main .footer-tip{background:linear-gradient(180deg,#10283c,#0d2136)!important;
+        color:#b8c4cc!important;border-color:var(--gold-line)!important}
+      nav>div{background:rgba(7,24,43,.97)!important;border-top:1px solid var(--gold-line)!important;
+        box-shadow:0 -10px 30px rgba(0,0,0,.45)!important}
+      nav button:not([class~="bg-blue-600"]){color:#cbbd9d!important}
+      nav button:not([class~="bg-blue-600"]) span:last-child{color:#93a5b1!important}
+      a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline-color:#e8cf9a}
+      .mascot-btn:focus-visible{outline-color:#e8cf9a}
     }
 </style>
 </head>
