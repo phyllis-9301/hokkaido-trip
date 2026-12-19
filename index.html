@@ -811,6 +811,21 @@ header p{text-align:center!important}
 .fx-refresh{min-height:44px;padding:10px 20px;border:1px solid #c8a45d;border-radius:999px;background:linear-gradient(160deg,#0a2540,#07182b);color:#f4e3bb;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.05em;line-height:1.35;cursor:pointer}
 .fx-refresh[disabled]{opacity:.55;cursor:default}
 .fx-note{margin:10px 0 0!important;text-align:center!important;font-size:11px;color:#93a5b1;line-height:1.6!important}
+
+.fx-ocr{display:flex;gap:8px;margin:10px 0 0}
+.fx-ocr-btn{flex:1 1 0;min-height:44px;padding:9px 6px;border:1px solid rgba(200,164,93,.6);border-radius:999px;background:#f6eeda;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.fx-ocr-btn:active{transform:scale(.97)}
+.fx-ocr-btn[disabled]{opacity:.55;cursor:default;transform:none}
+.fx-ocr-btn:focus-visible,.fx-ocr-cand:focus-visible{outline:3px solid #e8cf9a;outline-offset:2px}
+.fx-ocr-status{margin:8px 0 0!important;text-align:center!important;font-size:12px;color:#7a7263;line-height:1.6!important;font-variant-numeric:tabular-nums}
+.fx-ocr-status:empty{display:none}
+.fx-ocr-preview{display:none;width:100%;max-height:150px;object-fit:contain;margin:8px 0 0;border:1px solid rgba(200,164,93,.45);border-radius:12px;background:#fffdf8;box-sizing:border-box}
+.fx-ocr-preview.show{display:block}
+.fx-ocr-cands{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 0}
+.fx-ocr-cands:empty{display:none}
+.fx-ocr-cands-label{flex:1 1 100%;text-align:center;font-size:12px;color:#7a7263;line-height:1.5}
+.fx-ocr-cand{min-height:36px;padding:7px 12px;border:1px solid rgba(200,164,93,.55);border-radius:999px;background:#fbf8f1;color:#8a6d35;font-family:inherit;font-size:13px;font-weight:600;line-height:1.35;cursor:pointer;font-variant-numeric:tabular-nums}
+.fx-ocr-cand[aria-pressed="true"]{background:linear-gradient(160deg,#0a2540,#07182b);color:#f4e3bb;border-color:#0a2540}
 @media (prefers-color-scheme:dark){
  .fx-card{background:linear-gradient(170deg,#10283c,#0d2136);border-color:#c8a45d;color:#f1e9d8}
  .fx-title,.fx-rate,.fx-verdict-label{color:#f1e9d8}
@@ -835,8 +850,13 @@ header p{text-align:center!important}
  .fx-prod-label{color:#e8cf9a}
  .fx-prod{background:#f6eeda;color:#7a5c2e}
  .fx-prod[aria-pressed="true"]{background:linear-gradient(160deg,#e8cf9a,#c8a45d);color:#07182b}
+ .fx-ocr-btn{background:#f6eeda;color:#7a5c2e}
+ .fx-ocr-status,.fx-ocr-cands-label{color:#b8c4cc}
+ .fx-ocr-preview{background:#0d2136}
+ .fx-ocr-cand{background:#f6eeda;color:#7a5c2e}
+ .fx-ocr-cand[aria-pressed="true"]{background:linear-gradient(160deg,#e8cf9a,#c8a45d);color:#07182b}
 }
-@media (prefers-reduced-motion:reduce){.fx-card{animation:none}}
+@media (prefers-reduced-motion:reduce){.fx-card{animation:none}.fx-ocr-btn:active{transform:none}}
 </style>
 </head>
 <body class="bg-slate-900 flex justify-center min-h-screen text-slate-800 antialiased selection:bg-blue-300">
@@ -1957,6 +1977,15 @@ setInterval(maybeXmas,600);maybeXmas();
       <span class="fx-label">日本標價（含稅）JPY</span>
       <span class="fx-input-row"><span class="fx-symbol">¥</span><input class="fx-input" id="fxJpy" type="text" inputmode="decimal" autocomplete="off" value="10,000" aria-label="日本標價日圓"></span>
     </label>
+    <div class="fx-ocr" role="group" aria-label="拍照辨識價格">
+      <button type="button" class="fx-ocr-btn" id="fxOcrCamera">📷 拍照辨識價格</button>
+      <button type="button" class="fx-ocr-btn" id="fxOcrPick">🖼 選圖辨識</button>
+      <input type="file" id="fxOcrCameraInput" accept="image/*" capture="environment" hidden aria-hidden="true" tabindex="-1">
+      <input type="file" id="fxOcrPickInput" accept="image/*" hidden aria-hidden="true" tabindex="-1">
+    </div>
+    <img class="fx-ocr-preview" id="fxOcrPreview" alt="已選取的價格照片預覽">
+    <p class="fx-ocr-status" id="fxOcrStatus" aria-live="polite"></p>
+    <div class="fx-ocr-cands" id="fxOcrCands" role="group" aria-label="其他可能的價格"></div>
     <div class="fx-tax" role="group" aria-label="免稅方式">
       <button type="button" class="fx-tax-btn" data-tax="none" aria-pressed="true">原價</button>
       <button type="button" class="fx-tax-btn" data-tax="10" aria-pressed="false">免稅 10%</button>
@@ -2141,7 +2170,10 @@ function syncTaxBtns(){
 taxBtns.forEach(function(btn){
   btn.addEventListener('click',function(){
     taxMode=btn.getAttribute('data-tax');
-    var prodBox=document.getElementById('fxProducts');
+    syncTaxBtns();savePrefs();update('jpy');
+  });
+});
+var prodBox=document.getElementById('fxProducts');
 function syncProds(){
   if(!prodBox)return;
   prodBox.querySelectorAll('.fx-prod').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-prod')===productId?'true':'false');});
@@ -2155,9 +2187,6 @@ if(prodBox){
   });
   syncProds();
 }
-syncTaxBtns();savePrefs();update('jpy');
-  });
-});
 syncTaxBtns();
 
 function rateText(){
@@ -2200,6 +2229,199 @@ function fetchRate(force){
       fetching=false;refreshBtn.disabled=false;setStatus();
     });
 }
+/* 相機 OCR 辨識價格：Tesseract.js 首次使用才載入（需網路下載引擎，之後由瀏覽器／SW 快取） */
+var ocrCameraBtn=document.getElementById('fxOcrCamera'),ocrPickBtn=document.getElementById('fxOcrPick'),
+    ocrCameraInput=document.getElementById('fxOcrCameraInput'),ocrPickInput=document.getElementById('fxOcrPickInput'),
+    ocrStatus=document.getElementById('fxOcrStatus'),ocrPreview=document.getElementById('fxOcrPreview'),
+    ocrCands=document.getElementById('fxOcrCands');
+var ocrBusy=false,ocrWorkerPromise=null,ocrPreviewUrl='';
+
+function parsePriceCandidates(text){
+  if(!text)return [];
+  var t=String(text)
+    .replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+    .replace(/，/g,',').replace(/．/g,'.').replace(/￥/g,'¥')
+    .replace(/(\d)\s*,\s*(\d)/g,'$1,$2')
+    .replace(/(\d{1,3})\s(\d{3})(?!\d)/g,'$1,$2')
+    .replace(/(\d)[Oo](?=\d)/g,'$10').replace(/(\d)[lI](?=\d)/g,'$11');
+  var re=/(¥|JPY\s*)?(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d{2,6}(?:\.\d{1,2})?)\s*(円|yen|JPY)?(?!\d)/gi;
+  var byValue={},m;
+  while((m=re.exec(t))!==null){
+    var prevChar=m.index>0?t.charAt(m.index-1):'';
+    if(/[\d,.]/.test(prevChar))continue; /* 長條碼／小數尾巴的局部數字不算價格 */
+    var raw=m[2],value=parseFloat(raw.replace(/,/g,''));
+    if(!isFinite(value))continue;
+    var intPart=Math.floor(value),dec=value-intPart;
+    if(dec>0.001&&dec<0.995)continue; /* 日圓標價為整數，小數多半是重量／折扣 */
+    value=intPart;
+    if(value<30||value>999999)continue;
+    var before=t.slice(Math.max(0,m.index-14),m.index),
+        after=t.slice(m.index+m[0].length,m.index+m[0].length+14),
+        ctx=before+' '+after,score=0;
+    if(m[1]||m[3])score+=100;
+    if(raw.indexOf(',')>=0)score+=35;
+    if(value>=100)score+=10;
+    if(value>=1000)score+=5;
+    if(/税込|稅込|含稅|含税/.test(before)||/^\s*円?\s*[（(]\s*(税込|稅込)/.test(after))score+=40;
+    if(/税別|稅別|本体|未稅|未税/.test(before))score+=10;
+    if(/^\s*円?\s*以上/.test(after))score-=170; /* 「¥5,000以上」是門檻不是售價 */
+    if(/^\s*%/.test(after)||/%\s*$/.test(before))score-=120;
+    if(/[/／]\s*$/.test(before)||/^\s*[/／]/.test(after))score-=80;
+    if(value>=2020&&value<=2035&&raw.indexOf(',')<0&&!m[1]&&!m[3])score-=60;
+    if(!byValue[value]||score>byValue[value])byValue[value]=score;
+  }
+  return Object.keys(byValue).map(function(v){return {value:parseInt(v,10),score:byValue[v]};})
+    .filter(function(c){return c.score>-50;})
+    .sort(function(a,b){return b.score-a.score||b.value-a.value;});
+}
+
+function setOcrStatus(msg){if(ocrStatus)ocrStatus.textContent=msg||'';}
+function setOcrBusy(busy){
+  ocrBusy=busy;
+  if(ocrCameraBtn)ocrCameraBtn.disabled=busy;
+  if(ocrPickBtn)ocrPickBtn.disabled=busy;
+}
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  if(ocrWorkerPromise&&ocrWorkerPromise.lib)return ocrWorkerPromise.lib;
+  var lib=new Promise(function(resolve,reject){
+    var sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    sc.async=true;
+    var timer=setTimeout(function(){reject(new Error('load timeout'));},30000);
+    sc.onload=function(){clearTimeout(timer);window.Tesseract?resolve(window.Tesseract):reject(new Error('no Tesseract'));};
+    sc.onerror=function(){clearTimeout(timer);reject(new Error('load failed'));};
+    document.head.appendChild(sc);
+  });
+  ocrWorkerPromise={lib:lib,worker:null};
+  lib.catch(function(){ocrWorkerPromise=null;});
+  return lib;
+}
+function getOcrWorker(){
+  return loadTesseract().then(function(T){
+    if(ocrWorkerPromise.worker)return ocrWorkerPromise.worker;
+    var lastPct=-1;
+    ocrWorkerPromise.worker=T.createWorker('eng',1,{
+      logger:function(msg){
+        if(msg&&msg.status==='recognizing text'&&isFinite(msg.progress)){
+          var pct=Math.round(msg.progress*100);
+          if(pct!==lastPct){lastPct=pct;setOcrStatus('辨識中… '+pct+'%');}
+        }
+      }
+    }).then(function(worker){
+      return worker.setParameters({
+        tessedit_char_whitelist:'0123456789,.',
+        tessedit_pageseg_mode:(T.PSM&&T.PSM.SPARSE_TEXT)||'11'
+      }).then(function(){return worker;});
+    });
+    ocrWorkerPromise.worker.catch(function(){if(ocrWorkerPromise)ocrWorkerPromise.worker=null;});
+    return ocrWorkerPromise.worker;
+  });
+}
+function preprocessImage(file){
+  return new Promise(function(resolve){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+        if(!w||!h)throw new Error('no size');
+        var scale=Math.min(1600/Math.max(w,h),2);
+        if(Math.max(w,h)<1200)scale=Math.min(1200/Math.max(w,h),2);
+        var canvas=document.createElement('canvas');
+        canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);
+        var ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        var data=ctx.getImageData(0,0,canvas.width,canvas.height),px=data.data;
+        for(var i=0;i<px.length;i+=4){
+          var g=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];
+          g=(g-128)*1.25+128; /* 輕微拉對比，幫價籤數字跳出來 */
+          g=g<0?0:(g>255?255:g);
+          px[i]=px[i+1]=px[i+2]=g;
+        }
+        ctx.putImageData(data,0,0);
+        canvas.toBlob(function(blob){URL.revokeObjectURL(url);resolve(blob||file);},'image/jpeg',0.92);
+      }catch(e){URL.revokeObjectURL(url);resolve(file);}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);resolve(file);};
+    img.src=url;
+  });
+}
+function applyOcrPrice(value){
+  jpy.value=fmt(value,0);
+  update('jpy');
+  if(ocrCands)ocrCands.querySelectorAll('.fx-ocr-cand').forEach(function(b){
+    b.setAttribute('aria-pressed',parseInt(b.getAttribute('data-value'),10)===value?'true':'false');
+  });
+}
+function renderOcrCandidates(cands){
+  if(!ocrCands)return;
+  ocrCands.innerHTML='';
+  if(cands.length<2)return;
+  var label=document.createElement('span');
+  label.className='fx-ocr-cands-label';
+  label.textContent='辨識到多個數字，點選正確價格：';
+  ocrCands.appendChild(label);
+  cands.slice(0,4).forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button';b.className='fx-ocr-cand';
+    b.setAttribute('data-value',String(c.value));
+    b.setAttribute('aria-pressed','false');
+    b.textContent='¥'+fmt(c.value,0);
+    b.addEventListener('click',function(){
+      applyOcrPrice(c.value);
+      setOcrStatus('已填入 ¥'+fmt(c.value,0)+'，請確認金額');
+    });
+    ocrCands.appendChild(b);
+  });
+}
+function runOcr(file){
+  if(!file||ocrBusy)return;
+  if(file.type&&file.type.indexOf('image/')!==0){
+    setOcrStatus('請選取圖片檔案');
+    return;
+  }
+  setOcrBusy(true);
+  renderOcrCandidates([]);
+  if(ocrPreview){
+    if(ocrPreviewUrl)URL.revokeObjectURL(ocrPreviewUrl);
+    ocrPreviewUrl=URL.createObjectURL(file);
+    ocrPreview.src=ocrPreviewUrl;
+    ocrPreview.classList.add('show');
+  }
+  setOcrStatus(window.Tesseract?'辨識中…':'首次使用需下載辨識引擎，請稍候…');
+  preprocessImage(file).then(function(image){
+    return getOcrWorker().then(function(worker){return worker.recognize(image);});
+  }).then(function(result){
+    var text=result&&result.data?result.data.text:'';
+    var cands=parsePriceCandidates(text);
+    if(!cands.length){
+      setOcrStatus('未辨識到價格，請靠近價籤、避免反光重拍，或手動輸入');
+      return;
+    }
+    renderOcrCandidates(cands);
+    applyOcrPrice(cands[0].value);
+    setOcrStatus('已辨識 ¥'+fmt(cands[0].value,0)+' 並填入，請確認金額');
+  }).catch(function(){
+    setOcrStatus(navigator.onLine
+      ?'辨識失敗，請重拍或手動輸入'
+      :'目前離線且辨識引擎尚未下載，請連網後再試或手動輸入');
+  }).then(function(){setOcrBusy(false);});
+}
+if(ocrCameraBtn&&ocrCameraInput){
+  ocrCameraBtn.addEventListener('click',function(){ocrCameraInput.click();});
+  ocrCameraInput.addEventListener('change',function(){
+    runOcr(ocrCameraInput.files&&ocrCameraInput.files[0]);
+    ocrCameraInput.value='';
+  });
+}
+if(ocrPickBtn&&ocrPickInput){
+  ocrPickBtn.addEventListener('click',function(){ocrPickInput.click();});
+  ocrPickInput.addEventListener('change',function(){
+    runOcr(ocrPickInput.files&&ocrPickInput.files[0]);
+    ocrPickInput.value='';
+  });
+}
+
 refreshBtn.addEventListener('click',function(){fetchRate(true);});
 window.addEventListener('online',function(){if(overlay.classList.contains('show'))fetchRate(true);});
 
