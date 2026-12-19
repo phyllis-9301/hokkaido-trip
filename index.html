@@ -1799,7 +1799,7 @@ function maybeEgg(box){
  b.addEventListener('click',function(e){
   e.stopPropagation();
   if(kind==='peek'){msg.textContent=NAMES[i]+'：被發現了！';msg.classList.add('show');setTimeout(function(){wrap.classList.add('gone');},650);return;}
-  msg.textContent=NAMES[i]+(kind==='sleep'?'：被吵醒了…':'：窩好了，晚安…');
+  msg.textContent=NAMES[i]+(kind==='sleep'?'：被吵醒了…':'：有點睏，我先睡了…');
   msg.classList.add('show');
   setTimeout(function(){msg.classList.remove('show');},2000);
  });
