@@ -373,38 +373,136 @@ header .wrap,.wrap{width:100%!important;box-sizing:border-box!important}
 .lede,.alert{width:100%!important;box-sizing:border-box!important}
 header p{text-align:inherit}
 </style>
+
+<style id="tin-features">
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.toc a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--gold-line);border-radius:999px;background:var(--surface);color:#8a6d35;text-decoration:none;font-size:14px}
+main h2{scroll-margin-top:76px}
+.product-grid{display:grid;gap:12px;margin:0}
+.product-card{display:block;width:100%;text-align:left;min-height:44px;padding:14px 16px;border:1px solid var(--gold-faint);border-radius:14px;background:var(--surface);color:var(--ink);cursor:pointer;font-size:15px;line-height:1.65}
+.product-card .pname{display:block;font-weight:700;color:var(--ink-deep)}
+.product-card .pmeta{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.product-card[aria-pressed="true"]{border-color:var(--champagne);background:var(--sky-soft);box-shadow:0 0 0 1px var(--champagne)}
+.product-desc{margin-top:12px;padding:14px 16px;border:1px solid var(--gold-faint);border-left:3px solid var(--champagne);border-radius:14px;background:var(--sky-soft);font-size:15px;line-height:1.65}
+.step-group{margin:16px 0 8px;font-weight:700;color:var(--ink-deep)}
+.step-list{list-style:none;padding-left:0!important;display:grid;gap:8px}
+.step-item{display:grid;grid-template-columns:28px 1fr;column-gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--gold-faint);border-radius:14px;background:var(--surface);cursor:pointer;font-size:15px;line-height:1.65}
+.step-item input{width:22px;height:22px;margin:2px 0 0;accent-color:#c8a45d}
+.step-item.done .step-text{text-decoration:line-through;opacity:.65}
+.progress-row{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.progress-track{flex:1;height:8px;border-radius:999px;background:var(--sky-soft);overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--champagne),var(--champagne-2));transition:width .3s ease}
+.reset-btn{min-height:44px;padding:8px 16px;border:1px solid var(--gold-line);border-radius:999px;background:var(--surface);color:#8a6d35;font-weight:600;cursor:pointer}
+.calc{padding:16px;border:1px solid var(--gold-faint);border-radius:14px;background:var(--surface)}
+.calc label{display:block;font-size:15px;line-height:1.65}
+.calc input[type="time"]{display:block;width:100%;min-height:48px;margin-top:8px;padding:8px 12px;border:1px solid var(--gold-line);border-radius:12px;background:var(--ivory);color:var(--ink-deep);font-size:18px;font-variant-numeric:tabular-nums}
+.calc .calc-check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}
+.calc .calc-check input{width:22px;height:22px;margin:2px 0 0;accent-color:#c8a45d;flex:none}
+.calc-result{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--sky-soft);text-align:center}
+.calc-result .calc-time{display:block;font-size:28px;font-weight:700;color:var(--ink-deep);font-variant-numeric:tabular-nums;line-height:1.35}
+.calc-result .calc-note{display:block;margin-top:4px;font-size:14px;color:var(--muted);line-height:1.65}
+@media (prefers-color-scheme:dark){
+.toc a,.reset-btn{color:var(--champagne-2)}
+.product-card,.step-item,.calc{background:#0d2136}
+.calc input[type="time"]{background:#0a1c30;color:var(--ink);border-color:var(--gold-line)}
+.calc-result .calc-time{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
+</style>
 </head><body><a class="back-link" href="index.html">← 返回行程表</a>
 <h1><span class="nb">白色戀人</span> <span class="nb">客製鐵盒</span></h1>
 <main>
 <p class="note"><span class="nb">Photo Shop MEMENTO</span> 在免費區，不用買門票。營業 <span class="nb">10:00–19:00</span>，最後受理 <span class="nb">17:30</span>。製作約 <span class="nb">30 分鐘</span>，人多時更久，先下單再逛。</p>
-<h2>12/26 當天流程</h2><ol class="route">
+<nav class="toc" aria-label="目錄">
+<a href="#plan">12/26 這樣排</a><a href="#products">選哪一款</a><a href="#steps">現場流程</a><a href="#pickup">取件時間試算</a><a href="#photo">照片先準備</a>
+</nav>
+<h2 id="plan">你們 12/26 這樣排最穩</h2><ol class="route">
 <li><span class="t">14:00</span><span><b class="nb">抵達先去 MEMENTO 下單</b><span class="sub">先問取件時間，確認 16:00 前拿得到再做</span></span></li>
 <li><span class="t">14:30</span><span>等製作時逛庭園、買伴手禮、吃霜淇淋</span></li>
 <li><span class="t">16:00</span><span><b class="nb">點燈拍照</b><span class="sub">拍完回 MEMENTO 取件，檢查照片有沒有印歪</span></span></li>
 <li><span class="t">16:15</span><span>離開前往冰雪之門，17:00 晚餐</span></li></ol>
-<h2>品項與價格</h2><ul>
-<li><b class="nb">客製鐵盒 36 片</b>　<span class="p">¥4,461</span></li>
-<li><b class="nb">客製鐵盒 54 片</b>　<span class="p">¥6,362</span></li>
-<li><b class="nb">客製磁鐵</b>　<span class="p">¥1,320</span><span class="sub">小巧好帶，適合送人</span></li></ul>
-<h2>現場 8 步驟</h2><ol>
-<li>到免費區 <span class="nb">Photo Shop MEMENTO</span> 櫃檯</li>
-<li>選品項：36 片、54 片鐵盒或磁鐵</li>
-<li>連園區 WiFi，掃櫃檯 QR Code 上傳照片</li>
-<li>選版型，調整照片位置與大小</li>
-<li>加文字或日期（可不加）</li>
-<li>預覽確認，主體不要被裁掉</li>
-<li>付款，拿取件單，記好取件時間</li>
-<li>時間到回櫃檯取件，當場檢查再離開</li></ol>
+<h2 id="products">選哪一款</h2><p>點一款看看。鐵盒款只比一般鐵盒多 <span class="nb">¥660</span>，吃完餅乾盒子還能留著當紀念。</p>
+<div class="product-grid" role="group" aria-label="選擇商品">
+<button type="button" class="product-card" aria-pressed="true" data-desc="36 片裝：最剛好的尺寸，送人或自己留都合適。白巧克力 27 片＋黑巧克力 9 片。"><span class="pname">36 片裝鐵盒（推薦）　<span class="p">¥4,461</span> 含稅</span><span class="pmeta">白 27＋黑 9 · 約 17×15×9 cm</span></button>
+<button type="button" class="product-card" aria-pressed="false" data-desc="54 片裝：盒面更大、照片更醒目，適合當大禮。白巧克力 36 片＋黑巧克力 18 片。"><span class="pname">54 片裝鐵盒　<span class="p">¥6,362</span> 含稅</span><span class="pmeta">白 36＋黑 18 · 約 25×15×9 cm</span></button>
+<button type="button" class="product-card" aria-pressed="false" data-desc="鐵盒造型磁鐵：迷你鐵盒造型，約 4.5×4×2.5 cm，不占行李。時間太趕時的備案，或多做一個自己留。"><span class="pname">鐵盒造型磁鐵　<span class="p">¥1,320</span> 含稅</span><span class="pmeta">迷你尺寸 · 不含餅乾</span></button>
+</div>
+<p class="product-desc" id="productDesc" aria-live="polite">36 片裝：最剛好的尺寸，送人或自己留都合適。白巧克力 27 片＋黑巧克力 9 片。</p>
+<p>另外還有名字吊飾 <span class="nb">¥1,320</span>，不用照片、只刻名字或縮寫，同一個櫃檯受理。</p>
+<h2 id="steps">現場流程，照著點</h2><p>全部在你的手機上完成。做完一步點一下打勾，不會漏。</p>
+<div class="progress-row"><span id="stepProgress">進度：0 / 8</span><span class="progress-track" aria-hidden="true"><span class="progress-fill" id="stepProgressFill" style="display:block"></span></span><button type="button" class="reset-btn" id="stepReset">重新開始</button></div>
+<p class="step-group">到園後 · 用手機下單</p><div class="step-list">
+<label class="step-item"><input type="checkbox" class="step-check" data-step="1"><span class="step-text">1. <b>連上園區 Wi-Fi</b> — SSID 與密碼在下方，一進園就先連。訂購頁面只有連這個 Wi-Fi 才打得開。</span></label>
+<label class="step-item"><input type="checkbox" class="step-check" data-step="2"><span class="step-text">2. <b>掃 QR Code 進訂購頁</b> — 掃店裡的 QR Code，輸入姓名和電話，上傳要印的照片。</span></label>
+<label class="step-item"><input type="checkbox" class="step-check" data-step="3"><span class="step-text">3. <b>選背景</b> — 保留照片原本的背景，或換成白色戀人設計／季節限定背景。</span></label>
+<label class="step-item"><input type="checkbox" class="step-check" data-step="4"><span class="step-text">4. <b>調整照片位置和大小</b> — 讓人物落在愛心框裡。調不好可以請店員幫忙。</span></label>
+<label class="step-item"><input type="checkbox" class="step-check" data-step="5"><span class="step-text">5. <b>選商品、確認訂單</b> — 36 片、54 片或磁鐵。確認後畫面會出現訂單號碼，先截圖。</span></label>
+</div>
+<p class="step-group">付款與取件</p><div class="step-list">
+<label class="step-item"><input type="checkbox" class="step-check" data-step="6"><span class="step-text">6. <b>到櫃檯報訂單號碼並付款</b> — 付款完成才開始製作，只拿到號碼還不算。想加日期或名字，這時跟店員說，多等約 10 分鐘。可以刷卡。</span></label>
+<label class="step-item"><input type="checkbox" class="step-check" data-step="7"><span class="step-text">7. <b>等待約 30 分鐘</b> — 去逛庭園、看點燈。人多時會更久，櫃檯會告知大概時間。</span></label>
+<label class="step-item"><input type="checkbox" class="step-check" data-step="8"><span class="step-text">8. <b>憑訂單號碼取件</b> — 離開前回櫃檯領取，檢查照片和加字沒問題再走。</span></label>
+</div>
 <h2>園區 WiFi</h2>
-<p class="note">名稱　<b class="nb">ShiroikoibitoPark</b> <button type="button" class="copy-btn" data-copy="ShiroikoibitoPark">複製</button><br>密碼　<b class="nb">shiroikoibito</b> <button type="button" class="copy-btn" data-copy="shiroikoibito">複製</button></p>
-<h2>照片先準備</h2><ul>
-<li>先選好 2–3 張存手機相簿，現場不用慢慢挑</li>
-<li>橫式照片最合鐵盒版面，解析度越高越清楚</li>
-<li>人臉和主體放中間，邊緣會被裁掉一點</li>
-<li>6 人合照、寵物照都很適合，背景簡單更好看</li></ul>
+<p class="note">名稱　<b class="nb">ShiroikoibitoPark</b> <button type="button" class="copy-btn" data-copy="ShiroikoibitoPark">複製名稱</button><br>密碼　<b class="nb">shiroikoibito</b> <button type="button" class="copy-btn" data-copy="shiroikoibito">複製密碼</button></p>
+<h2 id="pickup">取件時間試算</h2>
+<div class="calc">
+<p>填你預計付款完成的時間，估最早能取件的時刻。實際以櫃檯告知的為準。</p>
+<label for="payTime">付款完成時間<input type="time" id="payTime" value="14:15"></label>
+<label class="calc-check"><input type="checkbox" id="addText"><span>要加日期或名字（多等約 10 分鐘）</span></label>
+<p class="calc-result" aria-live="polite"><span class="calc-time" id="pickupTime">14:45</span><span class="calc-note" id="pickupNote">約 30 分鐘後可取件。人多時可能等 1～4 小時，以櫃檯告知為準。</span></p>
+</div>
+<h2 id="photo">照片先準備好</h2><p>建議用這趟旅行的合照：12/23 小樽運河夜景，或 12/24 天狗山的合照。先存在手機相簿裡，現場不用慢慢挑。</p>
+<p class="step-group">這樣印出來好看</p><ul>
+<li>人物在畫面中間、不要太近，愛心框才裝得下</li>
+<li>保留原背景時，選拉遠一點的照片</li>
+<li>太亮的照片先調暗一點再上傳</li>
+<li>用你們自己的照片完全沒問題，園區現拍的也可以</li></ul>
+<p class="step-group">這些不能用</p><ul>
+<li>動漫、漫畫角色等插畫圖（自己畫的也不行）</li>
+<li>藝人、運動員等名人照片</li>
+<li>品牌 logo、商標圖案</li>
+<li>USB、光碟、記憶卡——照片要存在手機裡</li>
+<li>過亮的照片印出來會白白的，細節不見</li></ul>
 <p class="note">取件單收好別弄丟。若櫃檯說要等超過 16:00，就改做磁鐵或放棄，別耽誤晚餐。</p>
+<p><a href="https://www.shiroikoibitopark.jp/original.html" target="_blank" rel="noopener">官方：客製鐵盒申辦方法</a></p>
+<p><a href="https://www.shiroikoibitopark.jp/shop/mement-tudor/" target="_blank" rel="noopener">官方：Photo Shop MEMENTO 店鋪資訊</a></p>
+<p><small>價格與營業時間依官方頁面 2026-12-20 查得，現場可能調整，以店頭公告為準。</small></p>
 </main>
 <style>.copy-btn{min-height:44px;padding:6px 14px;margin-left:8px;border:1px solid var(--gold-line,rgba(200,164,93,.45));border-radius:999px;background:var(--surface,#fffdf8);color:#8a6d35;font-weight:600;cursor:pointer}.copy-btn:active{transform:scale(.97)}</style>
+<script>
+// 商品點選說明
+(function(){var cards=document.querySelectorAll(".product-card"),desc=document.getElementById("productDesc");
+cards.forEach(function(c){c.addEventListener("click",function(){
+cards.forEach(function(x){x.setAttribute("aria-pressed","false");});
+c.setAttribute("aria-pressed","true");desc.textContent=c.getAttribute("data-desc");});});})();
+// 現場流程打勾進度（保存在這支手機）
+(function(){var checks=Array.prototype.slice.call(document.querySelectorAll(".step-check")),
+label=document.getElementById("stepProgress"),fill=document.getElementById("stepProgressFill"),
+KEY="tin-steps-v1";
+function render(){var done=checks.filter(function(c){return c.checked;}).length;
+label.textContent="進度："+done+" / "+checks.length;
+fill.style.width=(checks.length?done/checks.length*100:0)+"%";
+checks.forEach(function(c){c.closest(".step-item").classList.toggle("done",c.checked);});}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(checks.map(function(c){return c.checked;})));}catch(e){}}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"[]");
+checks.forEach(function(c,i){c.checked=!!saved[i];});}catch(e){}
+checks.forEach(function(c){c.addEventListener("change",function(){save();render();});});
+document.getElementById("stepReset").addEventListener("click",function(){
+checks.forEach(function(c){c.checked=false;});save();render();});
+render();})();
+// 取件時間試算
+(function(){var t=document.getElementById("payTime"),add=document.getElementById("addText"),
+out=document.getElementById("pickupTime"),note=document.getElementById("pickupNote");
+function calc(){if(!t.value){out.textContent="--:--";return;}
+var parts=t.value.split(":"),mins=(+parts[0])*60+(+parts[1])+30+(add.checked?10:0);
+mins=((mins%1440)+1440)%1440;
+var hh=String(Math.floor(mins/60)).padStart(2,"0"),mm=String(mins%60).padStart(2,"0");
+out.textContent=hh+":"+mm;
+note.textContent="約 "+(add.checked?40:30)+" 分鐘後可取件。人多時可能等 1～4 小時，以櫃檯告知為準。";}
+t.addEventListener("input",calc);t.addEventListener("change",calc);
+add.addEventListener("change",calc);calc();})();
+</script>
 <script>document.querySelectorAll(".copy-btn").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-copy");function done(){var o=b.textContent;b.textContent="已複製";setTimeout(function(){b.textContent=o;},1500);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}});});</script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body></html>
