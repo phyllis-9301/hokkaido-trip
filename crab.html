@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="theme-color" content="#07182b"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>冰雪之門 菜單（繁中）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f1f5;--surface:#fff;--ink:#12303f;--muted:#5b7684;--line:#d3e0e6;--navy:#0f2f42;--sky:#2b7ea6;--sky-soft:#dceef5;--radius:18px;--shadow:0 10px 28px rgba(15,47,66,.10)}
+*{box-sizing:border-box}
+body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+main{max-width:640px;margin:16px auto 32px;padding:24px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+@media(max-width:680px){main{margin:0 auto;border:0;border-radius:0;box-shadow:none;min-height:100vh}}
+h1{font-family:"Noto Sans TC",sans-serif;font-size:24px;font-weight:900;color:var(--navy);letter-spacing:.02em;margin:0 0 14px}
+h2{font-size:16px;font-weight:900;margin:28px 0 10px;color:var(--navy);padding-bottom:6px;border-bottom:2px solid var(--sky-soft)}
+p,li{line-height:1.65;font-size:15px}
+li{margin:8px 0}
+ul,ol{padding-left:22px}
+.p,.t{color:var(--sky);font-weight:700;white-space:nowrap}
+.note{background:var(--sky-soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+a{color:var(--sky);font-weight:700;text-decoration:none;border-bottom:1px solid var(--sky-soft)}
+
+    /* 回饋動畫 */
+    @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    @keyframes expandIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+    @keyframes popIn{0%{transform:scale(.92)}55%{transform:scale(1.06)}100%{transform:scale(1)}}
+    a,button{transition:transform .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease,opacity .2s ease}
+    a:active,button:active{transform:scale(.97)}
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      a:active,button:active{transform:none}
+    }
+
+    main{animation:riseIn .45s ease both}
+    main h2,main li,main p{animation:riseIn .4s ease both}
+    main li:nth-child(2){animation-delay:.03s}
+    main li:nth-child(3){animation-delay:.06s}
+    main li:nth-child(4){animation-delay:.09s}
+    main li:nth-child(5){animation-delay:.12s}
+    a:active{opacity:.65}
+
+    /* UX 優化：觸控目標 / 易讀 / focus / 防橫向捲動 */
+    html,body{overflow-x:hidden}
+    body{font-size:16px;line-height:1.7;-webkit-tap-highlight-color:transparent}
+    img,video{max-width:100%}
+    p,li{font-size:16px;line-height:1.7}
+    li{margin:10px 0}
+    a{color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:3px;
+      display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;overflow-wrap:anywhere}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+    .back-link{position:sticky;top:8px;z-index:5;display:inline-flex;align-items:center;
+      min-height:44px;padding:8px 14px;margin:0 0 14px;font-size:.95rem;
+      text-decoration:none;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+
+    /* ===== 設計系統 v2：字級階梯/間距/金色點綴/聖誕特效 ===== */
+    :root{--gold:#c9a45c;--gold-soft:rgba(201,164,92,.35);--shadow-soft:0 8px 24px rgba(15,47,66,.08),0 2px 8px rgba(15,47,66,.05)}
+    @keyframes snowDrift{from{background-position:0 -120px,40px -60px,90px -180px}to{background-position:24px 240px,64px 300px,114px 180px}}
+    @keyframes lightsBreath{0%,100%{opacity:.55}50%{opacity:1}}
+    .xmas-snow{position:relative;overflow:hidden}
+    .xmas-snow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.75) 1.5px,transparent 2.2px);
+      background-size:120px 120px,90px 90px,160px 160px;animation:snowDrift 22s linear infinite}
+    .xmas-lights::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;pointer-events:none;
+      background-image:radial-gradient(circle at 4px 4px,#f3d492 2.2px,rgba(243,212,146,.25) 4px,transparent 6px);
+      background-size:36px 8px;background-repeat:repeat-x;animation:lightsBreath 4.5s ease-in-out infinite}
+    @media (prefers-reduced-motion: reduce){.xmas-snow::before,.xmas-lights::after{animation:none!important}}
+
+    body{line-height:1.6}
+    .xmas-band{height:56px;background:linear-gradient(180deg,#0a2434,#0f2f42);position:relative;overflow:hidden}
+    .xmas-band::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+      background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.75) 1.5px,transparent 2.2px);
+      background-size:120px 120px,90px 90px,160px 160px;animation:snowDrift 22s linear infinite}
+    .xmas-band::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:8px;pointer-events:none;
+      background-image:radial-gradient(circle at 4px 4px,#f3d492 2.2px,rgba(243,212,146,.25) 4px,transparent 6px);
+      background-size:36px 8px;background-repeat:repeat-x;animation:lightsBreath 4.5s ease-in-out infinite}
+    main{margin-top:20px;padding:24px 20px;box-shadow:var(--shadow-soft)}
+    @media(max-width:680px){main{margin-top:0}}
+    h1{font-size:28px;line-height:1.35;letter-spacing:.03em;margin-bottom:12px}
+    h1::after{content:"";display:block;width:48px;height:2px;margin-top:12px;border-radius:999px;
+      background:linear-gradient(90deg,var(--gold),transparent)}
+    h2{font-size:18px;line-height:1.45;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--gold-soft)}
+    p,li{font-size:16px;line-height:1.6}
+    li{margin:8px 0}
+    .note{font-size:14px;border-left:3px solid var(--gold);padding:12px 16px}
+    .p{color:#a8823f}
+    .back-link{font-size:14px;box-shadow:var(--shadow-soft)}
+    @media (prefers-reduced-motion: reduce){.xmas-band::before,.xmas-band::after{animation:none!important}}
+
+
+    /* ===== Dior 聖誕 v3：午夜藍＋香檳金＋星辰天體 ===== */
+    :root{--midnight:#07182b;--midnight-2:#0a2540;--champagne:#c8a45d;--champagne-2:#e8cf9a;--champagne-3:#f4e3bb;--gold-line:rgba(200,164,93,.45);--gold-faint:rgba(200,164,93,.22);--ivory:#fbf8f1;--ink-deep:#10283c}
+    @keyframes starTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+    @keyframes snowSlow{from{background-position:0 -160px,60px -80px,120px -220px}to{background-position:18px 280px,78px 340px,138px 200px}}
+    @keyframes goldBreath{0%,100%{opacity:.5}50%{opacity:1}}
+
+    :root{--bg:#f1ebdf;--surface:#fffdf8;--ink:#10283c;--muted:#5d6b74;--line:rgba(200,164,93,.35);--navy:#07182b;--sky:#8a6d35;--sky-soft:#f6eeda;--shadow:0 12px 30px rgba(16,40,60,.09)}
+    .xmas-band{height:64px;background:
+      radial-gradient(ellipse 90% 120% at 50% -20%,rgba(200,164,93,.22),transparent 60%),
+      linear-gradient(180deg,#050f1d,var(--midnight) 55%,var(--midnight-2));
+      box-shadow:inset 0 0 0 1px var(--gold-line),inset 0 0 0 5px rgba(7,24,43,.9),inset 0 0 0 6px var(--gold-faint)}
+    .xmas-band::before{opacity:.85;animation:starTwinkle 5.5s ease-in-out infinite;
+      background-image:
+        radial-gradient(circle,rgba(232,207,154,.95) 1px,transparent 1.7px),
+        radial-gradient(circle,rgba(255,255,255,.75) .8px,transparent 1.4px),
+        radial-gradient(circle,rgba(200,164,93,.8) 1.3px,transparent 2.1px),
+        radial-gradient(circle,rgba(244,227,187,.9) .7px,transparent 1.3px);
+      background-size:110px 110px,74px 74px,168px 168px,52px 52px;
+      background-position:12px 14px,38px 40px,80px 6px,6px 30px}
+    .xmas-band::after{bottom:10px;height:10px;background-size:44px 10px;animation:goldBreath 6s ease-in-out infinite;
+      background-image:radial-gradient(circle at 5px 5px,var(--champagne-3) 1.6px,rgba(232,207,154,.35) 3.4px,transparent 5.5px)}
+    main{background:linear-gradient(180deg,#fffdf8,var(--ivory));border:1px solid var(--gold-faint);
+      box-shadow:0 12px 32px rgba(16,40,60,.10),inset 0 0 0 1px rgba(255,255,255,.7)}
+    h1{letter-spacing:.08em;color:var(--midnight-2)}
+    h1::after{width:72px;height:1px;background:linear-gradient(90deg,var(--champagne),var(--champagne-3),transparent)}
+    h2{font-family:"Noto Sans TC",sans-serif;letter-spacing:.06em;border-bottom:1px solid var(--gold-line)}
+    .p,.t{font-family:"Noto Sans TC",sans-serif;color:#8a6d35;letter-spacing:.04em}
+    .note{background:var(--sky-soft);border:1px solid var(--gold-faint);border-left:3px solid var(--champagne)}
+    a{color:#8a6d35}
+    .back-link{border:1px solid var(--gold-line);color:#8a6d35;background:var(--surface);letter-spacing:.06em}
+    @media (hover:hover){.back-link:hover{box-shadow:0 0 0 1px var(--champagne),0 0 16px rgba(200,164,93,.35)}}
+    @media (prefers-reduced-motion: reduce){.xmas-band::before,.xmas-band::after{animation:none!important}}
+
+
+    /* ===== v4：與行程表一致的 Dior 頁首（標題進午夜藍星辰面板） ===== */
+    .xmas-band{height:28px}
+    main{padding-top:0}
+    .back-link{background:linear-gradient(180deg,var(--midnight-2),var(--midnight));color:var(--champagne-3)!important;border:1px solid var(--gold-line);letter-spacing:.08em;margin-top:16px}
+    h1{margin:16px -20px 20px;padding:30px 24px 26px;text-align:center;position:relative;overflow:hidden;
+      font-family:"Noto Sans TC",sans-serif;font-size:28px;letter-spacing:.12em;line-height:1.4;
+      background:
+        radial-gradient(circle,rgba(232,207,154,.9) 1px,transparent 1.7px),
+        radial-gradient(circle,rgba(255,255,255,.7) .8px,transparent 1.4px),
+        radial-gradient(ellipse 90% 90% at 50% -10%,rgba(200,164,93,.22),transparent 60%),
+        linear-gradient(180deg,#050f1d,var(--midnight) 55%,var(--midnight-2));
+      background-size:110px 110px,74px 74px,100% 100%,100% 100%;
+      box-shadow:inset 0 0 0 1px var(--gold-line),inset 0 0 0 5px rgba(7,24,43,.9),inset 0 0 0 6px var(--gold-faint),0 14px 30px rgba(7,24,43,.22)}
+    h1{background-clip:border-box;-webkit-background-clip:border-box}
+    h1{color:var(--champagne-3)}
+    h1::after{width:72px;height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--champagne),var(--champagne-3),var(--champagne),transparent)}
+    h2{color:var(--ink-deep)}
+    li b{color:var(--ink-deep)}
+
+
+    /* ===== v5：字體與字級收斂（四頁一致） ===== */
+    html{font-size:15px;-webkit-text-size-adjust:100%}
+    body{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif!important;
+      font-size:15px!important;font-weight:400;line-height:1.65!important;letter-spacing:0;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+    h1,h2{font-family:"Noto Sans TC",sans-serif!important;font-weight:600!important}
+    h1{font-size:25px!important;line-height:1.4!important;letter-spacing:.06em!important}
+    h2{font-size:20px!important;line-height:1.45!important;letter-spacing:.03em!important}
+    h3{font-size:16px!important;line-height:1.5!important;font-weight:600!important;letter-spacing:.01em}
+    p,li{font-size:15px!important;line-height:1.65!important;font-weight:400}
+    p{margin-block:.65em}
+    li{margin-block:.55em}
+    strong,b{font-weight:600!important}
+    button,a{font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;font-weight:600}
+    small{font-size:13px;line-height:1.6}
+
+    h1{padding:26px 22px 22px!important}
+    h2{margin:26px 0 10px!important}
+    .note{font-size:13px!important;line-height:1.65!important}
+    .p,.t{font-family:"Noto Sans TC",sans-serif;font-size:14px!important;font-weight:600!important;letter-spacing:.02em!important}
+    .back-link{font-size:13px!important;font-weight:600!important;letter-spacing:.03em!important}
+    main a{font-weight:600!important}
+
+    /* ===== v6 UI/UX：全黑體／字級／觸控／sticky／focus／防溢出（不改內容與邏輯） ===== */
+    :root{--font-sans:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;--focus:#8a6d35}
+    html{font-size:15px;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+    body{font-family:var(--font-sans)!important;font-size:15px!important;line-height:1.65!important;overflow-x:clip}
+    *,*::before,*::after{box-sizing:border-box}
+    h1,h2,h3,h4,p,li,dt,dd,span,small,b,strong,a,button,input,label,footer{font-family:var(--font-sans)!important}
+    h1{font-size:25px!important;line-height:1.4!important;font-weight:700!important;letter-spacing:.04em!important;text-wrap:balance;overflow-wrap:break-word}
+    h2{font-size:20px!important;line-height:1.45!important;font-weight:700!important;letter-spacing:.02em!important;text-wrap:balance;overflow-wrap:break-word}
+    h3{font-size:16px!important;line-height:1.5!important;font-weight:700!important;letter-spacing:.01em!important;text-wrap:balance}
+    p,li{font-size:15px!important;line-height:1.65!important}
+    small{font-size:13px;line-height:1.6}
+    a,button{min-height:44px;min-width:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    img,video,svg{max-width:100%}
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto!important}
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      a:active,button:active,label.item:active{transform:none!important}
+    }
+
+    body{padding-bottom:env(safe-area-inset-bottom,0px)}
+    main{width:min(640px,100%);margin:20px auto 32px;padding:0 20px calc(28px + env(safe-area-inset-bottom,0px))}
+    .back-link{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:20;
+      display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+      margin:16px 0 0;padding:10px 16px;font-size:14px!important;font-weight:700!important;letter-spacing:.03em!important;
+      box-shadow:0 8px 22px rgba(7,24,43,.28)}
+    h1{margin:16px -20px 20px!important;padding:26px 20px 22px!important;text-align:center}
+    h2{margin:28px 0 12px!important}
+    p{margin-block:.65em}
+    main>p:last-child{margin-bottom:0}
+    ul,ol{margin:0;padding-left:1.45em}
+    li{margin-block:.55em;padding-left:.15em;overflow-wrap:break-word}
+    li::marker{color:#a8823f;font-weight:700}
+    .note{font-size:15px!important;line-height:1.65!important;margin:0;padding:14px 16px}
+    .p,.t{font-size:15px!important;font-weight:700!important;letter-spacing:0!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .p{margin-left:.35em}
+    .t{display:inline-block;min-width:3.4em;margin-right:.35em}
+    main a:not(.back-link){display:inline-flex;align-items:center;min-height:44px;padding:8px 4px;
+      text-underline-offset:4px;overflow-wrap:anywhere}
+    @media (max-width:680px){
+      main{margin:0 auto;border:0;border-radius:0;box-shadow:none;min-height:100dvh}
+    }
+    @media (max-width:360px){
+      main{padding-inline:16px}
+      h1{margin-inline:-16px!important;padding-inline:16px!important}
+      ul,ol{padding-left:1.3em}
+    }
+    @media print{.back-link{display:none!important}}
+
+
+    /* ===== v7 設計完整性修補：全寬頁首／飄雪／深色模式／金邊按鈕 ===== */
+    .xmas-band{display:none}
+    @keyframes snowFall7{from{background-position:12px 14px,38px 40px,50% 0,0 0}
+      to{background-position:12px 234px,38px 262px,50% 0,0 0}}
+    body>.back-link{position:sticky;top:max(8px,env(safe-area-inset-top,0px));z-index:20;
+      display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+      margin:16px 0 0 max(16px,calc(50% - 300px));padding:10px 16px;
+      font-size:14px!important;font-weight:700!important;letter-spacing:.03em!important;
+      text-decoration:none;border-radius:999px;box-shadow:0 8px 22px rgba(7,24,43,.28)}
+    body>h1{margin:16px 0 20px!important;padding:28px 20px 24px!important;text-align:center;
+      animation:riseIn .45s ease both,snowFall7 26s linear infinite}
+    main{margin-top:0;padding-top:20px;border-color:rgba(200,164,93,.38)}
+    main a:not(.back-link){border:1px solid var(--gold-line);border-radius:999px;
+      padding:10px 18px;background:var(--surface);text-decoration:none}
+    @media (hover:hover){main a:not(.back-link):hover{box-shadow:0 0 0 1px var(--champagne),0 0 16px rgba(200,164,93,.35)}}
+    @media (prefers-color-scheme:dark){
+      :root{--bg:#050f1d;--surface:#0d2136;--ink:#f1e9d8;--muted:#b8c4cc;
+        --line:rgba(200,164,93,.32);--sky:#e8cf9a;--sky-soft:#162f47;
+        --ink-deep:#f1e9d8;--focus:#e8cf9a}
+      main{background:linear-gradient(180deg,#0d2136,#0a1c30);border-color:rgba(200,164,93,.38);
+        box-shadow:0 12px 32px rgba(0,0,0,.35),inset 0 0 0 1px rgba(200,164,93,.12)}
+      h2,li b{color:var(--ink)}
+      .note{background:var(--sky-soft);color:var(--ink)}
+      .p,.t{color:var(--champagne-2)}
+      a{color:var(--champagne-2)}
+      li::marker{color:var(--champagne)}
+    }
+    @media (max-width:680px){main{min-height:calc(100dvh - 196px);
+      border-top:1px solid rgba(200,164,93,.38)}}
+    @media print{body>.back-link{display:none!important}}
+
+
+    /* ===== v8 全面間距/行距統一：8px系統(4半階/12區段) 標題1.35 內文/詳細1.65 ===== */
+    body{line-height:1.65!important}
+    h1,h2,h3,h4{line-height:1.35!important;margin-top:0!important}
+    p,li,dt,dd,small,label{line-height:1.65!important}
+    p{margin-top:0!important;margin-bottom:0!important}
+    p+p{margin-top:8px!important}
+    ul,ol{margin-top:0!important;margin-bottom:0!important}
+    li{margin-top:0!important;margin-bottom:0!important}
+    li+li{margin-top:8px!important}
+    button,a{line-height:1.35!important}
+
+    body>h1{margin:16px 0!important;padding:24px 16px!important}
+    body>.back-link{margin:16px 0 0 max(16px,calc(50% - 300px))!important;padding:8px 16px!important}
+    main{margin:0 auto!important;padding:24px 16px calc(32px + env(safe-area-inset-bottom,0px))!important}
+    main h2{margin:24px 0 8px!important;padding-bottom:8px!important}
+    main h2:first-child{margin-top:0!important}
+    main ul,main ol{padding-left:24px!important}
+    main .note{margin:16px 0 0!important;padding:16px!important;line-height:1.65!important}
+    main a:not(.back-link){padding:8px 16px!important;margin-top:8px!important}
+    @media (max-width:360px){main{padding-inline:16px!important}}
+
+
+    /* ===== v9 文字排版全面修正：孤字孤行/拆字/懸掛縮排/8px間距/行距 =====
+       間距只用 4(半階)/8/12/16/24/32；標題行距1.35，內文與詳細1.65 */
+    :root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp6:24px;--sp8:32px}
+    body{line-height:1.65!important}
+    h1,h2,h3,h4{line-height:1.35!important;text-wrap:balance;
+      word-break:normal;overflow-wrap:break-word;line-break:strict}
+    p,li,.sub,.note{line-height:1.65!important;text-wrap:pretty;
+      word-break:normal;overflow-wrap:break-word;line-break:strict;
+      hanging-punctuation:allow-end}
+    .nb{white-space:nowrap}                 /* 專名/價格/時間/單位不拆、不孤行 */
+    .sub{display:block;margin-top:var(--sp1);font-size:13px;color:var(--muted)}
+    .tag{display:inline-block;margin-left:var(--sp2);padding:0 var(--sp2);
+      border:1px solid var(--gold-line);border-radius:999px;white-space:nowrap;
+      font-size:13px;font-weight:600;line-height:1.35;color:var(--sky);vertical-align:baseline}
+    .p{margin-left:var(--sp2)!important;white-space:nowrap}
+    a,button{line-height:1.35!important;overflow-wrap:normal}
+
+    /* 頁首與容器：框距統一，消除 note 首項雙重上距 */
+    body>.back-link{margin:var(--sp4) 0 0 max(var(--sp4),calc(50% - 296px))!important;
+      padding:var(--sp2) var(--sp4)!important;min-height:48px;overflow-wrap:normal}
+    body>h1{margin:var(--sp4) 0!important;padding:var(--sp6) var(--sp4)!important;
+      font-size:clamp(22px,6.4vw,25px)!important;letter-spacing:.04em!important}
+    h1::after{margin-top:var(--sp3)!important}
+    main{margin:0 auto!important;
+      padding:var(--sp6) var(--sp4) calc(var(--sp8) + env(safe-area-inset-bottom,0px))!important}
+    @media (min-width:681px){main{padding-inline:var(--sp6)!important}}
+    main .note{margin:0!important;padding:var(--sp4)!important}
+    main .note.addr{margin-top:var(--sp6)!important}
+    main h2{margin:var(--sp8) 0 var(--sp2)!important;padding-bottom:var(--sp2)!important;
+      letter-spacing:.02em!important}
+    main p+ul,main p+ol,main ul+p,main ol+p{margin-top:var(--sp4)!important}
+    main a:not(.back-link){min-height:48px;padding:var(--sp2) var(--sp4)!important;margin-top:0!important;overflow-wrap:normal;word-break:normal}
+
+    /* 一般清單：懸掛縮排，續行對齊文字而非項目符號 */
+    main ul,main ol{padding-left:var(--sp6)!important;margin:0!important}
+    main li{padding-left:var(--sp1)!important;margin:0!important}
+    main li+li{margin-top:var(--sp2)!important}
+    main ul.roomy li+li{margin-top:var(--sp3)!important}
+
+    /* 菜單・辣度：兩欄卡片，編號欄固定，續行對齊名稱欄 */
+    main ul.spice{list-style:none;padding-left:0!important;display:grid;
+      grid-template-columns:1fr 1fr;gap:var(--sp2) var(--sp4)}
+    main ul.spice li{display:grid;grid-template-columns:28px 1fr;column-gap:var(--sp2);
+      margin:0!important;padding:var(--sp2)!important;
+      border:1px solid var(--gold-faint);border-radius:12px}
+    ul.spice .n{font-weight:700;color:var(--sky);font-variant-numeric:tabular-nums;white-space:nowrap}
+    ul.spice .sub{margin-top:0}
+
+    /* 菜單・主菜：名稱左、價格右，價格永不孤行 */
+    main ul.dishes{list-style:none;padding-left:0!important}
+    main ul.dishes li{display:flex;justify-content:space-between;align-items:baseline;
+      gap:var(--sp4);margin:0!important;padding:var(--sp1) 0!important;
+      border-bottom:1px dotted var(--gold-faint)}
+    main ul.dishes li:last-child{border-bottom:0}
+    ul.dishes .p{margin-left:0!important;flex:none}
+
+    /* 動物園・路線：時間欄固定寬，續行與詳細對齊內容欄（真懸掛縮排） */
+    main ol.route{list-style:none;padding-left:0!important}
+    main ol.route li{display:grid;grid-template-columns:48px 1fr;column-gap:var(--sp3);
+      padding-left:0!important}
+    main ol.route li+li{margin-top:var(--sp3)!important}
+    ol.route .t{min-width:0;margin:0;white-space:nowrap}
+    @media (max-width:360px){
+      main{padding-inline:var(--sp4)!important}
+      main ul.spice{gap:var(--sp2)}
+      main ol.route li{grid-template-columns:44px 1fr;column-gap:var(--sp2)}
+    }
+
+    /* ===== v10 斷行優化：內文15→14px、容器內距收窄加寬文字、行高舒適（文字不精簡） ===== */
+    html{font-size:14px!important}
+    body{font-size:14px!important;line-height:1.7!important}
+    p,li,.note{font-size:14px!important;line-height:1.7!important}
+    h1{font-size:clamp(21px,6vw,23px)!important;line-height:1.4!important}
+    h2{font-size:18px!important;line-height:1.45!important}
+    h3{font-size:15px!important}
+    small,.sub,.tag{font-size:12px!important;line-height:1.6!important}
+    .p,.t{font-size:14px!important}
+    .back-link{font-size:13px!important;
+      margin:var(--sp4) 0 0 max(12px,calc(50% - 308px))!important}
+    body>h1{padding:var(--sp6) 12px!important}
+    main{padding:20px 12px calc(28px + env(safe-area-inset-bottom,0px))!important}
+    @media (min-width:681px){main{padding-inline:var(--sp4)!important}}
+    main .note{padding:12px!important}
+    main ul,main ol{padding-left:20px!important}
+    main ul.spice{gap:var(--sp2)}
+    main ul.spice li{grid-template-columns:24px 1fr;column-gap:6px}
+    main ul.dishes li{gap:12px}
+    @media (max-width:360px){main{padding-inline:12px!important}}
+
+
+    /* ===== v11 湯底結構：名稱一行、說明下一行縮排，避免句中斷行 ===== */
+    main ul.soup{list-style:none;padding-left:0!important}
+    main ul.soup li{position:relative;padding-left:20px!important}
+    main ul.soup li::before{content:"";position:absolute;left:4px;top:.62em;
+      width:6px;height:6px;border-radius:50%;background:#a8823f}
+    ul.soup .soup-name{display:block;line-height:1.5}
+    ul.soup .soup-name b{font-size:15px}
+    ul.soup .soup-desc{display:block;margin-top:2px;line-height:1.65;color:var(--muted)}
+    @media (prefers-color-scheme:dark){ul.soup li::before{background:var(--champagne)}}
+
+    /* v12 子句分行：換行只發生在子句/詞組之間，不在詞中間斷行 */
+    .clause{display:inline;max-width:100%;vertical-align:top;
+      white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+</style>
+<style id="natural-fill-v10">
+/* Sun: text should naturally fill the full column width; no clause blocks jumping early */
+.clause{display:inline!important;max-width:none!important;vertical-align:baseline!important;white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;line-break:strict!important}
+/* natural flow: text fills column width, only short phrases nowrap, natural letter-spacing */
+
+p,li,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert p,.note,.soup-desc,.event-detail,.detail-box,.xmas-body{text-align:left!important;text-justify:auto!important;letter-spacing:normal;line-height:1.7!important;text-wrap:pretty}
+/* 例外：頁首小標/膠囊/頁尾維持原設計 */
+.kicker{letter-spacing:.18em!important;line-height:1.6!important}
+.chips li{text-align:center!important;letter-spacing:.03em!important;line-height:1.55!important}
+main .footer-tip,footer{text-align:center!important}
+h1,h2,h3,h4,.soup-name,.t,button,a.detail-link,.map-nav-link{text-align:inherit}
+</style>
+<style id="full-width-text-v14">
+/* 統一：文字滿欄自然排版，右側不留大空白；移除 pretty/balance 造成的提前斷行 */
+p,li,dd,dt,small,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert,.alert p,.note,.soup-desc,.event-detail,.detail-box,.xmas-body{max-width:none!important;text-wrap:wrap!important}
+p,li,dd,.sub,.detail,.item-note,.p-desc,.split-note,.return-note,.carryon-note,.vjw-lede,.lede,.alert p,.note,.soup-desc,.event-detail p,.event-detail li,.detail-box p{width:auto!important;text-align:left!important;text-justify:auto!important;letter-spacing:normal!important}
+header .wrap,.wrap{width:100%!important;box-sizing:border-box!important}
+.lede,.alert{width:100%!important;box-sizing:border-box!important}
+header p{text-align:inherit}
+</style>
+
+<style id="crab-features">
+.course-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.course-card{border:1px solid var(--gold-faint);border-radius:14px;background:var(--surface);padding:14px 16px}
+.course-card.recommended{border-color:var(--champagne);background:var(--sky-soft);box-shadow:0 0 0 1px var(--champagne)}
+.course-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.course-name{font-weight:700;color:var(--ink-deep);font-size:16px;line-height:1.5}
+.course-price{font-weight:700;color:#8a6d35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.course-meta{margin:4px 0 8px;font-size:13px;color:var(--muted);line-height:1.6}
+.course-card p{margin:0}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border:1px solid var(--gold-line);border-radius:999px;background:var(--surface);color:#8a6d35;font-size:12px;font-weight:700;white-space:nowrap;vertical-align:2px}
+.price-range{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:0}
+.price-range dt{font-weight:600;color:var(--ink-deep)}
+.price-range dd{margin:0;text-align:right;font-weight:700;color:#8a6d35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.source-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.source-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--gold-line);border-radius:999px;background:var(--surface);text-decoration:none;font-size:14px}
+@media(max-width:420px){.course-head{align-items:flex-start}.course-price{font-size:15px}}
+</style>
+</head><body><a class="back-link" href="index.html">← 返回行程表</a>
+<h1><span class="nb">冰雪之門</span> <span class="nb">蟹宴菜單</span></h1>
+<main>
+<p class="note"><b>12/26 17:00 已預訂。</b>想吃質、不想吃太飽，優先看帝王蟹涮涮鍋或三大蟹；價格均為每人含稅、含服務費，實際內容依當日進貨調整。</p>
+
+<h2>晚餐套餐</h2>
+<ul class="course-list">
+<li class="course-card recommended">
+<div class="course-head"><span class="course-name">帝王蟹涮涮鍋套餐<span class="tag">不想太飽</span></span><span class="course-price">¥13,530</span></div>
+<p class="course-meta">たらば蟹太身しゃぶしゃぶコース</p>
+<p>每日小菜、帝王蟹與松葉蟹刺身、炭烤帝王蟹、陶板燒松葉蟹、帝王蟹太身涮涮鍋、松葉蟹燒賣、松葉蟹湯葉天婦羅，最後用涮鍋湯汁做雜炊或烏龍麵，附三種漬物與雪酪。</p>
+</li>
+<li class="course-card recommended">
+<div class="course-head"><span class="course-name">三大蟹套餐<span class="tag">推薦</span></span><span class="course-price">¥14,520</span></div>
+<p class="course-meta">三大蟹コース・9 品・2 人起</p>
+<p>每日小菜、帝王蟹與松葉蟹刺身、炭烤帝王蟹、帝王蟹與松葉蟹涮涮鍋、活毛蟹蒸籠（500g，2 人一隻）、松葉蟹湯葉揚物，之後是雜炊或烏龍麵、三種漬物與雪酪。一次比較三種蟹，份量比全帝王蟹套餐輕一點。</p>
+</li>
+<li class="course-card">
+<div class="course-head"><span class="course-name">冰雪之門帝王蟹套餐</span><span class="course-price">¥15,620</span></div>
+<p class="course-meta">氷雪の門たらば蟹コース・10 品</p>
+<p>每日小菜、帝王蟹蟹鉗刺身、炭烤帝王蟹太身、帝王蟹太身涮涮鍋、蒸帝王蟹、季節小鉢、帝王蟹與蔬菜天婦羅，之後是雜炊或烏龍麵、三種漬物與雪酪。帝王蟹吃得最完整，也最容易吃飽。</p>
+</li>
+<li class="course-card">
+<div class="course-head"><span class="course-name">Premium 三大蟹套餐</span><span class="course-price">¥17,820–19,910</span></div>
+<p class="course-meta">プレミアム三大蟹コース・9 品・2 人起</p>
+<p>三大蟹套餐的升級版，活毛蟹加大至 500g 或 600g，帝王蟹部位與份量也升級。適合想把毛蟹吃得更過癮的人；不想吃太飽就不必選這一級。</p>
+</li>
+</ul>
+
+<h2>價格區間</h2>
+<dl class="price-range">
+<dt>午餐套餐</dt><dd>¥5,830–6,820</dd>
+<dt>晚餐主要套餐</dt><dd>¥13,530–19,910</dd>
+<dt>三大蟹套餐</dt><dd>¥14,520</dd>
+<dt>全帝王蟹套餐</dt><dd>¥15,620</dd>
+</dl>
+<p>午餐便宜很多，但我們訂的是晚餐；晚餐的價值在完整會席、包廂與活毛蟹，不只是蟹肉重量。</p>
+
+<h2>為什麼值得吃質</h2>
+<ul>
+<li><b>老店與包廂：</b>1964 年創業的螃蟹專門店，多為包廂座位，適合 6 人慢慢吃。</li>
+<li><b>三種蟹一次比較：</b>帝王蟹肉厚、松葉蟹細甜、毛蟹蟹膏濃郁，料理法涵蓋刺身、炭烤、蒸籠與涮涮鍋。</li>
+<li><b>活毛蟹：</b>毛蟹以活蟹蒸籠呈現，蟹膏與鮮味是這家最難被吃到飽取代的部分。</li>
+<li><b>帝王蟹來源：</b>使用阿拉斯加帝王蟹，活蟹挑選後煮熟並急速冷凍運送，這是長距離供應的標準做法；重點在原料等級、解凍與料理，不等於劣質冷凍蟹肉。</li>
+<li><b>評價：</b>Hot Pepper 綜合評價 4.6；想吃量可選吃到飽，想吃質與完整體驗，這家更合適。</li>
+</ul>
+
+<h2>付款與提醒</h2>
+<ul>
+<li><b>可以刷卡：</b>VISA、Mastercard、JCB、American Express、Diners、銀聯。</li>
+<li>三大蟹與 Premium 三大蟹為 2 人起；毛蟹供應可能受漁獲影響。</li>
+<li>雜炊與烏龍麵二選一；不想吃太飽，雜炊可以大家分食或少吃一點。</li>
+<li>地址：札幌市中央區南 5 條西 2 丁目，豐水薄野站 4 號出口步行約 1 分鐘。</li>
+</ul>
+<div class="source-links">
+<a href="https://www.hyousetsu.co.jp/course/" target="_blank" rel="noopener">官方套餐頁 ↗</a>
+<a href="https://www.hotpepper.jp/strJ000026729/course/" target="_blank" rel="noopener">Hot Pepper 套餐 ↗</a>
+</div>
+<p><small>價格與內容查核：2026-12-20。季節、進貨與店家公告可能調整，現場以店家說明為準。</small></p>
+</main>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body></html>
