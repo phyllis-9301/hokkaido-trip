@@ -1,5 +1,5 @@
-const CACHE='hokkaido-v2';
-const PAGES=['./','index.html','packing.html','menu.html','zoo.html'];
+const CACHE='hokkaido-v3';
+const PAGES=['./','index.html','packing.html','menu.html','zoo.html','tin.html'];
 const CDN=[
  'https://cdn.tailwindcss.com',
  'https://unpkg.com/react@18/umd/react.production.min.js',
